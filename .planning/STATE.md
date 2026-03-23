@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
 status: unknown
-stopped_at: Completed 16-02-PLAN.md
-last_updated: "2026-03-23T19:56:27.188Z"
+stopped_at: Completed 17-01-PLAN.md
+last_updated: "2026-03-23T20:05:38.098Z"
 progress:
   total_phases: 10
   completed_phases: 7
-  total_plans: 20
-  completed_plans: 20
+  total_plans: 22
+  completed_plans: 21
 ---
 
 # Project State: PenBoard
@@ -20,15 +20,15 @@ progress:
 
 ## Current Position
 
-Phase: 16 (interactive-preview) — COMPLETE
-Plan: 2 of 2 (all complete)
+Phase: 17 (workflow-visualization) — EXECUTING
+Plan: 2 of 2
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-03-23)
 
 **Core value:** Visual design canvas + storyboard intelligence with data-driven design
-**Current focus:** Phase 16 — interactive-preview
+**Current focus:** Phase 17 — workflow-visualization
 
 ## Performance Metrics
 
@@ -72,6 +72,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 | Phase 15-component-arguments P03 | 8min | 2 tasks | 4 files |
 | Phase 16-interactive-preview P01 | 10min | 2 tasks | 6 files |
 | Phase 16-interactive-preview P02 | 9min | 2 tasks | 2 files |
+| Phase 17-workflow-visualization P01 | 5min | 2 tasks | 6 files |
 
 ## Milestone History
 
@@ -126,6 +127,7 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 16-interactive-preview]: Temp file + convertFileSrc for WebviewWindow (no data URI cargo feature, no navigate/eval API)
 - [Phase 16-interactive-preview]: Fixed 'preview' label for WebviewWindow matching Tauri capabilities exact-match
 - [Phase 16-interactive-preview]: Close-reopen hot reload pattern (Tauri 2 WebviewWindow lacks navigate method)
+- [Phase 17-workflow-visualization]: Separate escapeLabel/escapeEdgeLabel for Mermaid — angle brackets safe inside |"..."| edge delimiters
 
 ### Pending Todos
 
@@ -139,6 +141,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T19:45:30Z
-Stopped at: Completed 16-02-PLAN.md
-Resume: Phase 16 complete (all 2 plans). Interactive preview: HTML engine + Tauri WebviewWindow integration. Preview button in TabBar always visible.
+Last session: 2026-03-23T20:12:54Z
+Stopped at: Completed 17-01-PLAN.md
+Resume: Phase 17 Plan 01 complete. Workflow graph-builder, mermaid-generator, and export utilities in @penboard/penboard. Next: Plan 02 (use-workflow composable + WorkflowPanel UI).

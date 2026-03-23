@@ -204,7 +204,7 @@ Plans:
   2. Focus mode filters the diagram to show only the current page's connections
   3. Diagram auto-updates when connections or data bindings change (no manual refresh needed)
 
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
 - [ ] 17-01-PLAN.md — Pure workflow graph-builder + mermaid-generator + workflow-export (TDD)
@@ -268,6 +268,6 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 14. Data Binding | 3/3 | Complete    | 2026-03-23 | - |
 | 15. Component Arguments | 3/3 | Complete    | 2026-03-23 | - |
 | 16. Interactive Preview | 2/2 | Complete    | 2026-03-23 | - |
-| 17. Workflow Visualization | v2.0 | 0/2 | Planning | - |
+| 17. Workflow Visualization | 1/2 | In Progress|  | - |
 | 18. MCP Extensions | v2.0 | 0/0 | Not started | - |
 | 19. Storyboard UI Polish | v2.0 | 0/0 | Not started | - |

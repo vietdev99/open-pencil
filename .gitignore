@@ -27,6 +27,10 @@ public/canvaskit-webgpu/
 *.sln
 *.sw?
 test-results/
+
+# PoC compiled binaries
+poc/*.exe
+poc/penboard-mcp
 # Git worktrees for parallel agent work
 .worktrees/
 .env

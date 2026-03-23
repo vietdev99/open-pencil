@@ -202,6 +202,10 @@ export interface RenderOverlays {
   // --- Data binding overlays ---
   /** Data binding text overrides: nodeId -> replacement text string */
   dataBindingOverrides?: Map<string, string>
+
+  // --- Argument overlays ---
+  /** Argument property overrides: nodeId -> partial property overrides (visibility, fills, etc.) */
+  argumentOverrides?: Map<string, Partial<SceneNode>>
 }
 
 export class SkiaRenderer {
@@ -274,6 +278,9 @@ export class SkiaRenderer {
 
   /** Active data binding text overrides for current frame */
   _dataBindingOverrides: Map<string, string> | null = null
+
+  /** Active argument property overrides (visibility, fills, opacity) for current frame */
+  _argumentPropertyOverrides: Map<string, Partial<SceneNode>> | null = null
 
   readonly DEFAULT_FONT_SIZE = DEFAULT_FONT_SIZE
   readonly COMPONENT_SET_BORDER_WIDTH = COMPONENT_SET_BORDER_WIDTH
@@ -776,6 +783,7 @@ export class SkiaRenderer {
 
     // Set data binding overrides for this frame
     this._dataBindingOverrides = overlays.dataBindingOverrides ?? null
+    this._argumentPropertyOverrides = overlays.argumentOverrides ?? null
 
     canvas.clear(this.ck.Color4f(this.pageColor.r, this.pageColor.g, this.pageColor.b, 1))
 
@@ -790,7 +798,8 @@ export class SkiaRenderer {
       overlays.dropTargetId != null ||
       overlays.rotationPreview != null ||
       overlays.editingTextId != null ||
-      (overlays.dataBindingOverrides != null && overlays.dataBindingOverrides.size > 0)
+      (overlays.dataBindingOverrides != null && overlays.dataBindingOverrides.size > 0) ||
+      (overlays.argumentOverrides != null && overlays.argumentOverrides.size > 0)
 
     const canUsePicture =
       !hasVolatileOverlays &&

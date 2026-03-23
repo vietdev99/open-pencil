@@ -125,6 +125,10 @@ export function renderNode(
   const node = graph.getNode(nodeId)
   if (!node || !node.visible) return
 
+  // Apply argument property overrides (visibility, opacity)
+  const argOverrides = r._argumentPropertyOverrides?.get(nodeId)
+  if (argOverrides?.visible === false) return
+
   r._nodeCount++
 
   const absX = parentAbsX + node.x
@@ -138,8 +142,9 @@ export function renderNode(
   canvas.save()
   canvas.translate(node.x, node.y)
 
-  if (node.opacity < 1) {
-    r.opacityPaint.setAlphaf(node.opacity)
+  const effectiveOpacity = argOverrides?.opacity ?? node.opacity
+  if (effectiveOpacity < 1) {
+    r.opacityPaint.setAlphaf(effectiveOpacity)
     canvas.saveLayer(r.opacityPaint)
   }
 
@@ -158,7 +163,7 @@ export function renderNode(
   if (layerBlur) {
     canvas.restore()
   }
-  if (node.opacity < 1) {
+  if (effectiveOpacity < 1) {
     canvas.restore()
   }
   canvas.restore()
@@ -379,8 +384,11 @@ export function renderShapeUncached(
   const shadowChild = getShadowShapeChild(node, graph)
   r.renderEffects(canvas, node, rect, hasRadius, 'behind', shadowChild)
 
-  for (let fi = 0; fi < node.fills.length; fi++) {
-    const fill = node.fills[fi]
+  // Use argument-overridden fills if present, otherwise original node fills
+  const argOverrides = r._argumentPropertyOverrides?.get(node.id)
+  const effectiveFills = argOverrides?.fills ?? node.fills
+  for (let fi = 0; fi < effectiveFills.length; fi++) {
+    const fill = effectiveFills[fi]
     if (!fill.visible) continue
     if (!r.applyFill(fill, node, graph, fi)) continue
     r.fillPaint.setAlphaf(fill.opacity)

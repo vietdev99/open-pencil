@@ -12,10 +12,14 @@ import {
 import { selectionToJSX, renderNodesToSVG } from '@penboard/core'
 
 import { useEditorStore } from '@/stores/editor'
+import { getOrCreateMetadataStore } from '@/composables/use-connections'
+import { useAIChat } from '@/composables/use-chat'
 import { menuContent, menuItem, menuSeparator } from '@/components/ui/menu'
 import { toast } from '@/composables/use-toast'
 
 const store = useEditorStore()
+const metadataStore = getOrCreateMetadataStore(store)
+const { activeTab } = useAIChat()
 
 const hasSelection = computed(() => {
   void store.state.sceneVersion
@@ -66,6 +70,27 @@ const isLocked = computed(() => {
 
 function selectedIds(): string[] {
   return [...store.state.selectedIds]
+}
+
+const hasEntities = computed(() => {
+  return metadataStore.getEntities().length > 0
+})
+
+const isFrame = computed(() => {
+  const n = singleNode.value
+  return n?.type === 'FRAME' || n?.type === 'COMPONENT' || n?.type === 'COMPONENT_SET'
+})
+
+function connectTo() {
+  activeTab.value = 'design'
+}
+
+function bindData() {
+  activeTab.value = 'design'
+}
+
+function setAIContext() {
+  activeTab.value = 'context'
 }
 
 async function copyAsText() {
@@ -289,6 +314,32 @@ const separatorClass = menuSeparator({ class: 'my-1' })
       >
         <span>{{ isLocked ? 'Unlock' : 'Lock' }}</span>
         <span class="text-[11px] text-muted">⇧⌘L</span>
+      </ContextMenuItem>
+
+      <ContextMenuSeparator :class="separatorClass" />
+
+      <ContextMenuItem
+        v-if="isFrame"
+        data-test-id="context-connect-to"
+        :class="itemClass"
+        @select="connectTo"
+      >
+        <span>Connect to...</span>
+      </ContextMenuItem>
+      <ContextMenuItem
+        v-if="hasEntities"
+        data-test-id="context-bind-data"
+        :class="itemClass"
+        @select="bindData"
+      >
+        <span>Bind data...</span>
+      </ContextMenuItem>
+      <ContextMenuItem
+        data-test-id="context-set-ai-context"
+        :class="itemClass"
+        @select="setAIContext"
+      >
+        <span>Set AI context...</span>
       </ContextMenuItem>
 
       <ContextMenuSeparator :class="separatorClass" />

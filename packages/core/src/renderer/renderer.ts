@@ -224,6 +224,8 @@ export class SkiaRenderer {
   _flashPaint: Paint | null = null
   _aiActiveNodes: Set<string> = new Set()
   _aiDoneFlashes: Array<{ nodeId: string; startTime: number }> = []
+  _connectionBadgePaint: Paint | null = null
+  _connectionArrowPaint: Paint | null = null
 
   readonly DEFAULT_FONT_SIZE = DEFAULT_FONT_SIZE
   readonly COMPONENT_SET_BORDER_WIDTH = COMPONENT_SET_BORDER_WIDTH
@@ -906,6 +908,8 @@ export class SkiaRenderer {
     this.nodePictureCache.clear()
     this.scenePicture?.delete()
     this._flashPaint?.delete()
+    this._connectionBadgePaint?.delete()
+    this._connectionArrowPaint?.delete()
     this.profiler.destroy()
     this.surface.delete()
   }

@@ -57,6 +57,12 @@ function addErdPage() {
   metadataStore.setPageType(pageId, 'erd')
   store.requestRender()
 }
+
+function addComponentPage() {
+  const pageId = store.addPage('Components')
+  metadataStore.setPageType(pageId, 'component')
+  store.requestRender()
+}
 </script>
 
 <template>
@@ -85,7 +91,7 @@ function addErdPage() {
             class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-xs text-muted hover:bg-hover hover:text-surface"
             @select="addScreenPage"
           >
-            <icon-lucide-file class="size-3 shrink-0" />
+            <icon-lucide-monitor class="size-3 shrink-0" />
             Screen
           </DropdownMenuItem>
           <DropdownMenuItem
@@ -94,6 +100,14 @@ function addErdPage() {
           >
             <icon-lucide-database class="size-3 shrink-0" />
             ERD
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            data-test-id="pages-add-component"
+            class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-xs text-muted hover:bg-hover hover:text-surface"
+            @select="addComponentPage"
+          >
+            <icon-lucide-puzzle class="size-3 shrink-0" />
+            Component
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenuRoot>
@@ -105,7 +119,8 @@ function addErdPage() {
           class="flex w-full items-center gap-1.5 rounded px-2 py-1"
         >
           <icon-lucide-database v-if="getPageType(pg.id) === 'erd'" class="size-3 shrink-0 opacity-70" />
-          <icon-lucide-file v-else class="size-3 shrink-0 opacity-70" />
+          <icon-lucide-puzzle v-else-if="getPageType(pg.id) === 'component'" class="size-3 shrink-0 opacity-70" />
+          <icon-lucide-monitor v-else class="size-3 shrink-0 opacity-70" />
           <input
             :ref="(el) => setPageInputRef(pg.id, el as HTMLInputElement | null)"
             data-test-id="pages-item-input"
@@ -135,7 +150,8 @@ function addErdPage() {
           @dblclick="startRename(pg)"
         >
           <icon-lucide-database v-if="getPageType(pg.id) === 'erd'" class="size-3 shrink-0" />
-          <icon-lucide-file v-else class="size-3 shrink-0" />
+          <icon-lucide-puzzle v-else-if="getPageType(pg.id) === 'component'" class="size-3 shrink-0" />
+          <icon-lucide-monitor v-else class="size-3 shrink-0" />
           <span class="truncate">{{ pg.name }}</span>
         </button>
       </div>

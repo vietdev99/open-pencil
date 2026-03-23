@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
-status: unknown
-stopped_at: Completed 18-02-PLAN.md
-last_updated: "2026-03-23T20:51:01.908Z"
+status: complete
+stopped_at: Completed 18-03-PLAN.md
+last_updated: "2026-03-23T20:57:11.000Z"
 progress:
   total_phases: 10
-  completed_phases: 8
+  completed_phases: 10
   total_plans: 25
-  completed_plans: 24
+  completed_plans: 25
 ---
 
 # Project State: PenBoard
@@ -20,8 +20,8 @@ progress:
 
 ## Current Position
 
-Phase: 18 (mcp-extensions) — EXECUTING
-Plan: 3 of 3
+Phase: 18 (mcp-extensions) — COMPLETE
+Plan: 3 of 3 (all complete)
 
 ## Project Reference
 
@@ -76,6 +76,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 | Phase 17-workflow-visualization P02 | 6min | 2 tasks | 6 files |
 | Phase 18-mcp-extensions P01 | 7min | 2 tasks | 4 files |
 | Phase 18-mcp-extensions P02 | 10min | 2 tasks | 6 files |
+| Phase 18-mcp-extensions P03 | 5min | 2 tasks | 7 files |
 
 ## Milestone History
 
@@ -138,6 +139,8 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 18-mcp-extensions]: PenBoard tools registered before workspace tools in MCP session creation order
 - [Phase 18-mcp-extensions]: Workspace tools use node:fs/promises for server-side filesystem ops, workspace path resolved via browser RPC
 - [Phase 18-mcp-extensions]: FlowTab uses Tauri fs plugin for reading .penboard/flows/, resolves workspace path via documentFilePath + metadata store
+- [Phase 18-mcp-extensions]: sendToBrowser exposed from startServer return for stdio entry reuse, all logging to stderr in stdio mode
+- [Phase 18-mcp-extensions]: Tauri externalBin at binaries/penboard-mcp matching existing capabilities sidecar entry
 
 ### Pending Todos
 
@@ -151,6 +154,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T20:51:01.906Z
-Stopped at: Completed 18-02-PLAN.md
-Resume: Phase 17 complete. All workflow visualization plans done. Graph builder, mermaid generator, export utils, reactive composable, and full WorkflowPanel UI integrated into editor layout.
+Last session: 2026-03-23T20:57:11.000Z
+Stopped at: Completed 18-03-PLAN.md
+Resume: Phase 18 complete. All MCP extension plans done. PenBoard tools, workspace tools, and standalone sidecar binary with dual stdio+HTTP transport.

@@ -51,7 +51,7 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
 - [x] **Phase 15: Component Arguments** - 5 argument types, drag-connect binding, resolution pipeline (completed 2026-03-23)
 - [x] **Phase 16: Interactive Preview** - Tauri WebviewWindow preview with navigation and live data (completed 2026-03-23)
 - [x] **Phase 17: Workflow Visualization** - Auto-generated Mermaid diagrams from connections and entities (completed 2026-03-23)
-- [ ] **Phase 18: MCP Extensions** - All MCP tools + standalone sidecar binary for external agents
+- [x] **Phase 18: MCP Extensions** - All MCP tools + standalone sidecar binary for external agents (completed 2026-03-23)
 - [ ] **Phase 19: Storyboard UI Polish** - Page tab icons, context menu extensions, cross-platform E2E tests
 
 ## Phase Details
@@ -224,7 +224,7 @@ Plans:
   4. MCP client can export workflow diagram as Mermaid text or SVG
   5. MCP server runs as a standalone sidecar binary installable into Claude Code, Codex, and Gemini CLI configs
 
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] 18-01-PLAN.md — PenBoard MCP tools (entities, connections, bindings, context, preview, workflow) + browser handlers
@@ -274,5 +274,5 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 15. Component Arguments | 3/3 | Complete    | 2026-03-23 | - |
 | 16. Interactive Preview | 2/2 | Complete    | 2026-03-23 | - |
 | 17. Workflow Visualization | 2/2 | Complete    | 2026-03-23 | - |
-| 18. MCP Extensions | 2/3 | In Progress|  | - |
+| 18. MCP Extensions | 3/3 | Complete   | 2026-03-23 | - |
 | 19. Storyboard UI Polish | v2.0 | 0/0 | Not started | - |

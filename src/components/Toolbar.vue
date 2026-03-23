@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
 import {
   DropdownMenuRoot,
   DropdownMenuTrigger,
@@ -25,16 +24,17 @@ import IconLock from '~icons/lucide/lock'
 
 import { menuContent, menuItem } from '@/components/ui/menu'
 import Tip from '@/components/Tip.vue'
-import { ACTION_TOAST_DURATION } from '@/constants'
+import { useActionToast } from '@/composables/use-action-toast'
 import { useEditorStore } from '@/stores/editor'
 import { toolIcons } from '@/utils/tools'
-import { ToolbarRoot, ToolbarItem, useEditorCommands, useViewportKind } from '@open-pencil/vue'
+import { ToolbarRoot, ToolbarItem, useEditorCommands, useToolbarState, useViewportKind } from '@open-pencil/vue'
 import type { Component } from 'vue'
-import type { EditorToolDef, Tool } from '@open-pencil/vue'
+import type { Tool } from '@open-pencil/vue'
 
 const store = useEditorStore()
 const { isMobile } = useViewportKind()
 const { getCommand } = useEditorCommands()
+const { showActionToast } = useActionToast()
 
 const toolLabels: Record<Tool, string> = {
   SELECT: 'Move',
@@ -64,15 +64,6 @@ const toolShortcuts: Record<Tool, string> = {
   HAND: 'H'
 }
 
-function isActive(tool: EditorToolDef, activeTool: Tool): boolean {
-  if (tool.key === activeTool) return true
-  return tool.flyout?.includes(activeTool) ?? false
-}
-
-function activeKeyForTool(tool: EditorToolDef, activeTool: Tool): Tool {
-  if (tool.flyout?.includes(activeTool)) return activeTool
-  return tool.key
-}
 
 interface ActionItem {
   icon: Component
@@ -96,23 +87,13 @@ const arrangeActions: ActionItem[] = [
   { icon: IconLock, label: 'Lock', action: () => getCommand('selection.toggleLock').run() }
 ]
 
-const CATEGORY_COUNT = 3
-const mobileCategory = ref(0)
-const hasPrev = computed(() => mobileCategory.value > 0)
-const hasNext = computed(() => mobileCategory.value < CATEGORY_COUNT - 1)
-
-let toastTimer: ReturnType<typeof setTimeout> | undefined
+const { mobileCategory, slideDirection, hasPrev, hasNext, isActive, activeKeyForTool, goPrev, goNext } =
+  useToolbarState()
 
 function onActionTap(item: ActionItem) {
   item.action()
-  store.state.actionToast = item.label
-  clearTimeout(toastTimer)
-  toastTimer = setTimeout(() => {
-    store.state.actionToast = null
-  }, ACTION_TOAST_DURATION)
+  showActionToast(item.label)
 }
-
-const slideDirection = ref(1)
 
 const slideVariants = {
   initial: (dir: unknown) => ({ opacity: 0, x: (dir as number) * 20 }),
@@ -120,17 +101,6 @@ const slideVariants = {
   exit: (dir: unknown) => ({ opacity: 0, x: (dir as number) * -20 })
 }
 
-function goPrev() {
-  if (!hasPrev.value) return
-  slideDirection.value = -1
-  mobileCategory.value--
-}
-
-function goNext() {
-  if (!hasNext.value) return
-  slideDirection.value = 1
-  mobileCategory.value++
-}
 </script>
 
 <template>

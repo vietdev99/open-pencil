@@ -18,15 +18,13 @@ import IconChevronRight from '~icons/lucide/chevron-right'
 
 import { computed } from 'vue'
 
-import { useEditorCommands, useInlineRename, useMenuModel } from '@open-pencil/vue'
+import { useInlineRename } from '@open-pencil/vue'
 import { menuContent, menuItem, menuSeparator } from '@/components/ui/menu'
 import { IS_TAURI } from '@/constants'
-import { openFileDialog } from '@/composables/use-menu'
+import { useAppMenu } from '@/composables/use-app-menu'
 import { useEditorStore } from '@/stores/editor'
 
 const store = useEditorStore()
-const { menuItem: commandMenuItem } = useEditorCommands()
-const { appMenu } = useMenuModel()
 
 const DOCUMENT_NAME_ID = 'document-name'
 const rename = useInlineRename<'document-name'>((_id, name) => {
@@ -66,132 +64,7 @@ interface MenuSeparator {
 
 type MenuEntry = MenuAction | MenuSeparator
 
-const fileMenu: MenuEntry[] = [
-  {
-    label: 'New',
-    shortcut: `${mod}N`,
-    action: () => import('@/stores/tabs').then((m) => m.createTab())
-  },
-  { label: 'Open…', shortcut: `${mod}O`, action: () => openFileDialog() },
-  { separator: true },
-  { label: 'Save', shortcut: `${mod}S`, action: () => store.saveFigFile() },
-  { label: 'Save as…', shortcut: `${mod}⇧S`, action: () => store.saveFigFileAs() },
-  { separator: true },
-  {
-    label: 'Export selection…',
-    shortcut: `${mod}⇧E`,
-    action: () => {
-      if (store.state.selectedIds.size > 0) store.exportSelection(1, 'PNG')
-    },
-    disabled: store.state.selectedIds.size === 0
-  },
-  { separator: true },
-  {
-    label: 'Auto-save to local file',
-    get checked() {
-      return store.state.autosaveEnabled
-    },
-    onCheckedChange: (v: boolean) => {
-      store.state.autosaveEnabled = v
-    }
-  }
-]
-
-const textMenu: MenuEntry[] = [
-  { label: 'Bold', shortcut: `${mod}B` },
-  { label: 'Italic', shortcut: `${mod}I` },
-  { label: 'Underline', shortcut: `${mod}U` }
-]
-
-const topMenus = [
-  { label: 'File', items: fileMenu },
-  ...appMenu.value.map((menu) => {
-    if (menu.label === 'View') {
-      return {
-        label: 'View',
-        items: [
-          commandMenuItem('view.zoom100', `${mod}0`),
-          commandMenuItem('view.zoomFit', `${mod}1`),
-          commandMenuItem('view.zoomSelection', `${mod}2`),
-          {
-            label: 'Zoom in',
-            shortcut: `${mod}=`,
-            action: () => store.applyZoom(-100, window.innerWidth / 2, window.innerHeight / 2)
-          },
-          {
-            label: 'Zoom out',
-            shortcut: `${mod}-`,
-            action: () => store.applyZoom(100, window.innerWidth / 2, window.innerHeight / 2)
-          },
-          { separator: true },
-          {
-            label: 'Performance profiler',
-            get checked() {
-              return store.renderer?.profiler.hudVisible ?? false
-            },
-            onCheckedChange: () => {
-              store.toggleProfiler()
-            }
-          }
-        ]
-      }
-    }
-
-    if (menu.label === 'Edit') {
-      return {
-        label: 'Edit',
-        items: [
-          commandMenuItem('edit.undo', `${mod}Z`),
-          commandMenuItem('edit.redo', `${mod}⇧Z`),
-          { separator: true },
-          { label: 'Copy', shortcut: `${mod}C` },
-          { label: 'Paste', shortcut: `${mod}V` },
-          commandMenuItem('selection.duplicate', `${mod}D`),
-          commandMenuItem('selection.delete', '⌫'),
-          { separator: true },
-          commandMenuItem('selection.selectAll', `${mod}A`)
-        ]
-      }
-    }
-
-    if (menu.label === 'Object') {
-      return {
-        label: 'Object',
-        items: [
-          commandMenuItem('selection.group', `${mod}G`),
-          commandMenuItem('selection.ungroup', `${mod}⇧G`),
-          { separator: true },
-          commandMenuItem('selection.createComponent', `${mod}⌥K`),
-          commandMenuItem('selection.createComponentSet'),
-          commandMenuItem('selection.detachInstance'),
-          { separator: true },
-          commandMenuItem('selection.bringToFront', ']'),
-          commandMenuItem('selection.sendToBack', '[')
-        ]
-      }
-    }
-
-    if (menu.label === 'Arrange') {
-      return {
-        label: 'Arrange',
-        items: [
-          commandMenuItem('selection.wrapInAutoLayout', '⇧A'),
-          { separator: true },
-          { label: 'Align left', shortcut: '⌥A' },
-          { label: 'Align center', shortcut: '⌥H' },
-          { label: 'Align right', shortcut: '⌥D' },
-          { separator: true },
-          { label: 'Align top', shortcut: '⌥W' },
-          { label: 'Align middle', shortcut: '⌥V' },
-          { label: 'Align bottom', shortcut: '⌥S' }
-        ]
-      }
-    }
-
-    return menu
-  }),
-  { label: 'Text', items: textMenu }
-]
+const { topMenus } = useAppMenu(mod)
 </script>
 
 <template>

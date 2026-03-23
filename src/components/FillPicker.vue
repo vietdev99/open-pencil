@@ -9,6 +9,7 @@ import ImageFillPicker from './ImageFillPicker.vue'
 import { useFillPicker } from '@open-pencil/vue'
 
 import Tip from './Tip.vue'
+import { popover } from './ui/popover'
 
 import type { Fill } from '@open-pencil/core'
 
@@ -24,6 +25,7 @@ function tabClass(active: boolean) {
 
 const { fill } = defineProps<{ fill: Fill }>()
 const emit = defineEmits<{ update: [fill: Fill] }>()
+const cls = popover()
 
 const { category, swatchBg, toSolid, toGradient, toImage } = useFillPicker(
   computed(() => fill),
@@ -43,7 +45,7 @@ const { category, swatchBg, toSolid, toGradient, toImage } = useFillPicker(
 
     <PopoverPortal>
       <PopoverContent
-        class="z-[100] w-60 rounded-lg border border-border bg-panel p-2 shadow-xl"
+        :class="cls.content({ class: 'w-60 p-2' })"
         :side-offset="4"
         side="left"
       >

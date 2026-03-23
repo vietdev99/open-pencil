@@ -16,8 +16,10 @@ import {
   rejectCurrentPermission,
   respondToPermission
 } from '@/ai/acp-permission'
+import { dialog } from '@/components/ui/dialog'
 
 const open = computed(() => currentPermission.value !== null)
+const cls = dialog()
 
 interface ToolCallInfo {
   title?: string
@@ -56,10 +58,10 @@ function handleDismiss() {
 <template>
   <AlertDialogRoot :open="open">
     <AlertDialogPortal>
-      <AlertDialogOverlay class="fixed inset-0 z-50 bg-black/50" @click="handleDismiss" />
+      <AlertDialogOverlay :class="cls.overlay({ class: 'z-50' })" @click="handleDismiss" />
       <AlertDialogContent
         data-test-id="acp-permission-dialog"
-        class="fixed top-1/2 left-1/2 z-50 w-80 -translate-x-1/2 -translate-y-1/2 rounded-lg border border-border bg-panel p-4 shadow-xl"
+        :class="cls.content({ class: 'w-80 p-4 rounded-lg shadow-xl' })"
         @escape-key-down="handleDismiss"
       >
         <AlertDialogTitle class="text-sm font-semibold text-surface">

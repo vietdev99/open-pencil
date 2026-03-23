@@ -76,6 +76,8 @@ import {
   drawPenOverlay as drawPenOverlayFn,
   drawRemoteCursors as drawRemoteCursorsFn
 } from './pen-overlay'
+import { SkiaErdRenderer } from './erd-renderer'
+import type { DataEntity } from '@penboard/penboard'
 import { drawRulers as drawRulersFn } from './rulers'
 import {
   drawSectionTitles as drawSectionTitlesFn,
@@ -184,6 +186,18 @@ export interface RenderOverlays {
   offScreenIndicators?: Array<{ pageName: string; direction: 'left' | 'right' | 'top' | 'bottom'; position: number }>
   /** Whether currently panning/zooming (skip badges for performance) */
   isPanningOrZooming?: boolean
+
+  // --- ERD page overlays ---
+  /** Whether the current page is an ERD page */
+  isErdPage?: boolean
+  /** Data entities to render on ERD page */
+  erdEntities?: DataEntity[]
+  /** Currently selected entity ID on ERD page */
+  erdSelectedEntityId?: string | null
+  /** Currently hovered entity ID on ERD page */
+  erdHoveredEntityId?: string | null
+  /** Drag offset for entity being dragged on ERD page */
+  erdDragOffset?: { entityId: string; dx: number; dy: number } | null
 }
 
 export class SkiaRenderer {
@@ -252,6 +266,7 @@ export class SkiaRenderer {
   _connectionBadgePaint: Paint | null = null
   _connectionArrowPaint: Paint | null = null
   _connectionDimPaint: Paint | null = null
+  private erdRenderer: SkiaErdRenderer | null = null
 
   readonly DEFAULT_FONT_SIZE = DEFAULT_FONT_SIZE
   readonly COMPONENT_SET_BORDER_WIDTH = COMPONENT_SET_BORDER_WIDTH
@@ -697,6 +712,20 @@ export class SkiaRenderer {
     this.worldViewport = prevViewport
   }
 
+  renderErdPage(
+    canvas: Canvas,
+    entities: DataEntity[],
+    selectedEntityId: string | null,
+    hoveredEntityId: string | null,
+    dragOffset?: { entityId: string; dx: number; dy: number } | null,
+  ): void {
+    if (!this.erdRenderer) this.erdRenderer = new SkiaErdRenderer(this.ck)
+    this.erdRenderer.renderErd(
+      canvas, entities, this.zoom, this.panX, this.panY,
+      selectedEntityId, hoveredEntityId, dragOffset,
+    )
+  }
+
   render(
     graph: SceneGraph,
     selectedIds: Set<string>,
@@ -709,6 +738,34 @@ export class SkiaRenderer {
     graph.clearAbsPosCache()
 
     const canvas = this.surface.getCanvas()
+
+    // --- ERD page: dedicated rendering pipeline ---
+    if (overlays.isErdPage && overlays.erdEntities) {
+      this.renderErdPage(
+        canvas,
+        overlays.erdEntities,
+        overlays.erdSelectedEntityId ?? null,
+        overlays.erdHoveredEntityId ?? null,
+        overlays.erdDragOffset,
+      )
+      // Still draw rulers if enabled
+      canvas.save()
+      canvas.scale(this.dpr, this.dpr)
+      p.beginPhase('render:rulers')
+      if (this.showRulers) this.drawRulers(canvas, graph, selectedIds)
+      p.endPhase('render:rulers')
+      p.drawHUD(canvas, this.showRulers)
+      canvas.restore()
+
+      p.beginPhase('render:flush')
+      this.surface.flush()
+      p.endPhase('render:flush')
+      p.setNodeCounts(0, 0)
+      p.endFrame()
+      return
+    }
+
+    // --- Normal scene rendering pipeline ---
     canvas.clear(this.ck.Color4f(this.pageColor.r, this.pageColor.g, this.pageColor.b, 1))
 
     this.worldViewport = {

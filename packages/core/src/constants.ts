@@ -280,3 +280,17 @@ export const CJK_FALLBACK_FAMILIES_LINUX = [
 ]
 
 export const CJK_GOOGLE_FONT = 'Noto Sans SC'
+
+// ERD renderer colors
+export const ERD_NODE_HEADER_BG = '#3b82f6'
+export const ERD_NODE_BODY_BG = '#1e293b'
+export const ERD_NODE_BODY_BG_LIGHT = '#f8fafc'
+export const ERD_NODE_BORDER = '#334155'
+export const ERD_NODE_TEXT = '#e2e8f0'
+export const ERD_NODE_TEXT_LIGHT = '#334155'
+export const ERD_RELATION_LINE = '#64748b'
+export const ERD_RELATION_LINE_SELECTED = '#3b82f6'
+export const ERD_PK_BADGE_COLOR = '#f59e0b'
+export const ERD_FK_BADGE_COLOR = '#8b5cf6'
+export const ERD_SELECTION_BLUE = '#3b82f6'
+export const ERD_HOVER_BLUE = '#60a5fa'

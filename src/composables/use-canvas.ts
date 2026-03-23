@@ -5,6 +5,7 @@ import { getCanvasKit, getGpuBackend, SkiaRenderer, erdHitTest } from '@penboard
 import type { RenderOverlays } from '@penboard/core'
 import { getOrCreateMetadataStore } from '@/composables/use-connections'
 import type { ScreenConnection } from '@penboard/penboard'
+import { resolveDataBinding, getNodeData } from '@penboard/penboard'
 
 import type { EditorStore } from '@/stores/editor'
 import type { CanvasKit } from 'canvaskit-wasm'
@@ -276,6 +277,37 @@ export function useCanvas(canvasRef: Ref<HTMLCanvasElement | null>, store: Edito
             dy: (erdDragState.value.currentY - erdDragState.value.startY) / store.state.zoom,
           }
         : null
+    }
+
+    // --- Data binding text overrides ---
+    if (!isErdPage) {
+      const entities = ms.getEntities()
+      if (entities.length > 0) {
+        const pageNode = store.graph.getNode(store.state.currentPageId)
+        if (pageNode) {
+          const allOverrides = new Map<string, string>()
+          const walkForBindings = (nodeId: string) => {
+            const node = store.graph.getNode(nodeId)
+            if (!node) return
+            const data = getNodeData(node)
+            if (data.dataBinding) {
+              const overrides = resolveDataBinding(store.graph, nodeId, entities)
+              for (const [id, text] of overrides) {
+                allOverrides.set(id, text)
+              }
+            }
+            for (const childId of node.childIds) {
+              walkForBindings(childId)
+            }
+          }
+          for (const childId of pageNode.childIds) {
+            walkForBindings(childId)
+          }
+          if (allOverrides.size > 0) {
+            overlays.dataBindingOverrides = allOverrides
+          }
+        }
+      }
     }
 
     renderer.render(

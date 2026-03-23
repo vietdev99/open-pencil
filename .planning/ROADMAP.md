@@ -89,7 +89,7 @@ Plans:
   2. Context notes are included in AI generation and chat prompts (observable in AI behavior)
   3. Context notes survive undo/redo, copy/paste, and file save/reload without loss
 
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
 - [ ] 11-01-PLAN.md — Context composables + ContextTab.vue property panel UI + collect-context utility
@@ -239,7 +239,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 9. MCP Integration | v1.1 | 2/2 | Complete | 2026-03-20 |
 | 9.1 PenBoard Workspace | v1.1 | 2/2 | Complete | 2026-03-23 |
 | 10. Foundation | 4/4 | Complete    | 2026-03-23 | - |
-| 11. Context Annotations | v2.0 | 0/2 | Planned | - |
+| 11. Context Annotations | 1/2 | In Progress|  | - |
 | 12. Screen Connections | v2.0 | 0/3 | Planned | - |
 | 13. Data Entities & ERD | v2.0 | 0/0 | Not started | - |
 | 14. Data Binding | v2.0 | 0/0 | Not started | - |

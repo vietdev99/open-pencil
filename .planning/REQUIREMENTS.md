@@ -13,10 +13,10 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 
 ### Foundation & Rebrand
 
-- [ ] **FORK-01**: Fork upstream OpenPencil v1.0, re-brand to PenBoard (app name, package, window titles, icons)
-- [ ] **FORK-02**: Extend SceneGraph schema with PenBoard metadata (connections[], dataEntities[], per-node context/dataBinding)
-- [ ] **FORK-03**: .pb migration tool imports v1.1 JSON files into v2.0 Kiwi binary format preserving all extension data
-- [ ] **FORK-04**: Tauri capabilities configured for all PenBoard permissions (fs, dialog, opener, webview)
+- [x] **FORK-01**: Fork upstream OpenPencil v1.0, re-brand to PenBoard (app name, package, window titles, icons)
+- [x] **FORK-02**: Extend SceneGraph schema with PenBoard metadata (connections[], dataEntities[], per-node context/dataBinding)
+- [x] **FORK-03**: .pb migration tool imports v1.1 JSON files into v2.0 Kiwi binary format preserving all extension data
+- [x] **FORK-04**: Tauri capabilities configured for all PenBoard permissions (fs, dialog, opener, webview)
 
 ### Screen Connections
 
@@ -40,9 +40,9 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 
 ### Context Annotations
 
-- [ ] **CTX-01**: User can view/edit AI context textarea for any selected element in property panel
+- [x] **CTX-01**: User can view/edit AI context textarea for any selected element in property panel
 - [ ] **CTX-02**: Context annotations injected into AI generation/chat prompts
-- [ ] **CTX-03**: Context persists through undo/redo, copy/paste, save/reload
+- [x] **CTX-03**: Context persists through undo/redo, copy/paste, save/reload
 
 ### Interactive HTML Preview
 
@@ -114,10 +114,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FORK-01 | Phase 10 | Pending |
-| FORK-02 | Phase 10 | Pending |
-| FORK-03 | Phase 10 | Pending |
-| FORK-04 | Phase 10 | Pending |
+| FORK-01 | Phase 10 | Complete |
+| FORK-02 | Phase 10 | Complete |
+| FORK-03 | Phase 10 | Complete |
+| FORK-04 | Phase 10 | Complete |
 | CONN-01 | Phase 12 | Pending |
 | CONN-02 | Phase 12 | Pending |
 | CONN-03 | Phase 12 | Pending |
@@ -129,9 +129,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BIND-02 | Phase 14 | Pending |
 | BIND-03 | Phase 14 | Pending |
 | BIND-04 | Phase 14 | Pending |
-| CTX-01 | Phase 11 | Pending |
+| CTX-01 | Phase 11 | Complete |
 | CTX-02 | Phase 11 | Pending |
-| CTX-03 | Phase 11 | Pending |
+| CTX-03 | Phase 11 | Complete |
 | PREV-01 | Phase 16 | Pending |
 | PREV-02 | Phase 16 | Pending |
 | PREV-03 | Phase 16 | Pending |

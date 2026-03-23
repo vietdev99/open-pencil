@@ -3,32 +3,32 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
 status: unknown
-stopped_at: Phase 10 planned
-last_updated: "2026-03-23T11:12:52.986Z"
+stopped_at: Completed 11-01-PLAN.md
+last_updated: "2026-03-23T16:29:33.772Z"
 progress:
   total_phases: 10
-  completed_phases: 0
-  total_plans: 4
-  completed_plans: 0
+  completed_phases: 1
+  total_plans: 6
+  completed_plans: 5
 ---
 
 # Project State: PenBoard
 
 **Last Updated:** 2026-03-23
 **Milestone:** v2.0 Upstream Alignment
-**Overall Status:** READY TO EXECUTE
+**Overall Status:** EXECUTING
 
 ## Current Position
 
-Phase: 10 (Foundation) — EXECUTING
-Plan: 1 of 4
+Phase: 11 (context-annotations) — EXECUTING
+Plan: 2 of 2
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-03-23)
 
 **Core value:** Visual design canvas + storyboard intelligence with data-driven design
-**Current focus:** Phase 10 — Foundation
+**Current focus:** Phase 11 — context-annotations
 
 ## Performance Metrics
 
@@ -49,7 +49,14 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 | Phase 09 | 2 | 14min | 7min |
 | Phase 09.1 | 2 | 14min | 7min |
 
-*v2.0 metrics will be tracked from Phase 10 onward*
+**By Phase (v2.0):**
+
+| Phase | Plans | Total | Avg/Plan |
+| ----- | ----- | ----- | -------- |
+| Phase 10 | 4/4 | 42min | 11min |
+
+*v2.0 metrics tracked from Phase 10 onward*
+| Phase 11-context-annotations P01 | 8min | 2 tasks | 9 files |
 
 ## Milestone History
 
@@ -63,10 +70,20 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 Decisions logged in PROJECT.md Key Decisions table.
 
 - [v2.0] Tech stack transition: React 19 -> Vue 3, Electron -> Tauri 2, Zustand -> Vue reactive, Nitro -> Tauri commands
-- [v2.0] SceneGraph extension: document-level metadata (connections[], dataEntities[]) + per-node fields (context, dataBinding)
-- [v2.0] File format: extend Kiwi binary codec, build .pb JSON -> Kiwi migration tool
+- [v2.0] SceneGraph extension: hybrid A+B confirmed -- pluginData for per-node (context, dataBinding), penboard.json sidecar for document-level (connections[], dataEntities[])
+- [v2.0] File format: pluginData (Kiwi field 204) for per-node metadata + penboard.json sidecar in ZIP for document-level data (replaces "extend Kiwi binary codec" decision)
 - [v2.0] MCP server: standalone sidecar binary via `bun build --compile` (not Nitro route)
 - [v2.0] Preview: Tauri WebviewWindow + IPC (not Nitro server + window.open)
+- [v2.0] Tauri app identifier: dev.penboard.app (not net.dannote.open-pencil)
+- [v2.0] Tauri capabilities split: default.json (upstream) + penboard.json (extension permissions)
+- [v2.0] Per-node metadata: pluginData composite key 'dev.penboard:penboard' stores JSON-serialized PenBoardNodeExtensions
+- [v2.0] Document-level metadata: PenBoardMetadataStore class manages connections/entities with event system, backed by sidecarJson
+- [v2.0] SceneGraph.sidecarJson: generic Map<string,unknown> for any package to store ZIP sidecar data
+- [v2.0] .pb import: FlatNode uses loose property spread to preserve all v1.1 fields without explicit mapping
+- [v2.0] MCP sidecar PoC: bun build --compile produces 110MB working binary (Phase 18 de-risked)
+- [Phase 11-context-annotations]: Used generateText from ai SDK v6 for one-shot AI suggest instead of routing through chat flow
+- [Phase 11-context-annotations]: Exported createModel from useAIChat for standalone AI model creation
+- [Phase 11-context-annotations]: Added @penboard/penboard workspace dependency + tsconfig path alias for src/ imports
 
 ### Pending Todos
 
@@ -74,12 +91,12 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ### Blockers/Concerns
 
-- @open-pencil/core SceneGraph public API is LOW confidence -- must verify extension mechanism in Phase 10 spike
+- @open-pencil/core SceneGraph public API: RESOLVED -- spike confirmed hybrid pluginData + sidecar JSON approach
 - Upstream component/instance model may conflict with PenBoard's 5-type argument system -- study before Phase 15
-- `bun build --compile` for MCP sidecar needs PoC spike before Phase 18
+- `bun build --compile` for MCP sidecar: RESOLVED -- PoC confirms 110MB binary, responds to JSON-RPC correctly
 
 ## Session Continuity
 
-Last session: 2026-03-23T12:00:00.000Z
-Stopped at: Phase 10 planned
-Resume: `/gsd:execute-phase 10` to execute Foundation phase
+Last session: 2026-03-23T16:29:33.769Z
+Stopped at: Completed 11-01-PLAN.md
+Resume: Phase 10 complete. Next: Phase 11+ (to be planned)

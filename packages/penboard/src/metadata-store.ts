@@ -10,7 +10,7 @@
 import type { SceneGraph } from '@penboard/core'
 import type { PenBoardDocumentMetadata } from './types/metadata'
 import type { ScreenConnection } from './types/connection'
-import type { DataEntity } from './types/data-entity'
+import type { DataEntity, DataField, DataRow } from './types/data-entity'
 
 export const PENBOARD_SIDECAR_KEY = 'penboard.json'
 
@@ -21,6 +21,12 @@ export type MetadataEventType =
   | 'entity:created'
   | 'entity:updated'
   | 'entity:deleted'
+  | 'field:created'
+  | 'field:updated'
+  | 'field:deleted'
+  | 'row:created'
+  | 'row:updated'
+  | 'row:deleted'
 
 export type MetadataListener = (type: MetadataEventType, id: string) => void
 
@@ -145,7 +151,78 @@ export class PenBoardMetadataStore {
     const idx = this.dataEntities.findIndex((e) => e.id === id)
     if (idx < 0) return
     this.dataEntities.splice(idx, 1)
+    // Cascade: remove relation fields in other entities that reference the deleted entity
+    for (const entity of this.dataEntities) {
+      entity.fields = entity.fields.filter((f) => f.relationEntityId !== id)
+    }
     this.emit('entity:deleted', id)
+  }
+
+  // --- Field CRUD ---
+
+  addField(entityId: string, field: DataField): void {
+    const entity = this.dataEntities.find((e) => e.id === entityId)
+    if (!entity) return
+    entity.fields.push(field)
+    this.emit('field:created', field.id)
+  }
+
+  updateField(entityId: string, fieldId: string, changes: Partial<DataField>): void {
+    const entity = this.dataEntities.find((e) => e.id === entityId)
+    if (!entity) return
+    const idx = entity.fields.findIndex((f) => f.id === fieldId)
+    if (idx < 0) return
+    entity.fields[idx] = { ...entity.fields[idx], ...changes }
+    this.emit('field:updated', fieldId)
+  }
+
+  removeField(entityId: string, fieldId: string): void {
+    const entity = this.dataEntities.find((e) => e.id === entityId)
+    if (!entity) return
+    const idx = entity.fields.findIndex((f) => f.id === fieldId)
+    if (idx < 0) return
+    entity.fields.splice(idx, 1)
+    // Clean up field values from all rows
+    for (const row of entity.rows) {
+      delete row.values[fieldId]
+    }
+    this.emit('field:deleted', fieldId)
+  }
+
+  // --- Row CRUD ---
+
+  addRow(entityId: string, row: DataRow): void {
+    const entity = this.dataEntities.find((e) => e.id === entityId)
+    if (!entity) return
+    entity.rows.push(row)
+    this.emit('row:created', row.id)
+  }
+
+  updateRow(entityId: string, rowId: string, fieldId: string, value: unknown): void {
+    const entity = this.dataEntities.find((e) => e.id === entityId)
+    if (!entity) return
+    const row = entity.rows.find((r) => r.id === rowId)
+    if (!row) return
+    row.values[fieldId] = value
+    this.emit('row:updated', rowId)
+  }
+
+  removeRow(entityId: string, rowId: string): void {
+    const entity = this.dataEntities.find((e) => e.id === entityId)
+    if (!entity) return
+    const idx = entity.rows.findIndex((r) => r.id === rowId)
+    if (idx < 0) return
+    entity.rows.splice(idx, 1)
+    this.emit('row:deleted', rowId)
+  }
+
+  // --- ERD Position ---
+
+  updateEntityErdPosition(entityId: string, pos: { x: number; y: number }): void {
+    const entity = this.dataEntities.find((e) => e.id === entityId)
+    if (!entity) return
+    entity.erdPosition = pos
+    this.emit('entity:updated', entityId)
   }
 
   // --- Workspace ---

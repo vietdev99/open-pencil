@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
 status: unknown
-stopped_at: Completed 17-02-PLAN.md
-last_updated: "2026-03-23T20:28:26.304Z"
+stopped_at: Completed 18-01-PLAN.md
+last_updated: "2026-03-23T20:47:37.334Z"
 progress:
   total_phases: 10
   completed_phases: 8
-  total_plans: 22
-  completed_plans: 22
+  total_plans: 25
+  completed_plans: 23
 ---
 
 # Project State: PenBoard
@@ -20,15 +20,15 @@ progress:
 
 ## Current Position
 
-Phase: 17 (workflow-visualization) — COMPLETE
-Plan: 2 of 2 (all complete)
+Phase: 18 (mcp-extensions) — EXECUTING
+Plan: 2 of 3
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-03-23)
 
 **Core value:** Visual design canvas + storyboard intelligence with data-driven design
-**Current focus:** Phase 17 — workflow-visualization
+**Current focus:** Phase 18 — mcp-extensions
 
 ## Performance Metrics
 
@@ -74,6 +74,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 | Phase 16-interactive-preview P02 | 9min | 2 tasks | 2 files |
 | Phase 17-workflow-visualization P01 | 5min | 2 tasks | 6 files |
 | Phase 17-workflow-visualization P02 | 6min | 2 tasks | 6 files |
+| Phase 18-mcp-extensions P01 | 7min | 2 tasks | 4 files |
 
 ## Milestone History
 
@@ -132,6 +133,8 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 17-workflow-visualization]: Mermaid dark theme + securityLevel loose for click-to-navigate on SVG nodes
 - [Phase 17-workflow-visualization]: WorkflowPanel uses SplitterGroup resize (not internal drag handle) for consistent splitter UX
 - [Phase 17-workflow-visualization]: Conditional vertical SplitterGroup wrapping center panel based on showWorkflowPanel state
+- [Phase 18-mcp-extensions]: SVG workflow export returns mermaid text with note instead of server-side DOM rendering
+- [Phase 18-mcp-extensions]: PenBoard tools registered before workspace tools in MCP session creation order
 
 ### Pending Todos
 
@@ -145,6 +148,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T20:22:12Z
-Stopped at: Completed 17-02-PLAN.md
+Last session: 2026-03-23T20:47:37.331Z
+Stopped at: Completed 18-01-PLAN.md
 Resume: Phase 17 complete. All workflow visualization plans done. Graph builder, mermaid generator, export utils, reactive composable, and full WorkflowPanel UI integrated into editor layout.

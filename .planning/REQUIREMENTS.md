@@ -59,10 +59,10 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 
 ### MCP Extensions
 
-- [ ] **MCP-01**: MCP tools for connection CRUD, entity management, data binding operations
-- [ ] **MCP-02**: MCP tool for preview generation
-- [ ] **MCP-03**: MCP tool for context read/write on any node
-- [ ] **MCP-04**: MCP tool for workflow export (Mermaid text/SVG)
+- [x] **MCP-01**: MCP tools for connection CRUD, entity management, data binding operations
+- [x] **MCP-02**: MCP tool for preview generation
+- [x] **MCP-03**: MCP tool for context read/write on any node
+- [x] **MCP-04**: MCP tool for workflow export (Mermaid text/SVG)
 - [ ] **MCP-05**: MCP workspace tools (flow/doc CRUD, format-flow, project-context)
 - [ ] **MCP-06**: MCP server runs as standalone sidecar binary compatible with Claude Code/Codex/Gemini CLI
 
@@ -139,10 +139,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | WF-01 | Phase 17 | Complete |
 | WF-02 | Phase 17 | Complete |
 | WF-03 | Phase 17 | Complete |
-| MCP-01 | Phase 18 | Pending |
-| MCP-02 | Phase 18 | Pending |
-| MCP-03 | Phase 18 | Pending |
-| MCP-04 | Phase 18 | Pending |
+| MCP-01 | Phase 18 | Complete |
+| MCP-02 | Phase 18 | Complete |
+| MCP-03 | Phase 18 | Complete |
+| MCP-04 | Phase 18 | Complete |
 | MCP-05 | Phase 18 | Pending |
 | MCP-06 | Phase 18 | Pending |
 | ARG-01 | Phase 15 | Complete |

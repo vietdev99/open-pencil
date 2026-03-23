@@ -166,7 +166,12 @@ Plans:
   2. Component instances can bind argument values via drag-connect gesture or property panel input
   3. Bound argument values resolve correctly before canvas rendering (instance shows overridden values, not defaults)
 
-**Plans**: TBD
+**Plans:** 3 plans
+
+Plans:
+- [ ] 15-01-PLAN.md — Pure argument resolution + utilities + useComponentArguments composable (TDD)
+- [ ] 15-02-PLAN.md — ArgumentDefinitionSection.vue + ArgumentValuesSection.vue + DesignPanel wiring
+- [ ] 15-03-PLAN.md — Canvas rendering integration via RenderOverlays argument overrides + drag-connect state
 
 ### Phase 16: Interactive Preview
 
@@ -253,7 +258,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 12. Screen Connections | 3/3 | Complete    | 2026-03-23 | - |
 | 13. Data Entities & ERD | 3/3 | Complete    | 2026-03-23 | - |
 | 14. Data Binding | 3/3 | Complete    | 2026-03-23 | - |
-| 15. Component Arguments | v2.0 | 0/0 | Not started | - |
+| 15. Component Arguments | v2.0 | 0/3 | Planned | - |
 | 16. Interactive Preview | v2.0 | 0/0 | Not started | - |
 | 17. Workflow Visualization | v2.0 | 0/0 | Not started | - |
 | 18. MCP Extensions | v2.0 | 0/0 | Not started | - |

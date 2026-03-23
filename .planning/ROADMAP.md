@@ -224,7 +224,12 @@ Plans:
   4. MCP client can export workflow diagram as Mermaid text or SVG
   5. MCP server runs as a standalone sidecar binary installable into Claude Code, Codex, and Gemini CLI configs
 
-**Plans**: TBD
+**Plans:** 3 plans
+
+Plans:
+- [ ] 18-01-PLAN.md — PenBoard MCP tools (entities, connections, bindings, context, preview, workflow) + browser handlers
+- [ ] 18-02-PLAN.md — Workspace MCP tools (flows, docs, project-context) + FlowTab UI
+- [ ] 18-03-PLAN.md — Standalone sidecar binary (stdio transport, build script, Tauri shell scope, CLI configs)
 
 ### Phase 19: Storyboard UI Polish
 
@@ -269,5 +274,5 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 15. Component Arguments | 3/3 | Complete    | 2026-03-23 | - |
 | 16. Interactive Preview | 2/2 | Complete    | 2026-03-23 | - |
 | 17. Workflow Visualization | 2/2 | Complete    | 2026-03-23 | - |
-| 18. MCP Extensions | v2.0 | 0/0 | Not started | - |
+| 18. MCP Extensions | v2.0 | 0/3 | Planning | - |
 | 19. Storyboard UI Polish | v2.0 | 0/0 | Not started | - |

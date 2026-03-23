@@ -16,7 +16,9 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@penboard/penboard": ["./packages/penboard/src/index.ts"],
+      "@penboard/penboard/*": ["./packages/penboard/src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.vue"],

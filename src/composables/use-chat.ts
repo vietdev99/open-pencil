@@ -291,6 +291,7 @@ export function useAIChat() {
     unsplashAccessKey,
     activeTab,
     isConfigured,
+    createModel,
     ensureChat,
     resetChat
   }

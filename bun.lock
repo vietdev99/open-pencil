@@ -13,6 +13,7 @@
         "@openrouter/ai-sdk-provider": "^2.2.3",
         "@penboard/cli": "workspace:*",
         "@penboard/core": "workspace:*",
+        "@penboard/penboard": "workspace:*",
         "@tailwindcss/vite": "^4.2.1",
         "@tanstack/vue-table": "^8.21.3",
         "@tauri-apps/api": "^2",

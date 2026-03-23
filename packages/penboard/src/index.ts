@@ -9,6 +9,8 @@ export {
 } from './plugin-data'
 export { PenBoardMetadataStore, PENBOARD_SIDECAR_KEY } from './metadata-store'
 export type { MetadataEventType, MetadataListener } from './metadata-store'
+export { collectContext } from './context/collect-context'
+export type { ContextEntry } from './context/collect-context'
 export {
   detectFileFormat,
   importPbJson,

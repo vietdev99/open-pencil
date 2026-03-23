@@ -7,12 +7,14 @@ import type { ScreenConnection } from '../types/connection'
 import type { DataEntity } from '../types/data-entity'
 
 describe('buildWorkflowGraph', () => {
-  test('empty metadata returns no nodes/edges', () => {
+  test('empty metadata returns default page node and no edges', () => {
     const graph = new SceneGraph()
     const store = new PenBoardMetadataStore()
     const result = buildWorkflowGraph(graph, store)
 
-    expect(result.nodes).toEqual([])
+    // SceneGraph always has at least one default page
+    expect(result.nodes).toHaveLength(1)
+    expect(result.nodes[0].type).toBe('screen')
     expect(result.edges).toEqual([])
   })
 

@@ -34,7 +34,7 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 ### Data Binding
 
 - [x] **BIND-01**: User can bind ERD entities to UI components via data source selector
-- [ ] **BIND-02**: Canvas renders sample rows from bound entity data
+- [x] **BIND-02**: Canvas renders sample rows from bound entity data
 - [x] **BIND-03**: Field mapping UI allows mapping entity fields to component slots
 - [x] **BIND-04**: Deleting an entity cascades cleanup of all data bindings referencing it
 
@@ -126,7 +126,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ENT-02 | Phase 13 | Complete |
 | ENT-03 | Phase 13 | Complete |
 | BIND-01 | Phase 14 | Complete |
-| BIND-02 | Phase 14 | Pending |
+| BIND-02 | Phase 14 | Complete |
 | BIND-03 | Phase 14 | Complete |
 | BIND-04 | Phase 14 | Complete |
 | CTX-01 | Phase 11 | Complete |

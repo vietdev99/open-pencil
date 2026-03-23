@@ -46,7 +46,7 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
 - [x] **Phase 10: Foundation** - Fork upstream, re-brand, extend SceneGraph schema, .pb migration tool, Tauri capabilities (completed 2026-03-23)
 - [x] **Phase 11: Context Annotations** - Per-element AI context as cheapest SceneGraph extension pattern validator (completed 2026-03-23)
 - [x] **Phase 12: Screen Connections** - Connection CRUD, canvas badges, highlight mode, navigate modal (completed 2026-03-23)
-- [ ] **Phase 13: Data Entities & ERD** - Entity management, ERD page rendering, entity events
+- [x] **Phase 13: Data Entities & ERD** - Entity management, ERD page rendering, entity events (completed 2026-03-23)
 - [ ] **Phase 14: Data Binding** - Entity-to-component binding, sample data rendering, field mapping, cascade cleanup
 - [ ] **Phase 15: Component Arguments** - 5 argument types, drag-connect binding, resolution pipeline
 - [ ] **Phase 16: Interactive Preview** - Tauri WebviewWindow preview with navigation and live data
@@ -127,7 +127,7 @@ Plans:
   2. ERD page renders entity tables with relation edges and cardinality markers
   3. Entity CRUD operations emit events that dependent features (data binding) can subscribe to for cascade updates
 
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] 13-01-PLAN.md — Extend types + metadata store field/row CRUD + events + useDataEntities composable
@@ -246,7 +246,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 10. Foundation | 4/4 | Complete    | 2026-03-23 | - |
 | 11. Context Annotations | 2/2 | Complete    | 2026-03-23 | - |
 | 12. Screen Connections | 3/3 | Complete    | 2026-03-23 | - |
-| 13. Data Entities & ERD | 2/3 | In Progress|  | - |
+| 13. Data Entities & ERD | 3/3 | Complete   | 2026-03-23 | - |
 | 14. Data Binding | v2.0 | 0/0 | Not started | - |
 | 15. Component Arguments | v2.0 | 0/0 | Not started | - |
 | 16. Interactive Preview | v2.0 | 0/0 | Not started | - |

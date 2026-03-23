@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
-import { useEditorCommands, useMenuModel } from '@open-pencil/vue'
 import { useEditorStore } from '@/stores/editor'
+import { useEditorCommands, useMenuModel } from '@open-pencil/vue'
 
 export function useAppMenu(mod: string) {
   const store = useEditorStore()

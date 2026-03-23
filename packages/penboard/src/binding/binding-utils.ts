@@ -4,7 +4,7 @@
  * Auto-mapping, text slot counting, and cascade cleanup utilities.
  */
 
-import type { SceneGraph, SceneNode } from '@penboard/core'
+import type { SceneGraph } from '@penboard/core'
 import type { DataEntity } from '../types/data-entity'
 import type { FieldMapping } from '../types/data-binding'
 import { getNodeData, setNodeData } from '../plugin-data'

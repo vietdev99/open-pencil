@@ -68,9 +68,9 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 
 ### Component Arguments
 
-- [ ] **ARG-01**: Components support 5 argument types (text/number/boolean/select/color) with default values
+- [x] **ARG-01**: Components support 5 argument types (text/number/boolean/select/color) with default values
 - [ ] **ARG-02**: Component instances bind argument values via drag-connect or property panel
-- [ ] **ARG-03**: Argument resolution pipeline resolves bound values before canvas rendering
+- [x] **ARG-03**: Argument resolution pipeline resolves bound values before canvas rendering
 
 ### Storyboard UI Polish
 
@@ -145,9 +145,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MCP-04 | Phase 18 | Pending |
 | MCP-05 | Phase 18 | Pending |
 | MCP-06 | Phase 18 | Pending |
-| ARG-01 | Phase 15 | Pending |
+| ARG-01 | Phase 15 | Complete |
 | ARG-02 | Phase 15 | Pending |
-| ARG-03 | Phase 15 | Pending |
+| ARG-03 | Phase 15 | Complete |
 | UI-01 | Phase 19 | Pending |
 | UI-02 | Phase 19 | Pending |
 | UI-03 | Phase 19 | Pending |

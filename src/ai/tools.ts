@@ -11,6 +11,7 @@ import {
   loadFont,
   toolsToAI
 } from '@penboard/core'
+import { collectContext } from '@penboard/penboard'
 
 import type { EditorStore } from '@/stores/editor'
 import type { SceneNode, StepBudget, ToolLogEntry } from '@penboard/core'
@@ -73,6 +74,18 @@ export function didHitStepLimit(): boolean {
 
 export function clearToolLogEntries(): void {
   runState.clear()
+}
+
+export function buildContextBlock(store: EditorStore): string {
+  const entries = collectContext(store.graph, [...store.state.selectedIds])
+  if (entries.length === 0) return ''
+
+  const lines = entries.map((e) => {
+    const role = e.depth === 0 ? 'Selected' : e.depth === 1 ? 'Parent' : 'Ancestor'
+    return `[Context] ${role}: ${e.nodeName} (${e.nodeType}) — "${e.context}"`
+  })
+
+  return '\n\n--- Element Context ---\n' + lines.join('\n') + '\n---\n'
 }
 
 export function createAITools(store: EditorStore) {

@@ -8,7 +8,13 @@ import { DirectChatTransport, stepCountIs, ToolLoopAgent } from 'ai'
 import { computed, ref, watch } from 'vue'
 
 import SYSTEM_PROMPT from '@/ai/system-prompt.md?raw'
-import { MAX_AGENT_STEPS, createAITools, recordStepUsage, resetRunSteps } from '@/ai/tools'
+import {
+  MAX_AGENT_STEPS,
+  buildContextBlock,
+  createAITools,
+  recordStepUsage,
+  resetRunSteps
+} from '@/ai/tools'
 import { useEditorStore } from '@/stores/editor'
 import {
   ACP_AGENTS,
@@ -234,8 +240,14 @@ function createTransport() {
     providerOptions: cacheProviderOptions,
     prepareCall: (options) => {
       resetRunSteps()
+      // Inject context annotations into the system prompt
+      const contextBlock = buildContextBlock(useEditorStore())
+      const instructions = contextBlock
+        ? SYSTEM_PROMPT + contextBlock
+        : SYSTEM_PROMPT
       return {
         ...options,
+        instructions,
         maxOutputTokens: maxOutputTokens.value,
         providerOptions: cacheProviderOptions
       }

@@ -19,13 +19,13 @@ import IconHash from '~icons/lucide/hash'
 import IconType from '~icons/lucide/type'
 import IconToggleLeft from '~icons/lucide/toggle-left'
 import IconX from '~icons/lucide/x'
-import Tip from './Tip.vue'
+import Tip from './ui/Tip.vue'
 import ColorInput from './ColorInput.vue'
-import { dialog } from '@/components/ui/dialog'
+import { useDialogUI } from '@/components/ui/dialog'
 import { useVariablesDialogState, useVariablesTable } from '@open-pencil/vue'
 
 const open = defineModel<boolean>('open', { default: false })
-const cls = dialog()
+const cls = useDialogUI({ content: 'flex h-[75vh] w-[800px] max-w-[90vw] flex-col' })
 
 const {
   collections,
@@ -88,11 +88,8 @@ const table = useVueTable({
 <template>
   <DialogRoot v-model:open="open">
     <DialogPortal>
-      <DialogOverlay :class="cls.overlay()" />
-      <DialogContent
-        data-test-id="variables-dialog"
-        :class="cls.content({ class: 'flex h-[75vh] w-[800px] max-w-[90vw] flex-col' })"
-      >
+      <DialogOverlay :class="cls.overlay" />
+      <DialogContent data-test-id="variables-dialog" :class="cls.content">
         <div v-if="collections.length === 0" class="flex flex-1 flex-col">
           <div class="flex shrink-0 items-center justify-between border-b border-border px-4 py-3">
             <DialogTitle class="text-sm font-semibold text-surface">Local variables</DialogTitle>

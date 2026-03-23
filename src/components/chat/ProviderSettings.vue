@@ -14,10 +14,10 @@ import { computed, ref, watch } from 'vue'
 
 import ProviderSelectField from '@/components/chat/ProviderSelectField.vue'
 import { uiInput } from '@/components/ui/input'
-import { popover } from '@/components/ui/popover'
+import { usePopoverUI } from '@/components/ui/popover'
 import { useAIChat } from '@/composables/use-chat'
 
-const cls = popover()
+const cls = usePopoverUI({ content: 'isolate z-[51] w-64 p-3' })
 
 const {
   providerID,
@@ -111,7 +111,7 @@ function clearUnsplashKey() {
         align="end"
         :collision-padding="16"
         :avoid-collisions="true"
-        :class="cls.content({ class: 'isolate z-[51] w-64 p-3' })"
+        :class="cls.content"
         @interact-outside="
           (e: Event) => {
             const target = e.target as HTMLElement | null

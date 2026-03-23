@@ -13,16 +13,22 @@ import {
   type AcceptableValue
 } from 'reka-ui'
 
-import { selectItem, selectTrigger } from '@/components/ui/select'
-import { popover } from '@/components/ui/popover'
+import { useSelectUI } from '@/components/ui/select'
+import { usePopoverUI } from '@/components/ui/popover'
 import { listFamilies } from '@/engine/fonts'
 import { useFontPicker } from '@open-pencil/vue'
 
 const modelValue = defineModel<string>({ required: true })
 const emit = defineEmits<{ select: [family: string] }>()
 
-const cls = popover()
+const cls = usePopoverUI({
+  content: 'w-[var(--reka-combobox-trigger-width)] min-w-56 overflow-hidden p-0'
+})
 const inputRef = ref<HTMLInputElement | null>(null)
+const selectCls = useSelectUI({
+  trigger: 'w-full rounded px-2 py-1 text-xs',
+  item: 'w-full gap-2 px-2 py-2 text-sm'
+})
 
 const { searchTerm, open, filtered, select } = useFontPicker({
   modelValue,
@@ -36,13 +42,14 @@ const { searchTerm, open, filtered, select } = useFontPicker({
     v-model:open="open"
     :model-value="modelValue"
     :ignore-filter="true"
-    @update:model-value="(v: AcceptableValue) => { if (typeof v === 'string') select(v) }"
+    @update:model-value="
+      (v: AcceptableValue) => {
+        if (typeof v === 'string') select(v)
+      }
+    "
   >
     <ComboboxAnchor as-child>
-      <button
-        data-test-id="font-picker-trigger"
-        :class="selectTrigger({ class: 'w-full rounded px-2 py-1 text-xs' })"
-      >
+      <button data-test-id="font-picker-trigger" :class="selectCls.trigger">
         <span class="truncate">{{ modelValue }}</span>
         <icon-lucide-chevron-down class="size-3 shrink-0 text-muted" />
       </button>
@@ -53,7 +60,7 @@ const { searchTerm, open, filtered, select } = useFontPicker({
         :side-offset="2"
         align="start"
         position="popper"
-        :class="cls.content({ class: 'w-[var(--reka-combobox-trigger-width)] min-w-56 overflow-hidden p-0' })"
+        :class="cls.content"
         @open-auto-focus.prevent
         @vue:mounted="nextTick(() => inputRef?.focus())"
       >
@@ -82,7 +89,7 @@ const { searchTerm, open, filtered, select } = useFontPicker({
             <ComboboxItem
               :value="option"
               data-test-id="font-picker-item"
-              :class="selectItem({ class: 'w-full gap-2 px-2 py-2 text-sm' })"
+              :class="selectCls.item"
               :style="{ fontFamily: `'${option}', sans-serif` }"
             >
               <ComboboxItemIndicator>

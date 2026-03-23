@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { TooltipContent, TooltipPortal, TooltipRoot, TooltipTrigger } from 'reka-ui'
 
-import { tooltip } from '@/components/ui/tooltip'
+import { useTooltipUI } from '@/components/ui/tooltip'
 
-const cls = tooltip()
+const cls = useTooltipUI({ content: 'animate-in zoom-in-95 fade-in' })
 
 const { side = 'top' } = defineProps<{
   label: string
@@ -17,11 +17,7 @@ const { side = 'top' } = defineProps<{
       <slot />
     </TooltipTrigger>
     <TooltipPortal>
-      <TooltipContent
-        :side="side"
-        :side-offset="4"
-        :class="cls.content({ class: 'animate-in zoom-in-95 fade-in' })"
-      >
+      <TooltipContent :side="side" :side-offset="4" :class="cls.content">
         {{ label }}
       </TooltipContent>
     </TooltipPortal>

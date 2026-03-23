@@ -37,6 +37,27 @@ export const menu = tv({
   }
 })
 
+interface MenuUi {
+  content?: string
+  item?: string
+  separator?: string
+  shortcut?: string
+  icon?: string
+  subTrigger?: string
+}
+
+export function useMenuUI(ui?: MenuUi) {
+  const cls = menu()
+  return {
+    content: cls.content({ class: ui?.content }),
+    item: cls.item({ class: ui?.item }),
+    separator: cls.separator({ class: ui?.separator }),
+    shortcut: cls.shortcut({ class: ui?.shortcut }),
+    icon: cls.icon({ class: ui?.icon }),
+    subTrigger: cls.subTrigger({ class: ui?.subTrigger })
+  }
+}
+
 export function menuContent(options?: { class?: string }) {
   return menu().content({ class: options?.class })
 }

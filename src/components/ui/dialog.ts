@@ -9,3 +9,20 @@ export const dialog = tv({
     description: 'text-xs text-muted'
   }
 })
+
+interface DialogUi {
+  overlay?: string
+  content?: string
+  title?: string
+  description?: string
+}
+
+export function useDialogUI(ui?: DialogUi) {
+  const cls = dialog()
+  return {
+    overlay: cls.overlay({ class: ui?.overlay }),
+    content: cls.content({ class: ui?.content }),
+    title: cls.title({ class: ui?.title }),
+    description: cls.description({ class: ui?.description })
+  }
+}

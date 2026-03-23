@@ -119,6 +119,7 @@ OpenPencil app becomes a styled composition of these primitives.
 - `AppToast` — toast styling
 - `CodePanel` — JSX generation
 - `use-collab.ts`, `use-chat.ts`, `use-keyboard.ts`, `use-menu.ts`
+- app-styled UI primitives in `src/components/ui/` (`AppSelect`, `AppGroupedSelect`, `Tip`, style helpers) stay outside SDK unless rewritten as headless/generic primitives
 
 ## Migration Phases
 
@@ -166,7 +167,8 @@ Completed:
 - keyboard shortcuts migrated to shared command execution for core editor actions
 
 Next recommended steps:
-1. Extract `useToolbarState()` from `Toolbar.vue`
-2. Move remaining `MobileHud` menu/action groups behind command/menu abstractions
-3. Extract `VariablesDialog` state into `useVariablesDialogState()`
-4. Decide whether `EditorContextMenu` / `EditorMenuBar` should exist as SDK renderers or stay as app renderers over SDK data
+1. Standardize remaining app primitives on the `ui` + `useComponentUI()` pattern, preferring semantic slot overrides over raw class props
+2. Continue moving app-styled reusable components into `src/components/ui/`
+3. Normalize slot-based style helpers (`menu`, `dialog`, `popover`, `tooltip`, `select`) around the same override conventions
+4. Move remaining `MobileHud` menu/action groups behind command/menu abstractions
+5. Decide whether `EditorContextMenu` / `EditorMenuBar` should exist as SDK renderers or stay as app renderers over SDK data

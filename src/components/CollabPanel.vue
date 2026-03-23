@@ -5,15 +5,15 @@ import { useRoute, useRouter } from 'vue-router'
 import { PopoverRoot, PopoverTrigger, PopoverPortal, PopoverContent } from 'reka-ui'
 
 import { colorToCSS } from '@open-pencil/core'
-import Tip from '@/components/Tip.vue'
-import { popover } from '@/components/ui/popover'
+import Tip from '@/components/ui/Tip.vue'
+import { usePopoverUI } from '@/components/ui/popover'
 import { DEFAULT_COLLAB_STATE, useCollabInjected } from '@/composables/use-collab'
 import { toast } from '@/utils/toast'
 import { initials } from '@/utils/text'
 
 const route = useRoute()
 const router = useRouter()
-const cls = popover()
+const cls = usePopoverUI({ content: 'z-50 w-72 p-3' })
 const collab = useCollabInjected()
 const { copy, copied } = useClipboard({ copiedDuring: 2000 })
 
@@ -93,9 +93,7 @@ function onDisconnect() {
           data-test-id="collab-peer-avatar"
           class="flex size-6 cursor-pointer items-center justify-center rounded-full border-2 text-[10px] font-semibold text-white transition-all"
           :class="
-            followingPeer === peer.clientId
-              ? 'border-white ring-2 ring-white/40'
-              : 'border-panel'
+            followingPeer === peer.clientId ? 'border-white ring-2 ring-white/40' : 'border-panel'
           "
           :style="{ background: colorToCSS(peer.color) }"
           @click="collab?.followPeer(followingPeer === peer.clientId ? null : peer.clientId)"
@@ -129,7 +127,7 @@ function onDisconnect() {
       <PopoverPortal>
         <PopoverContent
           data-test-id="collab-popover"
-          :class="cls.content({ class: 'w-72 p-3 z-50' })"
+          :class="cls.content"
           :side-offset="8"
           side="bottom"
           align="end"

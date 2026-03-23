@@ -84,7 +84,7 @@ function handleSubmit(e: Event) {
           type="text"
           data-test-id="chat-input"
           placeholder="Describe a change…"
-          :class="uiInput({ class: 'min-w-0 flex-1 placeholder:text-muted' })"
+          :class="uiInput({ ui: { base: 'min-w-0 flex-1 placeholder:text-muted' } })"
           :disabled="isStreaming"
           @paste.stop
           @copy.stop
@@ -99,7 +99,7 @@ function handleSubmit(e: Event) {
                 tone: 'ghost',
                 shape: 'rounded',
                 size: 'sm',
-                class: 'shrink-0 border border-border px-2 py-1.5'
+                ui: { base: 'shrink-0 border border-border px-2 py-1.5' }
               })
             "
             @click="emit('stop')"
@@ -116,7 +116,7 @@ function handleSubmit(e: Event) {
                 tone: 'accent',
                 shape: 'rounded',
                 size: 'sm',
-                class: 'shrink-0 px-2.5 py-1.5 font-medium'
+                ui: { base: 'shrink-0 px-2.5 py-1.5 font-medium' }
               })
             "
             :disabled="!input.trim()"

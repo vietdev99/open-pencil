@@ -22,12 +22,18 @@ import IconGroup from '~icons/lucide/group'
 import IconUngroup from '~icons/lucide/ungroup'
 import IconLock from '~icons/lucide/lock'
 
-import { menuContent, menuItem } from '@/components/ui/menu'
-import Tip from '@/components/Tip.vue'
+import { menu, useMenuUI } from '@/components/ui/menu'
+import Tip from '@/components/ui/Tip.vue'
 import { useActionToast } from '@/composables/use-action-toast'
 import { useEditorStore } from '@/stores/editor'
 import { toolIcons } from '@/utils/tools'
-import { ToolbarRoot, ToolbarItem, useEditorCommands, useToolbarState, useViewportKind } from '@open-pencil/vue'
+import {
+  ToolbarRoot,
+  ToolbarItem,
+  useEditorCommands,
+  useToolbarState,
+  useViewportKind
+} from '@open-pencil/vue'
 import type { Component } from 'vue'
 import type { Tool } from '@open-pencil/vue'
 
@@ -64,12 +70,13 @@ const toolShortcuts: Record<Tool, string> = {
   HAND: 'H'
 }
 
-
 interface ActionItem {
   icon: Component
   label: string
   action: () => void
 }
+
+const flyoutMenuCls = useMenuUI({ content: 'min-w-32' })
 
 const editActions: ActionItem[] = [
   { icon: IconCopy, label: 'Copy', action: () => store.mobileCopy() },
@@ -80,15 +87,31 @@ const editActions: ActionItem[] = [
 ]
 
 const arrangeActions: ActionItem[] = [
-  { icon: IconArrowUpToLine, label: 'Front', action: () => getCommand('selection.bringToFront').run() },
-  { icon: IconArrowDownToLine, label: 'Back', action: () => getCommand('selection.sendToBack').run() },
+  {
+    icon: IconArrowUpToLine,
+    label: 'Front',
+    action: () => getCommand('selection.bringToFront').run()
+  },
+  {
+    icon: IconArrowDownToLine,
+    label: 'Back',
+    action: () => getCommand('selection.sendToBack').run()
+  },
   { icon: IconGroup, label: 'Group', action: () => getCommand('selection.group').run() },
   { icon: IconUngroup, label: 'Ungroup', action: () => getCommand('selection.ungroup').run() },
   { icon: IconLock, label: 'Lock', action: () => getCommand('selection.toggleLock').run() }
 ]
 
-const { mobileCategory, slideDirection, hasPrev, hasNext, isActive, activeKeyForTool, goPrev, goNext } =
-  useToolbarState()
+const {
+  mobileCategory,
+  slideDirection,
+  hasPrev,
+  hasNext,
+  isActive,
+  activeKeyForTool,
+  goPrev,
+  goNext
+} = useToolbarState()
 
 function onActionTap(item: ActionItem) {
   item.action()
@@ -100,7 +123,6 @@ const slideVariants = {
   animate: { opacity: 1, x: 0 },
   exit: (dir: unknown) => ({ opacity: 0, x: (dir as number) * -20 })
 }
-
 </script>
 
 <template>
@@ -150,7 +172,7 @@ const slideVariants = {
                   side="top"
                   :side-offset="8"
                   align="start"
-                  :class="menuContent({ class: 'min-w-32' })"
+                  :class="flyoutMenuCls.content"
                 >
                   <ToolbarItem
                     v-for="sub in tool.flyout"
@@ -161,9 +183,7 @@ const slideVariants = {
                     <DropdownMenuItem
                       :data-test-id="`toolbar-flyout-item-${sub.toLowerCase()}`"
                       :class="
-                        menuItem({
-                          class: subActive ? 'bg-accent text-white' : undefined
-                        })
+                        menu().item({ class: subActive ? 'bg-accent text-white' : undefined })
                       "
                       @select="selectSub"
                     >
@@ -273,7 +293,7 @@ const slideVariants = {
                       side="top"
                       :side-offset="8"
                       align="start"
-                      :class="menuContent({ class: 'min-w-32' })"
+                      :class="flyoutMenuCls.content"
                     >
                       <ToolbarItem
                         v-for="sub in tool.flyout"
@@ -284,9 +304,7 @@ const slideVariants = {
                         <DropdownMenuItem
                           :data-test-id="`mobile-toolbar-flyout-item-${sub.toLowerCase()}`"
                           :class="
-                            menuItem({
-                              class: subActive ? 'bg-accent text-white' : undefined
-                            })
+                            menu().item({ class: subActive ? 'bg-accent text-white' : undefined })
                           "
                           @select="selectSub"
                         >

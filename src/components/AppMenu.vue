@@ -19,7 +19,7 @@ import IconChevronRight from '~icons/lucide/chevron-right'
 import { computed } from 'vue'
 
 import { useInlineRename } from '@open-pencil/vue'
-import { menuContent, menuItem, menuSeparator } from '@/components/ui/menu'
+import { useMenuUI } from '@/components/ui/menu'
 import { IS_TAURI } from '@/constants'
 import { useAppMenu } from '@/composables/use-app-menu'
 import { useEditorStore } from '@/stores/editor'
@@ -65,6 +65,9 @@ interface MenuSeparator {
 type MenuEntry = MenuAction | MenuSeparator
 
 const { topMenus } = useAppMenu(mod)
+const menuCls = useMenuUI()
+const mainMenuCls = useMenuUI({ content: 'min-w-52' })
+const subMenuCls = useMenuUI({ content: 'min-w-44' })
 </script>
 
 <template>
@@ -109,32 +112,39 @@ const { topMenus } = useAppMenu(mod)
           </MenubarTrigger>
 
           <MenubarPortal>
-            <MenubarContent
-              :side-offset="4"
-              align="start"
-              :class="menuContent({ class: 'min-w-52' })"
-            >
+            <MenubarContent :side-offset="4" align="start" :class="mainMenuCls.content">
               <template v-for="(item, i) in menu.items" :key="i">
-                <MenubarSeparator v-if="'separator' in item && item.separator" :class="menuSeparator()" />
+                <MenubarSeparator
+                  v-if="'separator' in item && item.separator"
+                  :class="menuCls.separator"
+                />
                 <MenubarSub v-else-if="'sub' in item && item.sub">
-                  <MenubarSubTrigger :class="menuItem()">
+                  <MenubarSubTrigger :class="menuCls.item">
                     <span class="flex-1">{{ 'label' in item ? item.label : '' }}</span>
                     <IconChevronRight class="size-3 text-muted" />
                   </MenubarSubTrigger>
                   <MenubarPortal>
-                    <MenubarSubContent :side-offset="4" :class="menuContent({ class: 'min-w-44' })">
-                      <template v-for="(sub, j) in ('sub' in item && item.sub ? item.sub : [])" :key="j">
-                        <MenubarSeparator v-if="'separator' in sub && sub.separator" :class="menuSeparator()" />
+                    <MenubarSubContent :side-offset="4" :class="subMenuCls.content">
+                      <template
+                        v-for="(sub, j) in 'sub' in item && item.sub ? item.sub : []"
+                        :key="j"
+                      >
+                        <MenubarSeparator
+                          v-if="'separator' in sub && sub.separator"
+                          :class="menuCls.separator"
+                        />
                         <MenubarItem
                           v-else
-                          :class="menuItem()"
+                          :class="menuCls.item"
                           :disabled="'disabled' in sub ? sub.disabled : undefined"
                           @select="'action' in sub ? sub.action?.() : undefined"
                         >
                           <span class="flex-1">{{ 'label' in sub ? sub.label : '' }}</span>
-                          <span v-if="'shortcut' in sub && sub.shortcut" class="text-[11px] text-muted">{{
-                            sub.shortcut
-                          }}</span>
+                          <span
+                            v-if="'shortcut' in sub && sub.shortcut"
+                            class="text-[11px] text-muted"
+                            >{{ sub.shortcut }}</span
+                          >
                         </MenubarItem>
                       </template>
                     </MenubarSubContent>
@@ -143,7 +153,7 @@ const { topMenus } = useAppMenu(mod)
                 <MenubarCheckboxItem
                   v-else-if="'onCheckedChange' in item && item.onCheckedChange"
                   :model-value="'checked' in item ? item.checked : undefined"
-                  :class="menuItem()"
+                  :class="menuCls.item"
                   @update:model-value="item.onCheckedChange?.($event as boolean)"
                 >
                   <span class="flex-1">{{ 'label' in item ? item.label : '' }}</span>
@@ -153,7 +163,7 @@ const { topMenus } = useAppMenu(mod)
                 </MenubarCheckboxItem>
                 <MenubarItem
                   v-else
-                  :class="menuItem()"
+                  :class="menuCls.item"
                   :disabled="'disabled' in item ? item.disabled : undefined"
                   @select="'action' in item ? item.action?.() : undefined"
                 >

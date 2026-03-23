@@ -76,7 +76,7 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 
 - [x] **UI-01**: Page tabs show type icons (screen/erd/component)
 - [x] **UI-02**: Canvas context menu includes PenBoard-specific actions (connect, bind data, set context)
-- [ ] **UI-03**: Cross-platform E2E tests for all 9 extension categories
+- [x] **UI-03**: Cross-platform E2E tests for all 9 extension categories
 
 ## Future Requirements
 
@@ -150,7 +150,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ARG-03 | Phase 15 | Complete |
 | UI-01 | Phase 19 | Complete |
 | UI-02 | Phase 19 | Complete |
-| UI-03 | Phase 19 | Pending |
+| UI-03 | Phase 19 | Complete |
 
 **Coverage:**
 

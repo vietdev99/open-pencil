@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
 status: unknown
-stopped_at: Completed 19-01-PLAN.md
-last_updated: "2026-03-23T21:21:08.312Z"
+stopped_at: Completed 19-03-PLAN.md
+last_updated: "2026-03-23T21:27:19.989Z"
 progress:
   total_phases: 10
   completed_phases: 9
   total_plans: 28
-  completed_plans: 26
+  completed_plans: 27
 ---
 
 # Project State: PenBoard
@@ -20,8 +20,8 @@ progress:
 
 ## Current Position
 
-Phase: 19 (storyboard-ui-polish) — EXECUTING
-Plan: 2 of 3
+Phase: 19 (storyboard-ui-polish) — COMPLETE
+Plan: 3 of 3
 
 ## Project Reference
 
@@ -78,6 +78,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 | Phase 18-mcp-extensions P02 | 10min | 2 tasks | 6 files |
 | Phase 18-mcp-extensions P03 | 5min | 2 tasks | 7 files |
 | Phase 19-storyboard-ui-polish P01 | 3min | 2 tasks | 2 files |
+| Phase 19-storyboard-ui-polish P03 | 3min | 2 tasks | 6 files |
 
 ## Milestone History
 
@@ -143,6 +144,8 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 18-mcp-extensions]: sendToBrowser exposed from startServer return for stdio entry reuse, all logging to stderr in stdio mode
 - [Phase 18-mcp-extensions]: Tauri externalBin at binaries/penboard-mcp matching existing capabilities sidecar entry
 - [Phase 19-storyboard-ui-polish]: Context menu actions (Connect to, Bind data) switch activeTab to design since ConnectionSection/DataBindingSection use local modal refs
+- [Phase 19-storyboard-ui-polish]: Browser-side MCP tests verify __PENBOARD_SET_TRANSPORT__ and __PENBOARD_STORE__ (no sidecar in Playwright)
+- [Phase 19-storyboard-ui-polish]: penboard-extensions Playwright project with testMatch pattern for selective PenBoard E2E execution
 
 ### Pending Todos
 
@@ -156,6 +159,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T21:21:08.309Z
-Stopped at: Completed 19-01-PLAN.md
+Last session: 2026-03-23T21:27:19.985Z
+Stopped at: Completed 19-03-PLAN.md
 Resume: Phase 18 complete. All MCP extension plans done. PenBoard tools, workspace tools, and standalone sidecar binary with dual stdio+HTTP transport.

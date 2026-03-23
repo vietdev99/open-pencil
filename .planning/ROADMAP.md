@@ -243,7 +243,12 @@ Plans:
   2. Canvas context menu includes PenBoard-specific actions (connect to, bind data, set context) that function correctly
   3. Playwright E2E tests cover all 9 extension categories and pass on macOS, Windows, and Linux
 
-**Plans**: TBD
+**Plans:** 3 plans
+
+Plans:
+- [ ] 19-01-PLAN.md — Page tab type icons + canvas context menu PenBoard actions
+- [ ] 19-02-PLAN.md — E2E tests for categories 1-5 (context, connections, entities, binding, arguments)
+- [ ] 19-03-PLAN.md — E2E tests for categories 6-9 (preview, workflow, MCP, UI polish) + cross-platform config
 
 ## Progress
 
@@ -275,4 +280,4 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 16. Interactive Preview | 2/2 | Complete    | 2026-03-23 | - |
 | 17. Workflow Visualization | 2/2 | Complete    | 2026-03-23 | - |
 | 18. MCP Extensions | 3/3 | Complete    | 2026-03-23 | - |
-| 19. Storyboard UI Polish | v2.0 | 0/0 | Not started | - |
+| 19. Storyboard UI Polish | v2.0 | 0/3 | In progress | - |

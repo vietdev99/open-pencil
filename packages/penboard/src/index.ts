@@ -32,3 +32,6 @@ export type {
   PageInfo,
   PenDocumentV1,
 } from './migration/index'
+export { generatePreviewHTML, generatePageHTML } from './preview/preview-html-generator'
+export { resolvePageForPreview } from './preview/preview-data-resolver'
+export type { ResolvedNode, ResolvedPage } from './preview/preview-data-resolver'

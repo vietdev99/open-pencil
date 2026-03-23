@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
 status: executing
-stopped_at: Completed 12-02-PLAN.md
-last_updated: "2026-03-23T17:07:02.943Z"
+stopped_at: Completed 12-03-PLAN.md
+last_updated: "2026-03-23T17:16:05.000Z"
 progress:
   total_phases: 10
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 9
-  completed_plans: 8
+  completed_plans: 9
 ---
 
 # Project State: PenBoard
@@ -20,8 +20,8 @@ progress:
 
 ## Current Position
 
-Phase: 12 (screen-connections) — EXECUTING
-Plan: 3 of 3
+Phase: 12 (screen-connections) — COMPLETE
+Plan: 3 of 3 (all complete)
 
 ## Project Reference
 
@@ -60,6 +60,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 | Phase 11-context-annotations P02 | 4min | 2 tasks | 4 files |
 | Phase 12-screen-connections P01 | 7min | 2 tasks | 7 files |
 | Phase 12-screen-connections P02 | 4min | 2 tasks | 5 files |
+| Phase 12-screen-connections P03 | 6min | 2 tasks | 5 files |
 
 ## Milestone History
 
@@ -94,6 +95,9 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 12-screen-connections]: 60% edge spread zone + max(40, 40%) control point offset for bezier curvature
 - [Phase 12-screen-connections]: ConnectionSection after LayoutSection before AppearanceSection, not shown in multi-select
 - [Phase 12-screen-connections]: Inline select dropdowns for trigger/transition editing instead of context menus
+- [Phase 12-screen-connections]: Connection overlays rendered after drawFlashes, before drawSnapGuides in pipeline
+- [Phase 12-screen-connections]: Pan/zoom detection via previous-frame comparison for badge skip
+- [Phase 12-screen-connections]: BFS flow trace from clicked arrow through all reachable pages
 
 ### Pending Todos
 
@@ -107,6 +111,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T17:07:02.939Z
-Stopped at: Completed 12-02-PLAN.md
-Resume: Phase 12 Plan 02 complete. Next: 12-03-PLAN.md (renderer integration + highlight mode)
+Last session: 2026-03-23T17:16:05.000Z
+Stopped at: Completed 12-03-PLAN.md
+Resume: Phase 12 complete (all 3 plans). Ready for next phase.

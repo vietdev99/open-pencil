@@ -45,7 +45,7 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
 
 - [x] **Phase 10: Foundation** - Fork upstream, re-brand, extend SceneGraph schema, .pb migration tool, Tauri capabilities (completed 2026-03-23)
 - [x] **Phase 11: Context Annotations** - Per-element AI context as cheapest SceneGraph extension pattern validator (completed 2026-03-23)
-- [ ] **Phase 12: Screen Connections** - Connection CRUD, canvas badges, highlight mode, navigate modal
+- [x] **Phase 12: Screen Connections** - Connection CRUD, canvas badges, highlight mode, navigate modal (completed 2026-03-23)
 - [ ] **Phase 13: Data Entities & ERD** - Entity management, ERD page rendering, entity events
 - [ ] **Phase 14: Data Binding** - Entity-to-component binding, sample data rendering, field mapping, cascade cleanup
 - [ ] **Phase 15: Component Arguments** - 5 argument types, drag-connect binding, resolution pipeline
@@ -108,7 +108,7 @@ Plans:
   3. Activating highlight mode dims unconnected elements and shows navigation arrows between connected frames
   4. Navigate modal lists all incoming and outgoing connections for the current page with click-to-jump
 
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 
 Plans:
 - [ ] 12-01-PLAN.md — Connection geometry math (TDD) + useConnections composable + CanvasKit drawing functions
@@ -240,7 +240,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 9.1 PenBoard Workspace | v1.1 | 2/2 | Complete | 2026-03-23 |
 | 10. Foundation | 4/4 | Complete    | 2026-03-23 | - |
 | 11. Context Annotations | 2/2 | Complete    | 2026-03-23 | - |
-| 12. Screen Connections | 2/3 | In Progress|  | - |
+| 12. Screen Connections | 3/3 | Complete   | 2026-03-23 | - |
 | 13. Data Entities & ERD | v2.0 | 0/0 | Not started | - |
 | 14. Data Binding | v2.0 | 0/0 | Not started | - |
 | 15. Component Arguments | v2.0 | 0/0 | Not started | - |

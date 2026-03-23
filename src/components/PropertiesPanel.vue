@@ -6,6 +6,7 @@ import { useEditorStore } from '@/stores/editor'
 
 import ChatPanel from './ChatPanel.vue'
 import CodePanel from './CodePanel.vue'
+import ContextTab from './ContextTab.vue'
 import DesignPanel from './DesignPanel.vue'
 
 const store = useEditorStore()
@@ -26,6 +27,14 @@ const { activeTab } = useAIChat()
           class="rounded px-2.5 py-1 text-xs text-muted hover:text-surface data-[state=active]:font-semibold data-[state=active]:text-surface"
         >
           Design
+        </TabsTrigger>
+        <TabsTrigger
+          value="context"
+          data-test-id="properties-tab-context"
+          class="flex items-center gap-1 rounded px-2.5 py-1 text-xs text-muted hover:text-surface data-[state=active]:font-semibold data-[state=active]:text-surface"
+        >
+          <icon-lucide-message-square-text class="size-3" />
+          Context
         </TabsTrigger>
         <TabsTrigger
           value="code"
@@ -59,6 +68,15 @@ const { activeTab } = useAIChat()
         :hidden="activeTab !== 'design'"
       >
         <DesignPanel />
+      </TabsContent>
+
+      <TabsContent
+        value="context"
+        class="flex min-h-0 flex-1 flex-col"
+        :force-mount="true"
+        :hidden="activeTab !== 'context'"
+      >
+        <ContextTab />
       </TabsContent>
 
       <TabsContent

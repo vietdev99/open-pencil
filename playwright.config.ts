@@ -30,6 +30,12 @@ export default defineConfig({
       fullyParallel: false
     },
     {
+      name: 'penboard-extensions',
+      testDir: './tests/e2e',
+      testMatch: 'penboard-*.spec.ts',
+      fullyParallel: false
+    },
+    {
       name: 'figma',
       testDir: './tests/figma'
     }

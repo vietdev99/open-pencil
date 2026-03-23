@@ -17,6 +17,7 @@
     "check": "bun run lint",
     "test": "playwright test --project=penboard",
     "test:update": "playwright test --project=penboard --update-snapshots",
+    "test:e2e:penboard": "playwright test --project=penboard-extensions",
     "test:figma": "playwright test --project=figma",
     "figma:debug": "open -a Figma --args --remote-debugging-port=9222",
     "test:unit": "bun test ./tests/engine",

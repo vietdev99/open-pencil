@@ -1,5 +1,6 @@
 import { shallowReactive, shallowRef, computed, watch } from 'vue'
 
+import type { ArgumentType } from '@penboard/penboard'
 import { toast } from '@/composables/use-toast'
 import {
   IS_TAURI,
@@ -123,6 +124,14 @@ interface PageViewport {
   pageColor: Color
 }
 
+export interface DragConnectState {
+  sourceNodeId: string
+  argId: string
+  argType: ArgumentType
+  startX: number
+  startY: number
+}
+
 export function createEditorStore() {
   let graph = new SceneGraph()
   const undo = new UndoManager()
@@ -208,7 +217,8 @@ export function createEditorStore() {
     showConnections: false,
     hoveredConnectionId: null as string | null,
     highlightedFlow: null as string[] | null,
-    showDataPanel: false
+    showDataPanel: false,
+    dragConnectState: null as DragConnectState | null
   })
 
   const AUTOSAVE_DELAY = 3000
@@ -263,6 +273,10 @@ export function createEditorStore() {
 
   function toggleDataPanel() {
     state.showDataPanel = !state.showDataPanel
+  }
+
+  function setDragConnectState(newState: DragConnectState | null) {
+    state.dragConnectState = newState
   }
 
   let flashRafId = 0
@@ -2376,6 +2390,7 @@ export function createEditorStore() {
     requestRender,
     requestRepaint,
     toggleDataPanel,
+    setDragConnectState,
     flashNodes,
     aiMarkActive,
     aiMarkDone,

@@ -2,10 +2,10 @@ import { useBreakpoints, useRafFn, useResizeObserver } from '@vueuse/core'
 import { onMounted, onUnmounted, ref, type Ref } from 'vue'
 
 import { getCanvasKit, getGpuBackend, SkiaRenderer, erdHitTest } from '@penboard/core'
-import type { RenderOverlays } from '@penboard/core'
+import type { RenderOverlays, SceneNode } from '@penboard/core'
 import { getOrCreateMetadataStore } from '@/composables/use-connections'
 import type { ScreenConnection } from '@penboard/penboard'
-import { resolveDataBinding, getNodeData } from '@penboard/penboard'
+import { resolveDataBinding, resolveArgumentOverrides, getNodeData } from '@penboard/penboard'
 
 import type { EditorStore } from '@/stores/editor'
 import type { CanvasKit } from 'canvaskit-wasm'
@@ -307,6 +307,52 @@ export function useCanvas(canvasRef: Ref<HTMLCanvasElement | null>, store: Edito
             overlays.dataBindingOverrides = allOverrides
           }
         }
+      }
+    }
+
+    // --- Argument overrides ---
+    if (!isErdPage) {
+      const allArgTextOverrides = new Map<string, string>()
+      const allArgPropertyOverrides = new Map<string, Partial<SceneNode>>()
+
+      const walkForArguments = (nodeId: string) => {
+        const node = store.graph.getNode(nodeId)
+        if (!node) return
+        if (node.type === 'INSTANCE' && node.componentId) {
+          const { textOverrides, propertyOverrides } = resolveArgumentOverrides(store.graph, nodeId)
+          for (const [id, text] of textOverrides) {
+            allArgTextOverrides.set(id, text)
+          }
+          for (const [id, props] of propertyOverrides) {
+            allArgPropertyOverrides.set(id, props)
+          }
+        }
+        for (const childId of node.childIds) {
+          walkForArguments(childId)
+        }
+      }
+
+      const pageNode = store.graph.getNode(store.state.currentPageId)
+      if (pageNode) {
+        for (const childId of pageNode.childIds) {
+          walkForArguments(childId)
+        }
+      }
+
+      // Merge argument text overrides with data binding text overrides
+      if (allArgTextOverrides.size > 0) {
+        if (!overlays.dataBindingOverrides) {
+          overlays.dataBindingOverrides = allArgTextOverrides
+        } else {
+          // Argument overrides take precedence (applied after data binding in pipeline)
+          for (const [id, text] of allArgTextOverrides) {
+            overlays.dataBindingOverrides.set(id, text)
+          }
+        }
+      }
+
+      if (allArgPropertyOverrides.size > 0) {
+        overlays.argumentOverrides = allArgPropertyOverrides
       }
     }
 

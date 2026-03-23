@@ -158,5 +158,5 @@ None — Phase 12 is a direct port from v1.1. All features are well-defined.
 
 ---
 
-*Created: 2026-03-23 via /gsd:discuss-phase 12*
-*Decision: Port v1.1 behavior exactly, no new design needed*
+*Created: 2026-03-23 — Port v1.1 Phase 2 Section B + Phase 3 Section C decisions*
+*v1.1 source: `.planning/milestones/v1.0-phases/02-storyboard-data/02-CONTEXT.md` Section B*

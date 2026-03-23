@@ -16,6 +16,8 @@ import PageSection from './properties/PageSection.vue'
 import PositionSection from './properties/PositionSection.vue'
 import StrokeSection from './properties/StrokeSection.vue'
 import TypographySection from './properties/TypographySection.vue'
+import ArgumentDefinitionSection from './properties/ArgumentDefinitionSection.vue'
+import ArgumentValuesSection from './properties/ArgumentValuesSection.vue'
 import VariablesSection from './properties/VariablesSection.vue'
 
 const store = useEditorStore()
@@ -86,6 +88,10 @@ const isComponentType = computed(() => {
         Detach Instance
       </button>
     </div>
+
+    <!-- Argument sections (component/instance only) -->
+    <ArgumentDefinitionSection v-if="node.type === 'COMPONENT'" />
+    <ArgumentValuesSection v-if="node.type === 'INSTANCE'" />
 
     <PositionSection />
     <LayoutSection />

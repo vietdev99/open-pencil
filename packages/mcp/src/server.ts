@@ -320,5 +320,5 @@ export function startServer(options: ServerOptions = {}) {
     return response
   })
 
-  return { app, wss, httpPort }
+  return { app, wss, httpPort, sendToBrowser }
 }

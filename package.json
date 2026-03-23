@@ -26,7 +26,8 @@
     "docs:dev": "bun --filter @penboard/docs dev",
     "docs:build": "bun --filter @penboard/docs build",
     "docs:preview": "bun --filter @penboard/docs preview",
-    "visual-compare": "bun scripts/visual-compare.ts"
+    "visual-compare": "bun scripts/visual-compare.ts",
+    "build:sidecar": "bun run scripts/build-mcp.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.58",

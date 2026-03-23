@@ -5,7 +5,7 @@
   "type": "module",
   "main": "./src/server.ts",
   "bin": {
-    "penboard-mcp": "./dist/index.js"
+    "penboard-mcp": "./src/stdio-entry.ts"
   },
   "files": [
     "src",

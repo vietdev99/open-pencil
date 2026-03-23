@@ -1,48 +1,38 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-electron/
+build/
+electron-dist/
+*.exe
+
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
-
-# Copied from node_modules at build time
-public/canvaskit.wasm
-public/canvaskit-webgpu/
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
+# Editor
+.vscode/
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+.DS_Store
+
+# Environment
+.env
+.env.local
+
+# Temporary
+.penboard-tmp/
+.worktrees/
 test-results/
 
-# PoC compiled binaries
-poc/*.exe
-poc/penboard-mcp
-# Git worktrees for parallel agent work
-.worktrees/
-.env
-packages/docs/.vitepress/cache/
-packages/docs/.vitepress/dist/
-docs/.vitepress/cache/
-docs/.vitepress/dist/
-packages/collab/.wrangler/
-packages/core/vendor/canvaskit-webgpu/
-patches/skia-webgpu/
-.wrangler/
-
-Caddyfile.dev
-components.d.ts
-vue-stream-markdown/
+# Design files (binary, tracked separately)
+# *.pb
+# *.pen
+# *.op

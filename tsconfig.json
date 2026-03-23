@@ -1,27 +1,28 @@
 {
+  "include": ["**/*.ts", "**/*.tsx"],
   "compilerOptions": {
     "target": "ES2022",
-    "useDefineForClassFields": true,
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
     "module": "ESNext",
-    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+
+    /* Bundler mode */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
     "noEmit": true,
-    "jsx": "preserve",
+
+    /* Linting */
+    "skipLibCheck": true,
     "strict": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@penboard/penboard": ["./packages/penboard/src/index.ts"],
-      "@penboard/penboard/*": ["./packages/penboard/src/*"]
+      "@/*": ["./src/*"]
     }
-  },
-  "include": ["src/**/*.ts", "src/**/*.vue"],
-  "exclude": ["src/kiwi/index.ts", "src/kiwi/client.ts"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  }
 }

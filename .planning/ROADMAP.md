@@ -44,15 +44,15 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
 **Milestone Goal:** Re-align with upstream OpenPencil v1.0 by forking fresh (Vue 3 + Tauri 2 + @open-pencil/core) and porting all 9 PenBoard extension categories.
 
 - [x] **Phase 10: Foundation** - Fork upstream, re-brand, extend SceneGraph schema, .pb migration tool, Tauri capabilities (completed 2026-03-23)
-- [x] **Phase 11: Context Annotations** - Per-element AI context as cheapest SceneGraph extension pattern validator (completed 2026-03-23)
-- [x] **Phase 12: Screen Connections** - Connection CRUD, canvas badges, highlight mode, navigate modal (completed 2026-03-23)
-- [x] **Phase 13: Data Entities & ERD** - Entity management, ERD page rendering, entity events (completed 2026-03-23)
-- [x] **Phase 14: Data Binding** - Entity-to-component binding, sample data rendering, field mapping, cascade cleanup (completed 2026-03-23)
-- [x] **Phase 15: Component Arguments** - 5 argument types, drag-connect binding, resolution pipeline (completed 2026-03-23)
-- [x] **Phase 16: Interactive Preview** - Tauri WebviewWindow preview with navigation and live data (completed 2026-03-23)
-- [x] **Phase 17: Workflow Visualization** - Auto-generated Mermaid diagrams from connections and entities (completed 2026-03-23)
-- [x] **Phase 18: MCP Extensions** - All MCP tools + standalone sidecar binary for external agents (completed 2026-03-23)
-- [x] **Phase 19: Storyboard UI Polish** - Page tab icons, context menu extensions, cross-platform E2E tests (completed 2026-03-23)
+- [ ] **Phase 11: Context Annotations** - Per-element AI context as cheapest SceneGraph extension pattern validator
+- [ ] **Phase 12: Screen Connections** - Connection CRUD, canvas badges, highlight mode, navigate modal
+- [ ] **Phase 13: Data Entities & ERD** - Entity management, ERD page rendering, entity events
+- [ ] **Phase 14: Data Binding** - Entity-to-component binding, sample data rendering, field mapping, cascade cleanup
+- [ ] **Phase 15: Component Arguments** - 5 argument types, drag-connect binding, resolution pipeline
+- [ ] **Phase 16: Interactive Preview** - Tauri WebviewWindow preview with navigation and live data
+- [ ] **Phase 17: Workflow Visualization** - Auto-generated Mermaid diagrams from connections and entities
+- [ ] **Phase 18: MCP Extensions** - All MCP tools + standalone sidecar binary for external agents
+- [ ] **Phase 19: Storyboard UI Polish** - Page tab icons, context menu extensions, cross-platform E2E tests
 
 ## Phase Details
 
@@ -89,11 +89,11 @@ Plans:
   2. Context notes are included in AI generation and chat prompts (observable in AI behavior)
   3. Context notes survive undo/redo, copy/paste, and file save/reload without loss
 
-**Plans:** 2/2 plans complete
+**Plans:** 2 plans
 
 Plans:
-- [ ] 11-01-PLAN.md — Context composables + ContextTab.vue property panel UI + collect-context utility
-- [ ] 11-02-PLAN.md — AI system prompt context injection + collectContext unit tests (TDD)
+- [ ] 11-01-PLAN.md — Context collection utility + AiContextSection.vue property panel UI
+- [ ] 11-02-PLAN.md — AI chat prompt injection + context persistence tests + E2E verification
 
 ### Phase 12: Screen Connections
 
@@ -108,12 +108,7 @@ Plans:
   3. Activating highlight mode dims unconnected elements and shows navigation arrows between connected frames
   4. Navigate modal lists all incoming and outgoing connections for the current page with click-to-jump
 
-**Plans:** 3/3 plans complete
-
-Plans:
-- [ ] 12-01-PLAN.md — Connection geometry math (TDD) + useConnections composable + CanvasKit drawing functions
-- [ ] 12-02-PLAN.md — ConnectionSection.vue property panel + ConnectionNavigateModal.vue + EditorStore state
-- [ ] 12-03-PLAN.md — SkiaRenderer pipeline integration + canvas hit testing + BFS flow highlight
+**Plans**: TBD
 
 ### Phase 13: Data Entities & ERD
 
@@ -127,12 +122,7 @@ Plans:
   2. ERD page renders entity tables with relation edges and cardinality markers
   3. Entity CRUD operations emit events that dependent features (data binding) can subscribe to for cascade updates
 
-**Plans:** 3/3 plans complete
-
-Plans:
-- [ ] 13-01-PLAN.md — Extend types + metadata store field/row CRUD + events + useDataEntities composable
-- [ ] 13-02-PLAN.md — DataPanel.vue floating dialog + EntityTable + FieldEditor (Notion-like table UI)
-- [ ] 13-03-PLAN.md — SkiaErdRenderer + ERD page rendering + canvas interaction + PagesPanel ERD creation
+**Plans**: TBD
 
 ### Phase 14: Data Binding
 
@@ -147,12 +137,7 @@ Plans:
   3. User can map specific entity fields to component slots via a field mapping UI
   4. Deleting an entity cascades cleanup of all data bindings referencing it (no dangling bindings)
 
-**Plans:** 3/3 plans complete
-
-Plans:
-- [ ] 14-01-PLAN.md — Pure resolve function + binding utilities + useDataBinding composable (TDD)
-- [ ] 14-02-PLAN.md — DataBindingSection.vue + DataSourcePickerModal.vue + DesignPanel wiring
-- [ ] 14-03-PLAN.md — Canvas rendering integration via RenderOverlays text overrides
+**Plans**: TBD
 
 ### Phase 15: Component Arguments
 
@@ -166,12 +151,7 @@ Plans:
   2. Component instances can bind argument values via drag-connect gesture or property panel input
   3. Bound argument values resolve correctly before canvas rendering (instance shows overridden values, not defaults)
 
-**Plans:** 3/3 plans complete
-
-Plans:
-- [ ] 15-01-PLAN.md — Pure argument resolution + utilities + useComponentArguments composable (TDD)
-- [ ] 15-02-PLAN.md — ArgumentDefinitionSection.vue + ArgumentValuesSection.vue + DesignPanel wiring
-- [ ] 15-03-PLAN.md — Canvas rendering integration via RenderOverlays argument overrides + drag-connect state
+**Plans**: TBD
 
 ### Phase 16: Interactive Preview
 
@@ -186,11 +166,7 @@ Plans:
   3. Preview renders live sample data from bound entities (tables show entity rows, dropdowns show options)
   4. Preview window runs isolated -- no access to main app state or file system (Tauri security model)
 
-**Plans:** 2/2 plans complete
-
-Plans:
-- [x] 16-01-PLAN.md — Pure preview HTML generator + data resolver + navigation + toolbar (packages/penboard)
-- [x] 16-02-PLAN.md — usePreview composable + Tauri WebviewWindow + TabBar button + hot reload
+**Plans**: TBD
 
 ### Phase 17: Workflow Visualization
 
@@ -204,11 +180,7 @@ Plans:
   2. Focus mode filters the diagram to show only the current page's connections
   3. Diagram auto-updates when connections or data bindings change (no manual refresh needed)
 
-**Plans:** 2/2 plans complete
-
-Plans:
-- [ ] 17-01-PLAN.md — Pure workflow graph-builder + mermaid-generator + workflow-export (TDD)
-- [ ] 17-02-PLAN.md — use-workflow composable + WorkflowPanel.vue + EditorView layout wiring
+**Plans**: TBD
 
 ### Phase 18: MCP Extensions
 
@@ -224,12 +196,7 @@ Plans:
   4. MCP client can export workflow diagram as Mermaid text or SVG
   5. MCP server runs as a standalone sidecar binary installable into Claude Code, Codex, and Gemini CLI configs
 
-**Plans:** 3/3 plans complete
-
-Plans:
-- [ ] 18-01-PLAN.md — PenBoard MCP tools (entities, connections, bindings, context, preview, workflow) + browser handlers
-- [ ] 18-02-PLAN.md — Workspace MCP tools (flows, docs, project-context) + FlowTab UI
-- [ ] 18-03-PLAN.md — Standalone sidecar binary (stdio transport, build script, Tauri shell scope, CLI configs)
+**Plans**: TBD
 
 ### Phase 19: Storyboard UI Polish
 
@@ -243,12 +210,7 @@ Plans:
   2. Canvas context menu includes PenBoard-specific actions (connect to, bind data, set context) that function correctly
   3. Playwright E2E tests cover all 9 extension categories and pass on macOS, Windows, and Linux
 
-**Plans:** 3/3 plans complete
-
-Plans:
-- [ ] 19-01-PLAN.md — Page tab type icons + canvas context menu PenBoard actions
-- [ ] 19-02-PLAN.md — E2E tests for categories 1-5 (context, connections, entities, binding, arguments)
-- [ ] 19-03-PLAN.md — E2E tests for categories 6-9 (preview, workflow, MCP, UI polish) + cross-platform config
+**Plans**: TBD
 
 ## Progress
 
@@ -272,12 +234,12 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 9. MCP Integration | v1.1 | 2/2 | Complete | 2026-03-20 |
 | 9.1 PenBoard Workspace | v1.1 | 2/2 | Complete | 2026-03-23 |
 | 10. Foundation | 4/4 | Complete    | 2026-03-23 | - |
-| 11. Context Annotations | 2/2 | Complete    | 2026-03-23 | - |
-| 12. Screen Connections | 3/3 | Complete    | 2026-03-23 | - |
-| 13. Data Entities & ERD | 3/3 | Complete    | 2026-03-23 | - |
-| 14. Data Binding | 3/3 | Complete    | 2026-03-23 | - |
-| 15. Component Arguments | 3/3 | Complete    | 2026-03-23 | - |
-| 16. Interactive Preview | 2/2 | Complete    | 2026-03-23 | - |
-| 17. Workflow Visualization | 2/2 | Complete    | 2026-03-23 | - |
-| 18. MCP Extensions | 3/3 | Complete    | 2026-03-23 | - |
-| 19. Storyboard UI Polish | 3/3 | Complete    | 2026-03-23 | - |
+| 11. Context Annotations | v2.0 | 0/2 | Planned | - |
+| 12. Screen Connections | v2.0 | 0/0 | Not started | - |
+| 13. Data Entities & ERD | v2.0 | 0/0 | Not started | - |
+| 14. Data Binding | v2.0 | 0/0 | Not started | - |
+| 15. Component Arguments | v2.0 | 0/0 | Not started | - |
+| 16. Interactive Preview | v2.0 | 0/0 | Not started | - |
+| 17. Workflow Visualization | v2.0 | 0/0 | Not started | - |
+| 18. MCP Extensions | v2.0 | 0/0 | Not started | - |
+| 19. Storyboard UI Polish | v2.0 | 0/0 | Not started | - |

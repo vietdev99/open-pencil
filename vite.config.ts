@@ -1,111 +1,57 @@
-import { resolve } from 'path'
-
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
+import { defineConfig } from 'vitest/config'
+import { devtools } from '@tanstack/devtools-vite'
+import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import viteReact from '@vitejs/plugin-react'
+import viteTsConfigPaths from 'vite-tsconfig-paths'
+import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
-import Icons from 'unplugin-icons/vite'
-import IconsResolver from 'unplugin-icons/resolver'
-import Components from 'unplugin-vue-components/vite'
-import { VitePWA } from 'vite-plugin-pwa'
-import { copyFileSync, existsSync, mkdirSync } from 'fs'
+import { nitro } from 'nitro/vite'
+import { copyFileSync, mkdirSync, existsSync } from 'node:fs'
+import { resolve } from 'node:path'
 
-import { automationPlugin } from './src/automation/vite-plugin'
+const isElectronBuild = process.env.BUILD_TARGET === 'electron'
 
-// @ts-expect-error process is a nodejs global
-const host = process.env.TAURI_DEV_HOST
-
-export default defineConfig(async () => ({
-  resolve: {
-    alias: {
-      '@': resolve(__dirname, 'src'),
-      // vue-stream-markdown eagerly loads mermaid/beautiful-mermaid as optional peer deps.
-      // Alias to empty shims to avoid runtime errors and reduce bundle size.
-      mermaid: resolve(__dirname, 'src/shims/mermaid.ts'),
-      'beautiful-mermaid': resolve(__dirname, 'src/shims/mermaid.ts')
-    }
-  },
-  plugins: [
-    {
-      name: 'copy-canvaskit-wasm',
-      buildStart() {
-        const src = 'node_modules/canvaskit-wasm/bin/canvaskit.wasm'
-        const dest = 'public/canvaskit.wasm'
-        if (existsSync(src) && !existsSync(dest)) {
-          copyFileSync(src, dest)
-        }
-
-        const webgpuSrc = 'packages/core/vendor/canvaskit-webgpu/canvaskit.wasm'
-        const webgpuDir = 'public/canvaskit-webgpu'
-        const webgpuDest = `${webgpuDir}/canvaskit.wasm`
-        if (existsSync(webgpuSrc) && !existsSync(webgpuDest)) {
-          mkdirSync(webgpuDir, { recursive: true })
-          copyFileSync(webgpuSrc, webgpuDest)
-        }
-
-        const webgpuJsSrc = 'packages/core/vendor/canvaskit-webgpu/canvaskit.js'
-        const webgpuJsDest = `${webgpuDir}/canvaskit.js`
-        if (existsSync(webgpuJsSrc) && !existsSync(webgpuJsDest)) {
-          mkdirSync(webgpuDir, { recursive: true })
-          copyFileSync(webgpuJsSrc, webgpuJsDest)
-        }
-      }
-    },
-    tailwindcss(),
-    Icons({ compiler: 'vue3' }),
-    Components({ resolvers: [IconsResolver({ prefix: 'icon' })] }),
-    automationPlugin(),
-    vue(),
-    VitePWA({
-      registerType: 'autoUpdate',
-      devOptions: { enabled: false },
-      workbox: {
-        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        globPatterns: ['**/*.{js,css,html,wasm,png,ico,ttf,webmanifest}'],
-        navigateFallback: '/index.html'
-      },
-      manifest: {
-        name: 'PenBoard',
-        short_name: 'PenBoard',
-        description: 'Open-source design editor',
-        display: 'standalone',
-        orientation: 'any',
-        start_url: '/',
-        scope: '/',
-        theme_color: '#1e1e1e',
-        background_color: '#1e1e1e',
-        categories: ['design', 'productivity'],
-        icons: [
-          { src: '/pwa-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-        ]
-      }
-    })
-  ],
-  clearScreen: false,
-  server: {
-    port: 1420,
-    strictPort: true,
-    host: host || false,
-    hmr: host
-      ? {
-          protocol: 'ws',
-          host,
-          port: 1421
-        }
-      : undefined,
-    watch: {
-      ignored: [
-        '**/desktop/**',
-        '**/packages/cli/**',
-        '**/packages/mcp/**',
-        '**/packages/docs/**',
-        '**/tests/**',
-        '**/openspec/**',
-        '**/.worktrees/**',
-        '**/.github/**',
-        '**/.pi/**'
-      ]
+// Copy CanvasKit WASM files to public directory for runtime loading
+function copyCanvasKitWasm() {
+  const wasmDir = resolve('public/canvaskit')
+  if (!existsSync(wasmDir)) mkdirSync(wasmDir, { recursive: true })
+  const ckDir = resolve('node_modules/canvaskit-wasm/bin')
+  const files = ['canvaskit.wasm']
+  for (const file of files) {
+    const src = resolve(ckDir, file)
+    const dest = resolve(wasmDir, file)
+    if (existsSync(src) && !existsSync(dest)) {
+      copyFileSync(src, dest)
     }
   }
-}))
+}
+copyCanvasKitWasm()
+
+const config = defineConfig({
+  test: {
+    teardownTimeout: 1000,
+  },
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  assetsInclude: ['**/*.wasm'],
+  plugins: [
+    devtools(),
+    nitro({
+      rollupConfig: { external: [/^@sentry\//, 'canvas', 'jsdom', 'cssstyle', 'canvaskit-wasm'] },
+      serverDir: './server',
+      ...(isElectronBuild ? { preset: 'node-server' } : {}),
+    }),
+    // this is the plugin that enables path aliases
+    viteTsConfigPaths({
+      projects: ['./tsconfig.json'],
+    }),
+    tailwindcss(),
+    tanstackStart(),
+    viteReact(),
+  ],
+})
+
+export default config

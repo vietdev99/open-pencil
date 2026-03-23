@@ -43,7 +43,7 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
 
 **Milestone Goal:** Re-align with upstream OpenPencil v1.0 by forking fresh (Vue 3 + Tauri 2 + @open-pencil/core) and porting all 9 PenBoard extension categories.
 
-- [ ] **Phase 10: Foundation** - Fork upstream, re-brand, extend SceneGraph schema, .pb migration tool, Tauri capabilities
+- [x] **Phase 10: Foundation** - Fork upstream, re-brand, extend SceneGraph schema, .pb migration tool, Tauri capabilities (completed 2026-03-23)
 - [ ] **Phase 11: Context Annotations** - Per-element AI context as cheapest SceneGraph extension pattern validator
 - [ ] **Phase 12: Screen Connections** - Connection CRUD, canvas badges, highlight mode, navigate modal
 - [ ] **Phase 13: Data Entities & ERD** - Entity management, ERD page rendering, entity events
@@ -69,10 +69,10 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
   3. A v1.1 .pb JSON file can be imported into v2.0 and opened without losing any connections, entities, or bindings
   4. Tauri capabilities allow file system access, dialog, opener, and webview operations -- verified by a test that exercises each permission in a production build (not just dev mode)
 
-**Plans:** 4 plans
+**Plans:** 4/4 plans complete
 
 Plans:
-- [ ] 10-01-PLAN.md — Fork upstream v0.10.0, set up dev environment, spike SceneGraph extension mechanism
+- [x] 10-01-PLAN.md — Fork upstream v0.10.0, set up dev environment, spike SceneGraph extension mechanism
 - [ ] 10-02-PLAN.md — Full rebrand (OpenPencil -> PenBoard) + Tauri capabilities configuration
 - [ ] 10-03-PLAN.md — Create packages/penboard/ with PenBoard types + extend SceneGraph schema
 - [ ] 10-04-PLAN.md — .pb JSON file importer (auto-detect + flatten + preserve metadata) + MCP sidecar PoC
@@ -89,7 +89,11 @@ Plans:
   2. Context notes are included in AI generation and chat prompts (observable in AI behavior)
   3. Context notes survive undo/redo, copy/paste, and file save/reload without loss
 
-**Plans**: TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 11-01-PLAN.md — Context collection utility + AiContextSection.vue property panel UI
+- [ ] 11-02-PLAN.md — AI chat prompt injection + context persistence tests + E2E verification
 
 ### Phase 12: Screen Connections
 
@@ -104,7 +108,12 @@ Plans:
   3. Activating highlight mode dims unconnected elements and shows navigation arrows between connected frames
   4. Navigate modal lists all incoming and outgoing connections for the current page with click-to-jump
 
-**Plans**: TBD
+**Plans:** 3 plans
+
+Plans:
+- [ ] 12-01-PLAN.md — Connection geometry math (TDD) + useConnections composable + CanvasKit drawing functions
+- [ ] 12-02-PLAN.md — ConnectionSection.vue property panel + ConnectionNavigateModal.vue + EditorStore state
+- [ ] 12-03-PLAN.md — SkiaRenderer pipeline integration + canvas hit testing + BFS flow highlight
 
 ### Phase 13: Data Entities & ERD
 
@@ -229,9 +238,9 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 8. Workflow Visualization | v1.1 | 2/2 | Complete | 2026-03-20 |
 | 9. MCP Integration | v1.1 | 2/2 | Complete | 2026-03-20 |
 | 9.1 PenBoard Workspace | v1.1 | 2/2 | Complete | 2026-03-23 |
-| 10. Foundation | v2.0 | 0/4 | Planning | - |
-| 11. Context Annotations | v2.0 | 0/0 | Not started | - |
-| 12. Screen Connections | v2.0 | 0/0 | Not started | - |
+| 10. Foundation | 4/4 | Complete    | 2026-03-23 | - |
+| 11. Context Annotations | v2.0 | 0/2 | Planned | - |
+| 12. Screen Connections | v2.0 | 0/3 | Planned | - |
 | 13. Data Entities & ERD | v2.0 | 0/0 | Not started | - |
 | 14. Data Binding | v2.0 | 0/0 | Not started | - |
 | 15. Component Arguments | v2.0 | 0/0 | Not started | - |

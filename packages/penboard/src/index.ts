@@ -14,6 +14,9 @@ export { collectContext } from './context/collect-context'
 export type { ContextEntry } from './context/collect-context'
 export { resolveDataBinding } from './binding/resolve-data-binding'
 export { buildAutoFieldMappings, clearBindingsForEntity, countTextSlots } from './binding/binding-utils'
+export { applyPropertyValue, resolveArgumentOverrides } from './arguments/argument-apply'
+export { BINDABLE_PROPERTIES, getDefaultForType } from './arguments/argument-utils'
+export type { BindableProperty } from './arguments/argument-utils'
 export {
   detectFileFormat,
   importPbJson,

@@ -166,7 +166,7 @@ Plans:
   2. Component instances can bind argument values via drag-connect gesture or property panel input
   3. Bound argument values resolve correctly before canvas rendering (instance shows overridden values, not defaults)
 
-**Plans:** 1/3 plans executed
+**Plans:** 2/3 plans executed
 
 Plans:
 - [ ] 15-01-PLAN.md — Pure argument resolution + utilities + useComponentArguments composable (TDD)
@@ -258,7 +258,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 12. Screen Connections | 3/3 | Complete    | 2026-03-23 | - |
 | 13. Data Entities & ERD | 3/3 | Complete    | 2026-03-23 | - |
 | 14. Data Binding | 3/3 | Complete    | 2026-03-23 | - |
-| 15. Component Arguments | 1/3 | In Progress|  | - |
+| 15. Component Arguments | 2/3 | In Progress|  | - |
 | 16. Interactive Preview | v2.0 | 0/0 | Not started | - |
 | 17. Workflow Visualization | v2.0 | 0/0 | Not started | - |
 | 18. MCP Extensions | v2.0 | 0/0 | Not started | - |

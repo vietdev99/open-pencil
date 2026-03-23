@@ -210,6 +210,13 @@ export function useKeyboard() {
       store.penCancel()
       return
     }
+    if (store.state.showConnections) {
+      store.state.showConnections = false
+      store.state.highlightedFlow = null
+      store.state.hoveredConnectionId = null
+      store.requestRender()
+      return
+    }
     store.clearSelection()
     store.setTool('SELECT')
   })

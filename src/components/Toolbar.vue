@@ -23,6 +23,7 @@ import IconArrowDownToLine from '~icons/lucide/arrow-down-to-line'
 import IconGroup from '~icons/lucide/group'
 import IconUngroup from '~icons/lucide/ungroup'
 import IconLock from '~icons/lucide/lock'
+import IconWaypoints from '~icons/lucide/waypoints'
 
 import { menuContent, menuItem } from '@/components/ui/menu'
 import { ACTION_TOAST_DURATION } from '@/constants'
@@ -214,6 +215,22 @@ function goNext() {
           <component :is="toolIcons[tool.key]" class="size-4" />
         </button>
       </template>
+
+      <div class="mx-0.5 h-5 w-px bg-border" />
+
+      <button
+        data-test-id="toolbar-connections-toggle"
+        class="flex size-8 cursor-pointer items-center justify-center rounded-lg border-none transition-colors"
+        :class="
+          store.state.showConnections
+            ? 'bg-blue-500/20 text-blue-400'
+            : 'bg-transparent text-muted hover:bg-hover hover:text-surface'
+        "
+        title="Toggle connection highlight mode"
+        @click="store.state.showConnections = !store.state.showConnections; store.state.highlightedFlow = null; store.requestRender()"
+      >
+        <IconWaypoints class="size-4" />
+      </button>
     </div>
   </div>
 

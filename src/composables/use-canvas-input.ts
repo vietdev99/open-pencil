@@ -11,6 +11,13 @@ import {
   DEFAULT_TEXT_HEIGHT
 } from '@/constants'
 import { computeSelectionBounds, computeSnap } from '@penboard/core'
+import {
+  computeConnectionWaypoints,
+  sampleBezierPoints,
+  pointNearBezier,
+  type ScreenConnection
+} from '@penboard/penboard'
+import { getOrCreateMetadataStore } from '@/composables/use-connections'
 
 import type { EditorStore, Tool } from '@/stores/editor'
 import type { NodeType, Rect, SceneNode, Vector } from '@penboard/core'
@@ -451,10 +458,99 @@ export function useCanvasInput(
     return undefined
   }
 
+  // --- Connection hit testing + BFS flow trace ---
+
+  const metadataStore = getOrCreateMetadataStore(store)
+
+  function handleConnectionHitTest(screenX: number, screenY: number): string | null {
+    if (!store.state.showConnections) return null
+
+    const connections = metadataStore.getConnections().filter(
+      (c: ScreenConnection) => c.sourcePageId === store.state.currentPageId
+    )
+
+    for (const conn of connections) {
+      const sourceNode = store.graph.getNode(conn.sourceElementId)
+      if (!sourceNode) continue
+
+      // For same-page connections, find target frame on same page
+      let targetNode: SceneNode | undefined
+      if (conn.targetFrameId) {
+        targetNode = store.graph.getNode(conn.targetFrameId)
+      }
+      // For cross-page connections, skip arrow hit-test (no visible arrow)
+      if (!targetNode && conn.targetPageId !== store.state.currentPageId) continue
+      if (!targetNode) continue
+
+      const sourceAbs = store.graph.getAbsolutePosition(sourceNode.id)
+      const sourceRect = {
+        x: sourceAbs.x * store.state.zoom + store.state.panX,
+        y: sourceAbs.y * store.state.zoom + store.state.panY,
+        w: sourceNode.width * store.state.zoom,
+        h: sourceNode.height * store.state.zoom
+      }
+
+      const targetAbs = store.graph.getAbsolutePosition(targetNode.id)
+      const targetRect = {
+        x: targetAbs.x * store.state.zoom + store.state.panX,
+        y: targetAbs.y * store.state.zoom + store.state.panY,
+        w: targetNode.width * store.state.zoom,
+        h: targetNode.height * store.state.zoom
+      }
+
+      const waypoints = computeConnectionWaypoints(sourceRect, targetRect)
+      const points = sampleBezierPoints(waypoints.start, waypoints.cp1, waypoints.cp2, waypoints.end, 25)
+      if (pointNearBezier({ x: screenX, y: screenY }, points, 8)) {
+        return conn.id
+      }
+    }
+    return null
+  }
+
+  function traceConnectionFlow(startConnectionId: string): string[] {
+    const allConns = metadataStore.getConnections()
+    const startConn = allConns.find((c: ScreenConnection) => c.id === startConnectionId)
+    if (!startConn) return [startConnectionId]
+
+    // BFS from source page through all reachable connections
+    const visited = new Set<string>()
+    const flowPath: string[] = []
+    const queue = [startConn.targetPageId]
+    visited.add(startConn.sourcePageId)
+    flowPath.push(startConnectionId)
+
+    while (queue.length > 0) {
+      const pageId = queue.shift()!
+      if (visited.has(pageId)) continue
+      visited.add(pageId)
+
+      // Find all connections originating from this page
+      const outgoing = allConns.filter((c: ScreenConnection) => c.sourcePageId === pageId)
+      for (const conn of outgoing) {
+        flowPath.push(conn.id)
+        if (!visited.has(conn.targetPageId)) {
+          queue.push(conn.targetPageId)
+        }
+      }
+    }
+
+    return flowPath
+  }
+
   function handleSelectDown(e: MouseEvent, sx: number, sy: number, cx: number, cy: number) {
     if (store.state.editingTextId && handleTextEditClick(cx, cy, e.shiftKey)) return
 
     if (store.state.editingTextId) store.commitTextEdit()
+
+    // Connection arrow click detection (only when highlight mode active)
+    if (store.state.showConnections) {
+      const hitConnId = handleConnectionHitTest(sx, sy)
+      if (hitConnId) {
+        store.state.highlightedFlow = traceConnectionFlow(hitConnId)
+        store.requestRender()
+        return
+      }
+    }
 
     if (tryStartRotation(sx, sy)) return
     if (tryStartResize(sx, sy, cx, cy)) return
@@ -467,6 +563,11 @@ export function useCanvasInput(
 
     if (!hit) {
       store.clearSelection()
+      // Clear highlighted flow on empty canvas click
+      if (store.state.showConnections) {
+        store.state.highlightedFlow = null
+        store.requestRender()
+      }
       drag.value = { type: 'marquee', startX: cx, startY: cy }
       return
     }
@@ -604,6 +705,19 @@ export function useCanvasInput(
           cursor = cornerRotationCursor(corner, node.rotation)
         }
       }
+    }
+
+    // Connection arrow hover detection
+    if (store.state.showConnections && !cursor) {
+      const hitConnId = handleConnectionHitTest(sx, sy)
+      if (hitConnId !== store.state.hoveredConnectionId) {
+        store.state.hoveredConnectionId = hitConnId
+        store.requestRender()
+      }
+      if (hitConnId) cursor = 'pointer'
+    } else if (store.state.hoveredConnectionId) {
+      store.state.hoveredConnectionId = null
+      store.requestRender()
     }
 
     cursorOverride.value = cursor

@@ -2,6 +2,9 @@ import { useBreakpoints, useRafFn, useResizeObserver } from '@vueuse/core'
 import { onMounted, onUnmounted, type Ref } from 'vue'
 
 import { getCanvasKit, getGpuBackend, SkiaRenderer } from '@penboard/core'
+import type { RenderOverlays } from '@penboard/core'
+import { getOrCreateMetadataStore } from '@/composables/use-connections'
+import type { ScreenConnection } from '@penboard/penboard'
 
 import type { EditorStore } from '@/stores/editor'
 import type { CanvasKit } from 'canvaskit-wasm'
@@ -46,6 +49,9 @@ export function useCanvas(canvasRef: Ref<HTMLCanvasElement | null>, store: Edito
   let dirty = true
   let lastRenderVersion = -1
   let lastSelectedIds: Set<string> | null = null
+  let lastPanX = 0
+  let lastPanY = 0
+  let lastZoom = 1
 
   async function init() {
     const canvas = canvasRef.value
@@ -147,31 +153,114 @@ export function useCanvas(canvasRef: Ref<HTMLCanvasElement | null>, store: Edito
     renderer.showRulers = showRulers()
     renderer.pageColor = store.state.pageColor
     renderer.pageId = store.state.currentPageId
+
+    const isDraggingOrZooming =
+      store.state.panX !== lastPanX ||
+      store.state.panY !== lastPanY ||
+      store.state.zoom !== lastZoom
+
+    const overlays: RenderOverlays = {
+      hoveredNodeId: store.state.hoveredNodeId,
+      editingTextId: store.state.editingTextId,
+      textEditor: store.textEditor,
+      marquee: store.state.marquee,
+      snapGuides: store.state.snapGuides,
+      rotationPreview: store.state.rotationPreview,
+      dropTargetId: store.state.dropTargetId,
+      layoutInsertIndicator: store.state.layoutInsertIndicator,
+      penState: store.state.penState
+        ? {
+            ...store.state.penState,
+            cursorX: store.state.penCursorX ?? undefined,
+            cursorY: store.state.penCursorY ?? undefined
+          }
+        : null,
+      remoteCursors: store.state.remoteCursors.length > 0 ? store.state.remoteCursors : undefined,
+      showConnections: store.state.showConnections,
+      hoveredConnectionId: store.state.hoveredConnectionId,
+      isPanningOrZooming: isDraggingOrZooming
+    }
+
+    // Build connection badge data
+    const ms = getOrCreateMetadataStore(store)
+    const allConns = ms.getConnections()
+    if (allConns.length > 0) {
+      const badges = new Map<string, number>()
+      const pageChildren = store.graph.getChildren(store.state.currentPageId)
+      for (const child of pageChildren) {
+        const count = allConns.filter((c: ScreenConnection) => c.sourceElementId === child.id).length
+        if (count > 0) badges.set(child.id, count)
+      }
+      if (badges.size > 0) overlays.connectionBadges = badges
+
+      // Build connection arrows when highlight mode active
+      if (store.state.showConnections) {
+        const currentPageConns = allConns.filter(
+          (c: ScreenConnection) => c.sourcePageId === store.state.currentPageId
+        )
+        const arrows: RenderOverlays['connectionArrows'] = []
+        const connectedIds = new Set<string>()
+        const flowSet = store.state.highlightedFlow
+          ? new Set(store.state.highlightedFlow)
+          : null
+
+        for (const conn of currentPageConns) {
+          const sourceNode = store.graph.getNode(conn.sourceElementId)
+          if (!sourceNode) continue
+          connectedIds.add(conn.sourceElementId)
+
+          // Same-page target frame
+          let targetNode = conn.targetFrameId
+            ? store.graph.getNode(conn.targetFrameId)
+            : null
+
+          if (targetNode) {
+            connectedIds.add(targetNode.id)
+            const sourceAbs = store.graph.getAbsolutePosition(sourceNode.id)
+            const targetAbs = store.graph.getAbsolutePosition(targetNode.id)
+            arrows.push({
+              id: conn.id,
+              sourceRect: { x: sourceAbs.x, y: sourceAbs.y, w: sourceNode.width, h: sourceNode.height },
+              targetRect: { x: targetAbs.x, y: targetAbs.y, w: targetNode.width, h: targetNode.height },
+              isHighlighted: store.state.hoveredConnectionId === conn.id,
+              isFlowPath: flowSet ? flowSet.has(conn.id) : false
+            })
+          } else if (conn.targetPageId !== store.state.currentPageId) {
+            // Off-screen indicator for cross-page connections
+            // Build indicator based on target page position relative to current viewport
+            const targetPage = store.graph.getNode(conn.targetPageId)
+            if (targetPage) {
+              // Use source element screen position to determine indicator placement
+              const sourceAbs = store.graph.getAbsolutePosition(sourceNode.id)
+              const sy = sourceAbs.y * store.state.zoom + store.state.panY
+              const pageName = targetPage.name || 'Page'
+
+              if (!overlays.offScreenIndicators) overlays.offScreenIndicators = []
+              overlays.offScreenIndicators.push({
+                pageName,
+                direction: 'right',
+                position: Math.max(30, Math.min(sy, (canvasRef.value?.clientHeight ?? 600) - 30))
+              })
+            }
+          }
+        }
+
+        if (arrows.length > 0) overlays.connectionArrows = arrows
+        if (connectedIds.size > 0) overlays.connectedNodeIds = connectedIds
+      }
+    }
+
     renderer.render(
       store.graph,
       store.state.selectedIds,
-      {
-        hoveredNodeId: store.state.hoveredNodeId,
-        editingTextId: store.state.editingTextId,
-        textEditor: store.textEditor,
-        marquee: store.state.marquee,
-        snapGuides: store.state.snapGuides,
-        rotationPreview: store.state.rotationPreview,
-        dropTargetId: store.state.dropTargetId,
-        layoutInsertIndicator: store.state.layoutInsertIndicator,
-        penState: store.state.penState
-          ? {
-              ...store.state.penState,
-              cursorX: store.state.penCursorX ?? undefined,
-              cursorY: store.state.penCursorY ?? undefined
-            }
-          : null,
-        remoteCursors: store.state.remoteCursors.length > 0 ? store.state.remoteCursors : undefined
-      },
+      overlays,
       store.state.sceneVersion
     )
     lastRenderVersion = store.state.renderVersion
     lastSelectedIds = store.state.selectedIds
+    lastPanX = store.state.panX
+    lastPanY = store.state.panY
+    lastZoom = store.state.zoom
   }
 
   const { pause } = useRafFn(() => {

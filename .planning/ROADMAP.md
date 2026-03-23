@@ -92,8 +92,8 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
-- [ ] 11-01-PLAN.md — Context collection utility + AiContextSection.vue property panel UI
-- [ ] 11-02-PLAN.md — AI chat prompt injection + context persistence tests + E2E verification
+- [ ] 11-01-PLAN.md — Context composables + ContextTab.vue property panel UI + collect-context utility
+- [ ] 11-02-PLAN.md — AI system prompt context injection + collectContext unit tests (TDD)
 
 ### Phase 12: Screen Connections
 

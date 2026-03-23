@@ -1,6 +1,6 @@
 # Flujo OpenSpec
 
-OpenPencil usa OpenSpec para desarrollo dirigido por especificaciones. Las especificaciones son la fuente de verdad.
+PenBoard usa OpenSpec para desarrollo dirigido por especificaciones. Las especificaciones son la fuente de verdad.
 
 ## Estructura
 

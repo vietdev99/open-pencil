@@ -241,10 +241,10 @@ pub fn run() {
         })
         .setup(|app| {
             #[cfg(target_os = "macos")]
-            let app_menu = SubmenuBuilder::new(app, "OpenPencil")
+            let app_menu = SubmenuBuilder::new(app, "PenBoard")
                 .item(&PredefinedMenuItem::about(
                     app,
-                    Some("About OpenPencil"),
+                    Some("About PenBoard"),
                     None,
                 )?)
                 .separator()
@@ -457,7 +457,7 @@ pub fn run() {
                     .separator()
                     .item(&PredefinedMenuItem::about(
                         app,
-                        Some("About OpenPencil"),
+                        Some("About PenBoard"),
                         None,
                     )?);
             }

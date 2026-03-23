@@ -4,7 +4,7 @@
 Tauri v2 desktop shell. Cross-platform native menu bar with wired events, Developer Tools access, and `desktop/` directory structure for Tauri configuration and Rust source.
 ## Requirements
 ### Requirement: Tauri v2 desktop shell
-The editor SHALL run as a native desktop app via Tauri v2 with the web frontend loaded in a webview. The app identifier SHALL be `net.dannote.open-pencil`. When running inside the Tauri webview, the service worker SHALL NOT be registered to avoid intercepting Tauri IPC and native file system requests.
+The editor SHALL run as a native desktop app via Tauri v2 with the web frontend loaded in a webview. The app identifier SHALL be `net.dannote.penboard`. When running inside the Tauri webview, the service worker SHALL NOT be registered to avoid intercepting Tauri IPC and native file system requests.
 
 #### Scenario: Desktop app launch
 - **WHEN** user runs `bun run tauri dev`
@@ -15,11 +15,11 @@ The editor SHALL run as a native desktop app via Tauri v2 with the web frontend 
 - **THEN** `navigator.serviceWorker.register` is never called and no SW is active
 
 ### Requirement: Native macOS menu bar
-The desktop app SHALL display a native menu bar. On macOS, an app-level submenu (OpenPencil) with About, Services, Hide, Hide Others, Show All, and Quit items SHALL be shown. On Windows and Linux, this submenu SHALL be omitted. File, Edit, View, Object, Window, and Help menus SHALL be present on all platforms.
+The desktop app SHALL display a native menu bar. On macOS, an app-level submenu (PenBoard) with About, Services, Hide, Hide Others, Show All, and Quit items SHALL be shown. On Windows and Linux, this submenu SHALL be omitted. File, Edit, View, Object, Window, and Help menus SHALL be present on all platforms.
 
 #### Scenario: Menu bar on macOS
 - **WHEN** the desktop app launches on macOS
-- **THEN** a native menu bar with the OpenPencil app submenu and all standard menus is visible
+- **THEN** a native menu bar with the PenBoard app submenu and all standard menus is visible
 
 #### Scenario: Menu bar on Windows
 - **WHEN** the desktop app launches on Windows
@@ -109,11 +109,11 @@ The project SHALL include a GitHub Actions workflow (`.github/workflows/build.ym
 - **WHEN** the workflow runs
 - **THEN** it builds for: windows-x64 (x86_64-pc-windows-msvc), windows-arm64 (aarch64-pc-windows-msvc), macos-arm64 (aarch64-apple-darwin), macos-x64 (x86_64-apple-darwin)
 
-### Requirement: Monorepo with @open-pencil/core
-The project SHALL use a Bun workspace monorepo. The engine (scene-graph, renderer, layout, codec, kiwi, types) SHALL be extracted to `packages/core/` (@open-pencil/core) with zero DOM dependencies. The app's `src/engine/` files become re-export shims. Core is importable by CLI, tests, and the app.
+### Requirement: Monorepo with @penboard/core
+The project SHALL use a Bun workspace monorepo. The engine (scene-graph, renderer, layout, codec, kiwi, types) SHALL be extracted to `packages/core/` (@penboard/core) with zero DOM dependencies. The app's `src/engine/` files become re-export shims. Core is importable by CLI, tests, and the app.
 
 #### Scenario: Core has no DOM dependencies
-- **WHEN** @open-pencil/core is imported in a Bun/Node environment without browser APIs
+- **WHEN** @penboard/core is imported in a Bun/Node environment without browser APIs
 - **THEN** it loads successfully
 
 
@@ -140,11 +140,11 @@ System font faces SHALL be registered with document.fonts for CSS preview in the
 - **THEN** font faces are registered so CSS can render preview text in each font
 
 ### Requirement: App identity
-The Cargo crate SHALL be named `open_pencil` and the binary `OpenPencil`. The macOS Dock SHALL display "OpenPencil". The app icon SHALL use the pencil loader icon.
+The Cargo crate SHALL be named `penboard` and the binary `PenBoard`. The macOS Dock SHALL display "PenBoard". The app icon SHALL use the pencil loader icon.
 
 #### Scenario: macOS Dock name
 - **WHEN** the app is running on macOS
-- **THEN** the Dock displays "OpenPencil" (not "open-pencil-app")
+- **THEN** the Dock displays "PenBoard" (not "penboard-app")
 
 ### Requirement: Safari save fallback
 The editor SHALL support saving in Safari and browsers without File System Access API by creating a download link (`<a>` appended to DOM) with deferred `revokeObjectURL`.

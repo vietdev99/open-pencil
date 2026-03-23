@@ -7,12 +7,12 @@ Changes only in `packages/docs/`. No app code touched.
 ## URL structure
 
 ```
-https://openpencil.dev/                     → EN (root, x-default)
-https://openpencil.dev/de/                  → DE
-https://openpencil.dev/fr/                  → FR
-https://openpencil.dev/es/                  → ES
-https://openpencil.dev/it/                  → IT
-https://openpencil.dev/pl/                  → PL
+https://penboard.dev/                     → EN (root, x-default)
+https://penboard.dev/de/                  → DE
+https://penboard.dev/fr/                  → FR
+https://penboard.dev/es/                  → ES
+https://penboard.dev/it/                  → IT
+https://penboard.dev/pl/                  → PL
 ```
 
 Page paths follow the same pattern: `/guide/features` (EN), `/de/guide/features` (DE), etc.
@@ -28,7 +28,7 @@ const LOCALES = {
   it: { lang: 'it', hreflang: 'it',    ogLocale: 'it_IT', prefix: '/it' },
   pl: { lang: 'pl', hreflang: 'pl',    ogLocale: 'pl_PL', prefix: '/pl' },
 }
-const BASE = 'https://openpencil.dev'
+const BASE = 'https://penboard.dev'
 const LOCALE_PREFIXES = ['de', 'fr', 'es', 'it', 'pl']
 ```
 
@@ -37,14 +37,14 @@ const LOCALE_PREFIXES = ['de', 'fr', 'es', 'it', 'pl']
 Add to the root `head: []`:
 
 ```ts
-['meta', { property: 'og:site_name', content: 'OpenPencil' }],
-['meta', { property: 'og:image', content: 'https://openpencil.dev/screenshot.png' }],
+['meta', { property: 'og:site_name', content: 'PenBoard' }],
+['meta', { property: 'og:image', content: 'https://penboard.dev/screenshot.png' }],
 ['meta', { property: 'og:image:width', content: '2784' }],
 ['meta', { property: 'og:image:height', content: '1824' }],
-['meta', { property: 'og:image:alt', content: 'OpenPencil — AI-Native Design Editor' }],
+['meta', { property: 'og:image:alt', content: 'PenBoard — AI-Native Design Editor' }],
 ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-['meta', { name: 'twitter:site', content: '@openpencildev' }],
-['meta', { name: 'twitter:image', content: 'https://openpencil.dev/screenshot.png' }],
+['meta', { name: 'twitter:site', content: '@penboarddev' }],
+['meta', { name: 'twitter:image', content: 'https://penboard.dev/screenshot.png' }],
 ```
 
 Keep existing: favicon, `og:type`, `og:title`, `og:description`.
@@ -100,8 +100,8 @@ transformPageData(pageData) {
 
   // og:title (per page)
   if (pageData.title) {
-    h.push(['meta', { property: 'og:title', content: `${pageData.title} — OpenPencil` }])
-    h.push(['meta', { name: 'twitter:title', content: `${pageData.title} — OpenPencil` }])
+    h.push(['meta', { property: 'og:title', content: `${pageData.title} — PenBoard` }])
+    h.push(['meta', { name: 'twitter:title', content: `${pageData.title} — PenBoard` }])
   }
 
   // og:description + meta description (per page)
@@ -146,15 +146,15 @@ Placed via `home-features-after` slot in `HomeLayout.vue` (already used for the 
 
 Root `index.md` — add `title` for cleaner `<title>` tag:
 ```yaml
-title: OpenPencil — AI-Native Design Editor
+title: PenBoard — AI-Native Design Editor
 ```
 
 Locale index files (`de/index.md`, `fr/index.md`, etc.) — add translated `title`:
-- DE: `OpenPencil — KI-nativer Design-Editor`
-- FR: `OpenPencil — Éditeur de Design IA-Natif`
-- ES: `OpenPencil — Editor de Diseño IA-Nativo`
-- IT: `OpenPencil — Editor di Design IA-Nativo`
-- PL: `OpenPencil — Edytor Graficzny z Natywnym AI`
+- DE: `PenBoard — KI-nativer Design-Editor`
+- FR: `PenBoard — Éditeur de Design IA-Natif`
+- ES: `PenBoard — Editor de Diseño IA-Nativo`
+- IT: `PenBoard — Editor di Design IA-Nativo`
+- PL: `PenBoard — Edytor Graficzny z Natywnym AI`
 
 ## Key decisions
 

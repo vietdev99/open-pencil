@@ -326,6 +326,9 @@ export interface SceneNode {
   flipY: boolean
 
   textPicture: Uint8Array | null
+
+  /** Plugin data storage: { "pluginID:key": JSON-stringified-value } */
+  pluginData: Record<string, string>
 }
 
 export type VariableType = 'COLOR' | 'FLOAT' | 'STRING' | 'BOOLEAN'
@@ -457,6 +460,7 @@ function createDefaultNode(type: NodeType, overrides: Partial<SceneNode> = {}): 
     flipX: false,
     flipY: false,
     textPicture: null,
+    pluginData: {},
     ...overrides
   }
 }

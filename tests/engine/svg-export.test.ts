@@ -7,7 +7,7 @@ import {
   vectorNetworkToSVGPaths,
   svg,
   renderSVGNode
-} from '@open-pencil/core'
+} from '@penboard/core'
 
 function makeGraph() {
   const graph = new SceneGraph()

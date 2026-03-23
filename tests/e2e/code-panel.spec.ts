@@ -61,11 +61,11 @@ test('selecting a rectangle shows JSX code', async () => {
   expect(code).toContain('Rectangle')
 })
 
-test('format toggle switches between OpenPencil and Tailwind', async () => {
+test('format toggle switches between PenBoard and Tailwind', async () => {
   await expect(formatToggle()).toBeVisible()
 
   const initialFormat = await formatToggle().textContent()
-  expect(initialFormat).toContain('OpenPencil')
+  expect(initialFormat).toContain('PenBoard')
 
   await formatToggle().click()
   await expect(formatToggle()).toContainText('Tailwind')
@@ -77,7 +77,7 @@ test('format toggle switches between OpenPencil and Tailwind', async () => {
   expect(code).toContain('div')
 
   await formatToggle().click()
-  await expect(formatToggle()).toContainText('OpenPencil')
+  await expect(formatToggle()).toContainText('PenBoard')
 })
 
 test('copy button works and shows confirmation', async () => {
@@ -99,7 +99,7 @@ test('deselecting shows empty state again', async () => {
 test('selecting a frame shows Frame in JSX', async () => {
   // Create a frame via store to avoid click-targeting issues
   await page.evaluate(() => {
-    const store = window.__OPEN_PENCIL_STORE__!
+    const store = window.__PENBOARD_STORE__!
     const id = store.createShape('FRAME', 300, 100, 200, 200)
     store.select([id])
   })

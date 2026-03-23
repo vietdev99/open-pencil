@@ -1,27 +1,27 @@
 ---
 layout: home
-title: OpenPencil — Open-Source Design Editor
+title: PenBoard — Open-Source Design Editor
 description: Open-source Figma alternative. Opens .fig files, built-in AI, fully programmable.
 
 hero:
-  name: OpenPencil
+  name: PenBoard
   text: Open-Source Design Editor
   tagline: Opens Figma files. Built-in AI. Fully programmable. Free forever.
   actions:
     - theme: brand
       text: Try Online
-      link: https://app.openpencil.dev/demo
+      link: https://app.penboard.dev/demo
     - theme: alt
       text: Download
-      link: https://github.com/open-pencil/open-pencil/releases/latest
+      link: https://github.com/penboard/penboard/releases/latest
     - theme: alt
       text: GitHub
-      link: https://github.com/open-pencil/open-pencil
+      link: https://github.com/penboard/penboard
 
 features:
   - icon: 📂
     title: Figma-Compatible
-    details: Opens .fig files natively. Copy & paste between Figma and OpenPencil. Kiwi binary codec with round-trip fidelity.
+    details: Opens .fig files natively. Copy & paste between Figma and PenBoard. Kiwi binary codec with round-trip fidelity.
   - icon: ⚡
     title: Programmable
     details: Headless CLI to inspect, export, and analyze .fig files. Figma Plugin API via eval. Tailwind CSS export. JSON output for CI.

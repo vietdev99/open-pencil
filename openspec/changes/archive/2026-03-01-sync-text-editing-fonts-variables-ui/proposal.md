@@ -34,5 +34,5 @@
 
 ### Desktop app polish (88765bd, faf7ba6, f7d1d59)
 - Pencil loader icon as Tauri app icon
-- Cargo crate renamed to open_pencil, binary to OpenPencil
-- macOS Dock name fix: open-pencil-app → OpenPencil
+- Cargo crate renamed to penboard, binary to PenBoard
+- macOS Dock name fix: penboard-app → PenBoard

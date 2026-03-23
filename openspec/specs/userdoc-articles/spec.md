@@ -4,7 +4,7 @@
 TBD - created by archiving change vitepress-userdoc. Update Purpose after archive.
 ## Requirements
 ### Requirement: User guide landing page
-The docs site SHALL have an `index.md` at `packages/docs/user-guide/` with the title "User Guide", a brief description positioning OpenPencil as an open-source, Figma-compatible design editor, and links to all user guide articles organized by category.
+The docs site SHALL have an `index.md` at `packages/docs/user-guide/` with the title "User Guide", a brief description positioning PenBoard as an open-source, Figma-compatible design editor, and links to all user guide articles organized by category.
 
 #### Scenario: Landing page renders
 - **WHEN** user navigates to /user-guide/
@@ -124,7 +124,7 @@ The layers-and-pages article SHALL mention the mobile bottom drawer layout.
 
 ### Requirement: Code panel format toggle (sync-docs-v07-v08)
 
-The Code Tab description SHALL mention OpenPencil JSX and Tailwind CSS v4 format toggle.
+The Code Tab description SHALL mention PenBoard JSX and Tailwind CSS v4 format toggle.
 
 ### Requirement: Locale parity (sync-docs-v07-v08)
 

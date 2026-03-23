@@ -77,7 +77,7 @@ These changes are implemented and tested but lack corresponding OpenSpec specs a
 - Update `docs/guide/comparison.md` → add paragraph in Architecture section highlighting headless scripting advantage over Penpot
 
 **Rationale:**
-- App menu brings OpenPencil closer to Figma's UI parity (updates Interface & Navigation section)
+- App menu brings PenBoard closer to Figma's UI parity (updates Interface & Navigation section)
 - Eval command with Figma Plugin API is unique differentiator (Penpot has no plugin API)
 - Comparison matrices are user-facing landing page content → must stay current
 

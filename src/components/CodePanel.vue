@@ -4,17 +4,17 @@ import 'prismjs/components/prism-jsx'
 import { ScrollAreaRoot, ScrollAreaScrollbar, ScrollAreaThumb, ScrollAreaViewport } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
 
-import { selectionToJSX } from '@open-pencil/core'
+import { selectionToJSX } from '@penboard/core'
 import { useEditorStore } from '@/stores/editor'
 
-import type { JSXFormat } from '@open-pencil/core'
+import type { JSXFormat } from '@penboard/core'
 
 const store = useEditorStore()
 const copied = ref(false)
-const jsxFormat = ref<JSXFormat>('openpencil')
+const jsxFormat = ref<JSXFormat>('penboard')
 
 function toggleFormat() {
-  jsxFormat.value = jsxFormat.value === 'openpencil' ? 'tailwind' : 'openpencil'
+  jsxFormat.value = jsxFormat.value === 'penboard' ? 'tailwind' : 'penboard'
 }
 
 const jsxCode = computed(() => {
@@ -65,7 +65,7 @@ watch(jsxCode, () => {
           class="rounded px-1.5 py-0.5 text-[11px] text-muted hover:bg-hover hover:text-surface"
           @click="toggleFormat"
         >
-          {{ jsxFormat === 'openpencil' ? 'OpenPencil' : 'Tailwind' }}
+          {{ jsxFormat === 'penboard' ? 'PenBoard' : 'Tailwind' }}
         </button>
       </div>
       <button

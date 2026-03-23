@@ -19,7 +19,7 @@
 - X-OpenRouter-Title header for app identification
 
 ### Code tab / JSX export (c59d5fc)
-- sceneNodeToJsx() in @open-pencil/core: converts SceneNode subtree to JSX using builder syntax
+- sceneNodeToJsx() in @penboard/core: converts SceneNode subtree to JSX using builder syntax
 - CodePanel.vue with Prism.js syntax highlighting, line numbers, copy button
 - Third tab in properties panel
 - 14 new tests covering shapes, text, layout, effects, multi-selection

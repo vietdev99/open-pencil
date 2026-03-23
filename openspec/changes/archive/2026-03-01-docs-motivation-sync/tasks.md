@@ -4,12 +4,12 @@
 
 ## 2. Features Page
 
-- [x] 2.1 Update `docs/guide/features.md` — add "## Why OpenPencil" as first section with text: "Design tools are a supply chain problem. When your tool is closed-source, the vendor controls what's possible — they can break your automation overnight. OpenPencil is an open-source alternative: MIT-licensed, Figma-compatible, fully local, and programmable."
+- [x] 2.1 Update `docs/guide/features.md` — add "## Why PenBoard" as first section with text: "Design tools are a supply chain problem. When your tool is closed-source, the vendor controls what's possible — they can break your automation overnight. PenBoard is an open-source alternative: MIT-licensed, Figma-compatible, fully local, and programmable."
 
 ## 3. Comparison Page
 
-- [x] 3.1 Update `docs/guide/comparison.md` — prepend a paragraph after the H1: "Why compare? OpenPencil exists because closed design platforms control what's possible. Understanding architectural differences shows what an open, local-first alternative can do differently."
+- [x] 3.1 Update `docs/guide/comparison.md` — prepend a paragraph after the H1: "Why compare? PenBoard exists because closed design platforms control what's possible. Understanding architectural differences shows what an open, local-first alternative can do differently."
 
 ## 4. User Guide Landing
 
-- [x] 4.1 Update `docs/user-guide/index.md` — change intro from "OpenPencil is an open-source design editor with full .fig file compatibility." to "OpenPencil is an open-source, Figma-compatible design editor — fully local, AI-native, and programmable."
+- [x] 4.1 Update `docs/user-guide/index.md` — change intro from "PenBoard is an open-source design editor with full .fig file compatibility." to "PenBoard is an open-source, Figma-compatible design editor — fully local, AI-native, and programmable."

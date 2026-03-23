@@ -50,7 +50,7 @@ Pure documentation update — no code changes. All edits are in `packages/docs/`
 ### comparison.md updates
 - Update scripting section: "75 tools" → "78 tools"; mention new analyze/diff tools
 - Update summary paragraph tool count
-- "What Penpot Does Better" section: remove "Server-side export" since OpenPencil now has SVG export; keep PDF as Penpot advantage
+- "What Penpot Does Better" section: remove "Server-side export" since PenBoard now has SVG export; keep PDF as Penpot advantage
 - Scale table: update rendering engine LOC from 1,646 to ~3,200 (split into 10 files)
 
 ### figma-comparison.md updates

@@ -619,8 +619,21 @@ export function nodeChangeToProps(
     autoRename: (nc.autoRename ?? true) as boolean,
     boundVariables: extractBoundVariables(nc),
     clipsContent: nc.frameMaskDisabled === false && nc.resizeToFit !== true,
-    componentId: extractSymbolId(nc)
+    componentId: extractSymbolId(nc),
+    pluginData: extractPluginData(nc)
   }
+}
+
+function extractPluginData(nc: NodeChange): Record<string, string> {
+  const pd = nc.pluginData as Array<{ pluginID?: string; key?: string; value?: string }> | undefined
+  if (!pd?.length) return {}
+  const result: Record<string, string> = {}
+  for (const entry of pd) {
+    if (entry.pluginID && entry.key) {
+      result[`${entry.pluginID}:${entry.key}`] = entry.value ?? ''
+    }
+  }
+  return result
 }
 
 function isComponentSet(nc: NodeChange): boolean {

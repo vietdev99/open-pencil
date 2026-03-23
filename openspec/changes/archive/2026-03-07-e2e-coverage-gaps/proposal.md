@@ -36,4 +36,4 @@ The existing E2E suite covers core happy paths but leaves 12 of 20 manual test p
 - `tests/e2e/` — 9 new spec files (~1800 lines)
 - `tests/helpers/canvas.ts` — 4 new helper methods
 - No production code changes
-- All tests target `http://localhost:1420` with `window.__OPEN_PENCIL_STORE__` for state assertions
+- All tests target `http://localhost:1420` with `window.__PENBOARD_STORE__` for state assertions

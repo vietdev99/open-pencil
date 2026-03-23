@@ -254,7 +254,7 @@ SceneNode SHALL support a `styleRuns` array of `{start, length, style}` where st
 - **THEN** the styleRuns array contains a run for that range with fontWeight 700
 
 ### Requirement: JSX renderer
-@open-pencil/core SHALL export TreeNode builder functions (Frame, Text, Rectangle, Ellipse, etc.) and two rendering paths: renderTreeNode() (tree → scene graph, no deps) and renderJsx() (JSX string → esbuild → tree → scene graph, for CLI/headless). Builder functions SHALL accept Tailwind-like shorthand props: w, h, bg, rounded, flex, gap, p/px/py, justify, items, shadow, blur.
+@penboard/core SHALL export TreeNode builder functions (Frame, Text, Rectangle, Ellipse, etc.) and two rendering paths: renderTreeNode() (tree → scene graph, no deps) and renderJsx() (JSX string → esbuild → tree → scene graph, for CLI/headless). Builder functions SHALL accept Tailwind-like shorthand props: w, h, bg, rounded, flex, gap, p/px/py, justify, items, shadow, blur.
 
 #### Scenario: Build tree from functions
 - **WHEN** Frame({w: 200, h: 100, bg: '#f00'}, [Text({children: 'Hello'})]) is called
@@ -265,7 +265,7 @@ SceneNode SHALL support a `styleRuns` array of `{start, length, style}` where st
 - **THEN** a scene graph with a FRAME parent and TEXT child is produced
 
 ### Requirement: Scene node to JSX export
-@open-pencil/core SHALL export a sceneNodeToJsx() function that converts a SceneNode subtree into JSX string using builder function syntax (Frame, Text, Rectangle, etc.) with Tailwind-like shorthand props. The output is valid JSX consumable by renderJsx().
+@penboard/core SHALL export a sceneNodeToJsx() function that converts a SceneNode subtree into JSX string using builder function syntax (Frame, Text, Rectangle, etc.) with Tailwind-like shorthand props. The output is valid JSX consumable by renderJsx().
 
 #### Scenario: Export frame with children
 - **WHEN** sceneNodeToJsx is called on a frame with a rectangle and text child

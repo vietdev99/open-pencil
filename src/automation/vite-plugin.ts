@@ -7,7 +7,7 @@ export function automationPlugin(): Plugin {
   let child: ReturnType<typeof spawn> | null = null
 
   return {
-    name: 'open-pencil-automation',
+    name: 'penboard-automation',
     configureServer() {
       if (child) return
 
@@ -20,7 +20,7 @@ export function automationPlugin(): Plugin {
         const text = data.toString()
         if (text.includes('EADDRINUSE')) {
           console.error(
-            '\x1b[31m[MCP] Port 7600 already in use. Is another OpenPencil instance running?\x1b[0m'
+            '\x1b[31m[MCP] Port 7600 already in use. Is another PenBoard instance running?\x1b[0m'
           )
           child?.kill()
           child = null

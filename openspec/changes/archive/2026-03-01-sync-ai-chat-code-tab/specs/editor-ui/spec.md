@@ -27,7 +27,7 @@ The editor SHALL include an AI chat panel accessible via the AI tab in propertie
 - **THEN** the properties panel switches to the AI tab (or back to Design)
 
 ### Requirement: AI model selector
-The chat input SHALL include a model selector with curated models: Claude, Gemini, GPT, DeepSeek, Qwen, Kimi, Llama. Models are stored in @open-pencil/core constants with benchmark-ranked tags.
+The chat input SHALL include a model selector with curated models: Claude, Gemini, GPT, DeepSeek, Qwen, Kimi, Llama. Models are stored in @penboard/core constants with benchmark-ranked tags.
 
 #### Scenario: Change model
 - **WHEN** user selects a different model from the selector

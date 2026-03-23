@@ -51,5 +51,5 @@ The .fig import pipeline SHALL correctly import and render gradient fills, image
 A .fig file imported and then exported SHALL produce a file that Figma can open with the same visual result.
 
 #### Scenario: Round-trip fidelity
-- **WHEN** a .fig file is imported into OpenPencil and re-exported
+- **WHEN** a .fig file is imported into PenBoard and re-exported
 - **THEN** the exported file opens in Figma with matching visual output

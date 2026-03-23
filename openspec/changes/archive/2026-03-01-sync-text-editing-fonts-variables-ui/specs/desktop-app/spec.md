@@ -25,8 +25,8 @@ System font faces SHALL be registered with document.fonts for CSS preview in the
 - **THEN** font faces are registered so CSS can render preview text in each font
 
 ### Requirement: App identity
-The Cargo crate SHALL be named `open_pencil` and the binary `OpenPencil`. The macOS Dock SHALL display "OpenPencil". The app icon SHALL use the pencil loader icon.
+The Cargo crate SHALL be named `penboard` and the binary `PenBoard`. The macOS Dock SHALL display "PenBoard". The app icon SHALL use the pencil loader icon.
 
 #### Scenario: macOS Dock name
 - **WHEN** the app is running on macOS
-- **THEN** the Dock displays "OpenPencil" (not "open-pencil-app")
+- **THEN** the Dock displays "PenBoard" (not "penboard-app")

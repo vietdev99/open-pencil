@@ -1,4 +1,4 @@
-import { AUTOMATION_HTTP_PORT, IS_TAURI } from '@open-pencil/core'
+import { AUTOMATION_HTTP_PORT, IS_TAURI } from '@penboard/core'
 
 async function checkHealth(): Promise<boolean> {
   try {
@@ -25,7 +25,7 @@ export async function spawnMCPIfNeeded(): Promise<(() => void) | null> {
   if (await checkHealth()) return null
 
   const { Command } = await import('@tauri-apps/plugin-shell')
-  const command = Command.create('openpencil-mcp', [])
+  const command = Command.create('penboard-mcp', [])
 
   command.stderr.on('data', (raw: Uint8Array | number[] | string) => {
     const text =
@@ -49,6 +49,6 @@ export async function spawnMCPIfNeeded(): Promise<(() => void) | null> {
 
   await child.kill()
   throw new Error(
-    'Failed to start MCP server. Is openpencil-mcp installed? Run: npm i -g @open-pencil/mcp'
+    'Failed to start MCP server. Is penboard-mcp installed? Run: npm i -g @penboard/mcp'
   )
 }

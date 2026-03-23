@@ -2,11 +2,11 @@
 
 ## Online testen
 
-OpenPencil läuft im Browser — keine Installation nötig. Öffne [app.openpencil.dev](https://app.openpencil.dev) um loszulegen.
+PenBoard läuft im Browser — keine Installation nötig. Öffne [app.penboard.dev](https://app.penboard.dev) um loszulegen.
 
 ## Desktop-App herunterladen
 
-Vorgefertigte Binärdateien für macOS, Windows und Linux sind auf der [Releases-Seite](https://github.com/open-pencil/open-pencil/releases/latest) verfügbar.
+Vorgefertigte Binärdateien für macOS, Windows und Linux sind auf der [Releases-Seite](https://github.com/penboard/penboard/releases/latest) verfügbar.
 
 | Plattform | Download |
 |-----------|----------|
@@ -26,8 +26,8 @@ Vorgefertigte Binärdateien für macOS, Windows und Linux sind auf der [Releases
 ## Installation
 
 ```sh
-git clone https://github.com/open-pencil/open-pencil.git
-cd open-pencil
+git clone https://github.com/penboard/penboard.git
+cd penboard
 bun install
 ```
 

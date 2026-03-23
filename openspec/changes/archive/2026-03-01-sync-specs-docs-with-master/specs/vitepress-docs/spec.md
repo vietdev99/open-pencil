@@ -6,7 +6,7 @@ The docs site SHALL include comprehensive documentation for the eval command in 
 
 #### Scenario: Eval command page exists
 - **WHEN** user navigates to `/eval-command`
-- **THEN** full documentation for `open-pencil eval` command is displayed
+- **THEN** full documentation for `penboard eval` command is displayed
 
 #### Scenario: Overview section
 - **WHEN** user reads eval command docs

@@ -6,7 +6,7 @@ Progressive Web App support — manifest, service worker, installability, offlin
 ## Requirements
 
 ### Requirement: Web app manifest
-The app SHALL include a `manifest.webmanifest` file linked from `index.html` with `name` "OpenPencil", `short_name` "OpenPencil", `display` "standalone", `start_url` "/", `theme_color` "#1e1e1e", `background_color` "#1e1e1e", and icon entries for 192×192, 512×512, and maskable variants.
+The app SHALL include a `manifest.webmanifest` file linked from `index.html` with `name` "PenBoard", `short_name` "PenBoard", `display` "standalone", `start_url` "/", `theme_color` "#1e1e1e", `background_color` "#1e1e1e", and icon entries for 192×192, 512×512, and maskable variants.
 
 #### Scenario: Manifest served correctly
 - **WHEN** a browser requests `/manifest.webmanifest`

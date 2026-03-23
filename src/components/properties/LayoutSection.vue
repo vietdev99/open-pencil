@@ -11,7 +11,7 @@ import type {
   LayoutAlign,
   LayoutCounterAlign,
   GridTrack
-} from '@open-pencil/core'
+} from '@penboard/core'
 
 const { store, node, updateProp, commitProp } = useNodeProps()
 

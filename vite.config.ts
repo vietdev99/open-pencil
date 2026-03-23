@@ -64,8 +64,8 @@ export default defineConfig(async () => ({
         navigateFallback: '/index.html'
       },
       manifest: {
-        name: 'OpenPencil',
-        short_name: 'OpenPencil',
+        name: 'PenBoard',
+        short_name: 'PenBoard',
         description: 'Open-source design editor',
         display: 'standalone',
         orientation: 'any',

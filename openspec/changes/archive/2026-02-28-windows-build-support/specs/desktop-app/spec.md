@@ -1,11 +1,11 @@
 ## MODIFIED Requirements
 
 ### Requirement: Native macOS menu bar
-The desktop app SHALL display a native menu bar. On macOS, an app-level submenu (OpenPencil) with About, Services, Hide, Hide Others, Show All, and Quit items SHALL be shown. On Windows and Linux, this submenu SHALL be omitted. File, Edit, View, Object, Window, and Help menus SHALL be present on all platforms.
+The desktop app SHALL display a native menu bar. On macOS, an app-level submenu (PenBoard) with About, Services, Hide, Hide Others, Show All, and Quit items SHALL be shown. On Windows and Linux, this submenu SHALL be omitted. File, Edit, View, Object, Window, and Help menus SHALL be present on all platforms.
 
 #### Scenario: Menu bar on macOS
 - **WHEN** the desktop app launches on macOS
-- **THEN** a native menu bar with the OpenPencil app submenu and all standard menus is visible
+- **THEN** a native menu bar with the PenBoard app submenu and all standard menus is visible
 
 #### Scenario: Menu bar on Windows
 - **WHEN** the desktop app launches on Windows

@@ -4,7 +4,7 @@ Reference: 8 commits from master (70c88dd..7ff16f7).
 
 ## 1. Update OpenSpec Specs
 
-- [x] 1.1 Update `openspec/specs/desktop-app/spec.md` — update app identifier to `net.dannote.open-pencil`.
+- [x] 1.1 Update `openspec/specs/desktop-app/spec.md` — update app identifier to `net.dannote.penboard`.
 
 ## 2. Update VitePress Docs
 

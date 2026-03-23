@@ -15,7 +15,7 @@
 
 ## 3. Update VitePress docs — Other pages
 
-- [x] 3.1 Update architecture.md: add .fig export to file format layer, remove .openpencil reference, add pages panel to navigation
+- [x] 3.1 Update architecture.md: add .fig export to file format layer, remove .penboard reference, add pages panel to navigation
 - [x] 3.2 Update roadmap.md: move sections, pages, hover, .fig export, advanced rendering to delivered
 - [x] 3.3 Update testing.md: add fig-import unit tests, layout unit tests, layers-panel E2E tests
 

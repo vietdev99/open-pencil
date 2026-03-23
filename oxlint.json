@@ -22,7 +22,7 @@
         "paths": [
           {
             "name": "@/types",
-            "message": "Import types directly from @open-pencil/core."
+            "message": "Import types directly from @penboard/core."
           }
         ],
         "patterns": [
@@ -30,7 +30,7 @@
             "group": [
               "@/engine/*"
             ],
-            "message": "Import from @open-pencil/core unless the module adds platform-specific logic.",
+            "message": "Import from @penboard/core unless the module adds platform-specific logic.",
             "allowImportNames": [
               "loadFont",
               "listFamilies",
@@ -42,7 +42,7 @@
               "../../packages/*",
               "../../../packages/*"
             ],
-            "message": "Use the workspace package name (e.g. @open-pencil/core) instead of relative paths to packages/."
+            "message": "Use the workspace package name (e.g. @penboard/core) instead of relative paths to packages/."
           }
         ]
       }
@@ -99,7 +99,7 @@
     "vue/define-emits-declaration": "error",
     "vue/define-props-destructuring": "error",
     "vue/require-typed-ref": "error",
-    "open-pencil/no-inline-named-types": [
+    "penboard/no-inline-named-types": [
       "error",
       {
         "Vector": "x:number,y:number",
@@ -109,11 +109,11 @@
         "Matrix": "m00:number,m01:number,m02:number,m10:number,m11:number,m12:number"
       }
     ],
-    "open-pencil/no-structuredclone-scene-arrays": "error",
-    "open-pencil/no-math-random": "error",
-    "open-pencil/no-hand-rolled-color": "error",
-    "open-pencil/no-raw-console-format": "off",
-    "open-pencil/no-silent-catch": "error"
+    "penboard/no-structuredclone-scene-arrays": "error",
+    "penboard/no-math-random": "error",
+    "penboard/no-hand-rolled-color": "error",
+    "penboard/no-raw-console-format": "off",
+    "penboard/no-silent-catch": "error"
   },
   "overrides": [
     {
@@ -124,7 +124,7 @@
       "rules": {
         "typescript/no-explicit-any": "off",
         "typescript/no-non-null-assertion": "off",
-        "open-pencil/no-silent-catch": "off"
+        "penboard/no-silent-catch": "off"
       }
     },
     {
@@ -174,7 +174,7 @@
         "packages/cli/src/commands/**"
       ],
       "rules": {
-        "open-pencil/no-raw-console-format": "error"
+        "penboard/no-raw-console-format": "error"
       }
     }
   ],

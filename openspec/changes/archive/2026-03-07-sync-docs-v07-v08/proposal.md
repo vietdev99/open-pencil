@@ -12,7 +12,7 @@ The VitePress documentation site (`packages/docs/`) has diverged significantly f
 - **Renderer profiler** — HUD overlay, GPU timing (View menu)
 - **Mobile layout + PWA** — responsive editor, swipeable drawer, installable PWA
 - **Tailwind CSS v4 JSX export** — new Code panel format toggle
-- **Homebrew tap** — `brew install open-pencil/tap/open-pencil`
+- **Homebrew tap** — `brew install penboard/tap/penboard`
 - **Double-click to rename layers** — inline rename in layers panel
 - **9 new AI/MCP tools** — analyze_colors, analyze_typography, analyze_spacing, analyze_clusters, diff_create, diff_show, get_components, get_current_page, arrange, node_to_component
 - **⌘N / ⌘T new tab, ⌘W close tab** — previously marked 🔲 in keyboard shortcuts

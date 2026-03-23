@@ -8,5 +8,5 @@ The `colorToCSS` function SHALL be exported from `packages/core/src/color.ts` an
 - **THEN** it returns `"rgb(245, 66, 54)"`
 
 #### Scenario: Available as named import from core
-- **WHEN** consumer writes `import { colorToCSS } from '@open-pencil/core'`
+- **WHEN** consumer writes `import { colorToCSS } from '@penboard/core'`
 - **THEN** the import resolves without error and the function works as expected

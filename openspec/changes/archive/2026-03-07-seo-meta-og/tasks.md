@@ -10,7 +10,7 @@
   - `<meta property="og:locale:alternate">` for all other 5 locales
   - `<link rel="alternate" hreflang="...">` for all 6 locales (en/de/fr/es/it/pl) pointing to their respective URLs
   - `<link rel="alternate" hreflang="x-default">` pointing to EN URL
-  - `<meta property="og:title">` as `{pageData.title} — OpenPencil` (when title exists)
+  - `<meta property="og:title">` as `{pageData.title} — PenBoard` (when title exists)
   - `<meta name="twitter:title">` same value
   - `<meta property="og:description">` from `pageData.description` (when exists)
   - `<meta name="twitter:description">` same value
@@ -18,7 +18,7 @@
 
 ## 2. Sitemap
 
-- [x] 2.1 `packages/docs/.vitepress/config.ts` — add `sitemap: { hostname: 'https://openpencil.dev', transformItems }` where `transformItems` adds `links` array with all 6 locale alternates per page URL
+- [x] 2.1 `packages/docs/.vitepress/config.ts` — add `sitemap: { hostname: 'https://penboard.dev', transformItems }` where `transformItems` adds `links` array with all 6 locale alternates per page URL
 
 ## 3. JSON-LD structured data
 
@@ -27,12 +27,12 @@
 
 ## 4. Homepage titles
 
-- [x] 4.1 `packages/docs/index.md` — add `title: OpenPencil — AI-Native Design Editor` to frontmatter
-- [x] 4.2 `packages/docs/de/index.md` — add `title: OpenPencil — KI-nativer Design-Editor`
-- [x] 4.3 `packages/docs/fr/index.md` — add `title: OpenPencil — Éditeur de Design IA-Natif`
-- [x] 4.4 `packages/docs/es/index.md` — add `title: OpenPencil — Editor de Diseño IA-Nativo`
-- [x] 4.5 `packages/docs/it/index.md` — add `title: OpenPencil — Editor di Design IA-Nativo`
-- [x] 4.6 `packages/docs/pl/index.md` — add `title: OpenPencil — Edytor Graficzny z Natywnym AI`
+- [x] 4.1 `packages/docs/index.md` — add `title: PenBoard — AI-Native Design Editor` to frontmatter
+- [x] 4.2 `packages/docs/de/index.md` — add `title: PenBoard — KI-nativer Design-Editor`
+- [x] 4.3 `packages/docs/fr/index.md` — add `title: PenBoard — Éditeur de Design IA-Natif`
+- [x] 4.4 `packages/docs/es/index.md` — add `title: PenBoard — Editor de Diseño IA-Nativo`
+- [x] 4.5 `packages/docs/it/index.md` — add `title: PenBoard — Editor di Design IA-Nativo`
+- [x] 4.6 `packages/docs/pl/index.md` — add `title: PenBoard — Edytor Graficzny z Natywnym AI`
 
 ## 5. Verify build
 

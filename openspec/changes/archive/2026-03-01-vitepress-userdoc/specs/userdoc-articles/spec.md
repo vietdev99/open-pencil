@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: User guide landing page
-The docs site SHALL have an `index.md` at `docs/user-guide/` with the title "User Guide", a brief description of OpenPencil's capabilities, and links to all user guide articles organized by category.
+The docs site SHALL have an `index.md` at `docs/user-guide/` with the title "User Guide", a brief description of PenBoard's capabilities, and links to all user guide articles organized by category.
 
 #### Scenario: Landing page renders
 - **WHEN** user navigates to /user-guide/

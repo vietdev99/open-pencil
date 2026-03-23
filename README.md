@@ -1,22 +1,22 @@
-# OpenPencil
+# PenBoard
 
 Open-source design editor. Opens Figma files, built-in AI, fully programmable.
 
 > **Status:** Active development. Not ready for production use.
 
-**[Try it online →](https://app.openpencil.dev/demo)** · [Download](https://github.com/open-pencil/open-pencil/releases/latest) · [Documentation](https://openpencil.dev)
+**[Try it online →](https://app.penboard.dev/demo)** · [Download](https://github.com/penboard/penboard/releases/latest) · [Documentation](https://penboard.dev)
 
-![OpenPencil](packages/docs/public/screenshot.png)
+![PenBoard](packages/docs/public/screenshot.png)
 
 ## Installation
 
 **macOS (Homebrew):**
 
 ```sh
-brew install open-pencil/tap/open-pencil
+brew install penboard/tap/penboard
 ```
 
-Or download from the [releases page](https://github.com/open-pencil/open-pencil/releases/latest), or [use the web app](https://app.openpencil.dev) — no install needed.
+Or download from the [releases page](https://github.com/penboard/penboard/releases/latest), or [use the web app](https://app.penboard.dev) — no install needed.
 
 ## What it does
 
@@ -31,7 +31,7 @@ Or download from the [releases page](https://github.com/open-pencil/open-pencil/
 ## CLI
 
 ```sh
-bun add -g @open-pencil/cli
+bun add -g @penboard/cli
 ```
 
 ### Inspect .fig files
@@ -39,10 +39,10 @@ bun add -g @open-pencil/cli
 Browse node trees, search by name or type, dig into properties — all without opening the editor:
 
 ```sh
-open-pencil tree design.fig
-open-pencil find design.fig --type TEXT
-open-pencil node design.fig --id 1:23
-open-pencil info design.fig
+penboard tree design.fig
+penboard find design.fig --type TEXT
+penboard node design.fig --id 1:23
+penboard info design.fig
 ```
 
 ```
@@ -59,11 +59,11 @@ open-pencil info design.fig
 Use XPath selectors to find nodes by type, attributes, and structure:
 
 ```sh
-open-pencil query design.fig "//FRAME"                              # All frames
-open-pencil query design.fig "//FRAME[@width < 300]"                # Frames under 300px
-open-pencil query design.fig "//TEXT[contains(@name, 'Button')]"     # Text with 'Button' in name
-open-pencil query design.fig "//*[@cornerRadius > 0]"               # Rounded corners
-open-pencil query design.fig "//SECTION//TEXT"                       # Text inside sections
+penboard query design.fig "//FRAME"                              # All frames
+penboard query design.fig "//FRAME[@width < 300]"                # Frames under 300px
+penboard query design.fig "//TEXT[contains(@name, 'Button')]"     # Text with 'Button' in name
+penboard query design.fig "//*[@cornerRadius > 0]"               # Rounded corners
+penboard query design.fig "//SECTION//TEXT"                       # Text inside sections
 ```
 
 ### Export
@@ -71,9 +71,9 @@ open-pencil query design.fig "//SECTION//TEXT"                       # Text insi
 Render to PNG, JPG, WEBP, SVG — or export as JSX with Tailwind utility classes:
 
 ```sh
-open-pencil export design.fig                          # PNG
-open-pencil export design.fig -f jpg -s 2 -q 90       # JPG at 2x, quality 90
-open-pencil export design.fig -f jsx --style tailwind  # Tailwind JSX
+penboard export design.fig                          # PNG
+penboard export design.fig -f jpg -s 2 -q 90       # JPG at 2x, quality 90
+penboard export design.fig -f jsx --style tailwind  # Tailwind JSX
 ```
 
 ```html
@@ -88,10 +88,10 @@ open-pencil export design.fig -f jsx --style tailwind  # Tailwind JSX
 Audit an entire design system from the terminal — find inconsistencies, extract the real palette, spot components waiting to be extracted:
 
 ```sh
-open-pencil analyze colors design.fig
-open-pencil analyze typography design.fig
-open-pencil analyze spacing design.fig
-open-pencil analyze clusters design.fig
+penboard analyze colors design.fig
+penboard analyze typography design.fig
+penboard analyze spacing design.fig
+penboard analyze clusters design.fig
 ```
 
 ```
@@ -112,8 +112,8 @@ open-pencil analyze clusters design.fig
 `eval` gives you the full Figma Plugin API. Modify the file, write it back:
 
 ```sh
-open-pencil eval design.fig -c "figma.currentPage.children.length"
-open-pencil eval design.fig -c "figma.currentPage.selection.forEach(n => n.opacity = 0.5)" -w
+penboard eval design.fig -c "figma.currentPage.children.length"
+penboard eval design.fig -c "figma.currentPage.selection.forEach(n => n.opacity = 0.5)" -w
 ```
 
 ### Control the running app
@@ -121,9 +121,9 @@ open-pencil eval design.fig -c "figma.currentPage.selection.forEach(n => n.opaci
 When the desktop app is running, omit the file argument — the CLI connects via RPC and operates on the live canvas. Useful for automation scripts, CI pipelines, or AI agents that need to interact with the editor:
 
 ```sh
-open-pencil tree                               # Inspect the live document
-open-pencil export -f png                      # Screenshot the current canvas
-open-pencil eval -c "figma.currentPage.name"   # Query the editor
+penboard tree                               # Inspect the live document
+penboard export -f png                      # Screenshot the current canvas
+penboard eval -c "figma.currentPage.name"   # Query the editor
 ```
 
 All commands support `--json` for machine-readable output.
@@ -145,7 +145,7 @@ Use Claude Code, Codex, or Gemini CLI directly in the chat panel. The agent conn
    ```json
    {
      "permissions": {
-       "allow": ["mcp__open-pencil"]
+       "allow": ["mcp__penboard"]
      }
    }
    ```
@@ -153,19 +153,19 @@ Use Claude Code, Codex, or Gemini CLI directly in the chat panel. The agent conn
 
 ### MCP server
 
-Connect Claude Code, Cursor, Windsurf, or any MCP client to read and write `.fig` files headlessly. 90 tools (87 core + 3 file management). [Full docs →](https://openpencil.dev/reference/mcp-tools)
+Connect Claude Code, Cursor, Windsurf, or any MCP client to read and write `.fig` files headlessly. 90 tools (87 core + 3 file management). [Full docs →](https://penboard.dev/reference/mcp-tools)
 
 **Stdio** (Claude Code, Cursor, Windsurf):
 
 ```sh
-bun add -g @open-pencil/mcp
+bun add -g @penboard/mcp
 ```
 
 ```json
 {
   "mcpServers": {
-    "open-pencil": {
-      "command": "openpencil-mcp"
+    "penboard": {
+      "command": "penboard-mcp"
     }
   }
 }
@@ -174,15 +174,15 @@ bun add -g @open-pencil/mcp
 **HTTP** (scripts, CI):
 
 ```sh
-openpencil-mcp-http   # http://localhost:3100/mcp
+penboard-mcp-http   # http://localhost:3100/mcp
 ```
 
 ### AI agent skill
 
-Teach your AI coding agent to use OpenPencil — inspect designs, export assets, analyze tokens, modify .fig files:
+Teach your AI coding agent to use PenBoard — inspect designs, export assets, analyze tokens, modify .fig files:
 
 ```sh
-npx skills add open-pencil/skills@open-pencil
+npx skills add penboard/skills@penboard
 ```
 
 Works with Claude Code, Cursor, Windsurf, Codex, and any agent that supports [skills](https://skills.sh).
@@ -192,7 +192,7 @@ Works with Claude Code, Cursor, Windsurf, Codex, and any agent that supports [sk
 Share a link to co-edit in real time. No server, no account — peers connect directly via WebRTC.
 
 1. Click the share button in the top-right panel
-2. Share the generated link (`app.openpencil.dev/share/<room-id>`)
+2. Share the generated link (`app.penboard.dev/share/<room-id>`)
 3. Collaborators see your cursor, selection, and edits in real time
 4. Click a peer's avatar to follow their viewport
 
@@ -200,7 +200,7 @@ Share a link to co-edit in real time. No server, no account — peers connect di
 
 Figma is a closed platform that actively fights programmatic access. Their MCP server is read-only. [figma-use](https://github.com/dannote/figma-use) added full read/write automation via CDP — then [Figma 126 killed CDP](https://forum.figma.com/report-a-problem-6/remote-debugging-port-not-working-in-figma-desktop-126-1-2-50858). Your design files are in a proprietary binary format that only their software can fully read. Your workflows break when they decide to ship a point release.
 
-OpenPencil is the alternative: open source (MIT), reads .fig files natively, every operation is scriptable, and your data never leaves your machine.
+PenBoard is the alternative: open source (MIT), reads .fig files natively, every operation is scriptable, and your data never leaves your machine.
 
 ## Roadmap
 
@@ -237,10 +237,10 @@ bun run tauri dev  # Desktop app (requires Rust)
 
 ```
 packages/
-  core/           @open-pencil/core — engine (scene graph, renderer, layout, codec)
-  cli/            @open-pencil/cli — headless CLI
-  mcp/            @open-pencil/mcp — MCP server (stdio + HTTP)
-  docs/           Documentation site (openpencil.dev)
+  core/           @penboard/core — engine (scene graph, renderer, layout, codec)
+  cli/            @penboard/cli — headless CLI
+  mcp/            @penboard/mcp — MCP server (stdio + HTTP)
+  docs/           Documentation site (penboard.dev)
 src/              Vue app (components, composables, stores)
 desktop/          Tauri v2 (Rust + config)
 tests/            E2E (188 tests) + unit (764 tests)
@@ -251,7 +251,7 @@ tests/            E2E (188 tests) + unit (764 tests)
 | Layer | Tech |
 |-------|------|
 | Rendering | Skia (CanvasKit WASM) |
-| Layout | Yoga WASM (flex + grid via [fork](https://github.com/open-pencil/yoga/tree/grid)) |
+| Layout | Yoga WASM (flex + grid via [fork](https://github.com/penboard/yoga/tree/grid)) |
 | UI | Vue 3, Reka UI, Tailwind CSS 4 |
 | File format | Kiwi binary + Zstd + ZIP |
 | Collaboration | Trystero (WebRTC P2P) + Yjs (CRDT) |
@@ -268,7 +268,7 @@ bun run tauri build
 
 ## Acknowledgments
 
-Thanks to [@sld0Ant](https://github.com/sld0Ant) (Anton Soldatov) for creating and maintaining the [documentation site](https://openpencil.dev).
+Thanks to [@sld0Ant](https://github.com/sld0Ant) (Anton Soldatov) for creating and maintaining the [documentation site](https://penboard.dev).
 
 ## License
 

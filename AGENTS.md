@@ -1,4 +1,4 @@
-# OpenPencil
+# PenBoard
 
 Vue 3 + CanvasKit (Skia WASM) + Yoga WASM design editor. Tauri v2 desktop, also runs in browser.
 
@@ -8,32 +8,32 @@ Vue 3 + CanvasKit (Skia WASM) + Yoga WASM design editor. Tauri v2 desktop, also 
 
 Bun workspace with three packages:
 
-- `packages/core` — `@open-pencil/core`: scene graph, renderer, layout, codec, kiwi, clipboard, vector, snap, undo. Zero DOM deps, runs headless in Bun.
-- `packages/cli` — `@open-pencil/cli`: headless CLI for .fig inspection, export, linting. Uses `citty` + `agentfmt`.
-- `packages/docs` — `@open-pencil/docs`: VitePress documentation site. Run with `cd packages/docs && bun run dev`.
-- `packages/mcp` — `@open-pencil/mcp`: MCP server for AI coding tools. Stdio + HTTP (Hono). Reuses `createServer()` factory with all core tools.
+- `packages/core` — `@penboard/core`: scene graph, renderer, layout, codec, kiwi, clipboard, vector, snap, undo. Zero DOM deps, runs headless in Bun.
+- `packages/cli` — `@penboard/cli`: headless CLI for .fig inspection, export, linting. Uses `citty` + `agentfmt`.
+- `packages/docs` — `@penboard/docs`: VitePress documentation site. Run with `cd packages/docs && bun run dev`.
+- `packages/mcp` — `@penboard/mcp`: MCP server for AI coding tools. Stdio + HTTP (Hono). Reuses `createServer()` factory with all core tools.
 
-The root app (`src/`) is the Tauri/Vite desktop editor. Its `src/engine/` files are thin re-export shims from `@open-pencil/core`.
+The root app (`src/`) is the Tauri/Vite desktop editor. Its `src/engine/` files are thin re-export shims from `@penboard/core`.
 
 ### Core subpath exports
 
-`@open-pencil/core` exposes domain-specific subpath exports for targeted imports. The main `"."` entry re-exports everything for backward compatibility.
+`@penboard/core` exposes domain-specific subpath exports for targeted imports. The main `"."` entry re-exports everything for backward compatibility.
 
 | Subpath | What | Heavy dep isolated |
 |---|---|---|
-| `@open-pencil/core` | everything (barrel) | all |
-| `@open-pencil/core/scene-graph` | SceneGraph, node types, events | — |
-| `@open-pencil/core/kiwi` | .fig parse/serialize, codec, protocol | fflate, fzstd |
-| `@open-pencil/core/tools` | ToolDef, ALL_TOOLS, AI adapter | diff |
-| `@open-pencil/core/renderer` | SkiaRenderer | — |
-| `@open-pencil/core/render` | JSX-to-design renderer | sucrase |
-| `@open-pencil/core/rpc` | RPC commands for CLI | — |
-| `@open-pencil/core/figma-api` | FigmaAPI, FigmaNodeProxy | — |
-| `@open-pencil/core/canvaskit` | getCanvasKit loader | canvaskit-wasm |
-| `@open-pencil/core/layout` | computeLayout | yoga-layout |
-| `@open-pencil/core/color` | parseColor, colorToHex, etc. | — |
-| `@open-pencil/core/render-image` | renderNodesToImage | — |
-| `@open-pencil/core/profiler` | render profiling | — |
+| `@penboard/core` | everything (barrel) | all |
+| `@penboard/core/scene-graph` | SceneGraph, node types, events | — |
+| `@penboard/core/kiwi` | .fig parse/serialize, codec, protocol | fflate, fzstd |
+| `@penboard/core/tools` | ToolDef, ALL_TOOLS, AI adapter | diff |
+| `@penboard/core/renderer` | SkiaRenderer | — |
+| `@penboard/core/render` | JSX-to-design renderer | sucrase |
+| `@penboard/core/rpc` | RPC commands for CLI | — |
+| `@penboard/core/figma-api` | FigmaAPI, FigmaNodeProxy | — |
+| `@penboard/core/canvaskit` | getCanvasKit loader | canvaskit-wasm |
+| `@penboard/core/layout` | computeLayout | yoga-layout |
+| `@penboard/core/color` | parseColor, colorToHex, etc. | — |
+| `@penboard/core/render-image` | renderNodesToImage | — |
+| `@penboard/core/profiler` | render profiling | — |
 
 Runtime `canvaskit-wasm` import exists only in `canvaskit.ts` — all other files use `import type`. CanvasKit instance is passed as a parameter everywhere.
 
@@ -45,18 +45,18 @@ Runtime `canvaskit-wasm` import exists only in `canvaskit.ts` — all other file
 - `bun test ./tests/engine` — unit tests
 - `bun run test` — Playwright visual regression
 - `bun run tauri dev` — desktop app with hot reload
-- `bun open-pencil info <file>` — document stats
-- `bun open-pencil tree <file>` — node tree
-- `bun open-pencil find <file>` — search nodes
-- `bun open-pencil node <file> --id <id>` — detailed node properties
-- `bun open-pencil pages <file>` — list pages
-- `bun open-pencil variables <file>` — list design variables
-- `bun open-pencil export <file>` — headless render to PNG/JPG/WEBP
-- `bun open-pencil analyze colors <file>` — color palette usage
-- `bun open-pencil analyze typography <file>` — font/size/weight stats
-- `bun open-pencil analyze spacing <file>` — gap/padding values
-- `bun open-pencil analyze clusters <file>` — repeated patterns
-- `bun open-pencil eval <file> --code '<js>'` — execute JS with Figma Plugin API
+- `bun penboard info <file>` — document stats
+- `bun penboard tree <file>` — node tree
+- `bun penboard find <file>` — search nodes
+- `bun penboard node <file> --id <id>` — detailed node properties
+- `bun penboard pages <file>` — list pages
+- `bun penboard variables <file>` — list design variables
+- `bun penboard export <file>` — headless render to PNG/JPG/WEBP
+- `bun penboard analyze colors <file>` — color palette usage
+- `bun penboard analyze typography <file>` — font/size/weight stats
+- `bun penboard analyze spacing <file>` — gap/padding values
+- `bun penboard analyze clusters <file>` — repeated patterns
+- `bun penboard eval <file> --code '<js>'` — execute JS with Figma Plugin API
 
 ## Releases & CI
 
@@ -69,7 +69,7 @@ Runtime `canvaskit-wasm` import exists only in `canvaskit.ts` — all other file
 5. The `build.yml` workflow triggers on `v*` tags and:
    - Builds Tauri binaries for macOS (arm64 + x64), Windows (x64 + arm64), Linux (x64)
    - Creates a draft GitHub Release with all platform binaries
-   - Publishes `@open-pencil/core` and `@open-pencil/cli` to npm with provenance
+   - Publishes `@penboard/core` and `@penboard/cli` to npm with provenance
 6. Go to GitHub Releases → edit the draft → paste changelog section → publish
 
 ### CI workflows
@@ -77,9 +77,9 @@ Runtime `canvaskit-wasm` import exists only in `canvaskit.ts` — all other file
 | Workflow | Trigger | What it does |
 |----------|---------|--------------|
 | `build.yml` | `v*` tag push or manual | Build Tauri desktop apps (5 targets), create GitHub Release, publish npm |
-| `homebrew.yml` | Release published | Update `open-pencil/homebrew-tap` cask with new version + SHA256 hashes |
-| `app.yml` | Push to `master` (non-docs) | Build web app, deploy to Cloudflare Pages (`app.openpencil.dev`) |
-| `docs.yml` | Push to `master` (`packages/docs/**`) | Build VitePress docs, deploy to Cloudflare Pages (`openpencil.dev`) |
+| `homebrew.yml` | Release published | Update `penboard/homebrew-tap` cask with new version + SHA256 hashes |
+| `app.yml` | Push to `master` (non-docs) | Build web app, deploy to Cloudflare Pages (`app.penboard.dev`) |
+| `docs.yml` | Push to `master` (`packages/docs/**`) | Build VitePress docs, deploy to Cloudflare Pages (`penboard.dev`) |
 
 ### Before committing
 
@@ -98,7 +98,7 @@ bun run test           # Playwright E2E
 - `CHANGELOG.md` — all user-facing changes, grouped by version. "Unreleased" section at top for in-progress work.
 - `README.md` — user-facing: features, getting started, CLI, project structure. No implementation details.
 - `AGENTS.md` (this file) — contributor/agent reference: architecture, conventions, how to release.
-- `packages/docs/` — VitePress site deployed at `openpencil.dev`. User guide, reference, development docs.
+- `packages/docs/` — VitePress site deployed at `penboard.dev`. User guide, reference, development docs.
 
 When adding features, update `CHANGELOG.md` (Unreleased section) and `README.md` (if user-facing). Update `AGENTS.md` when architecture or conventions change.
 
@@ -135,7 +135,7 @@ When adding features, update `CHANGELOG.md` (Unreleased section) and `README.md`
 - Pure mapping logic in `src/ai/acp-map-update.ts` — converts `SessionUpdate` → `UIMessageChunk`
 - System prompt (`ACP_DESIGN_CONTEXT`) in `src/constants.ts`
 - Agent definitions (`ACP_AGENTS`) in `packages/core/src/constants.ts`
-- MCP server: Vite plugin in dev, `openpencil-mcp` via shell plugin in production Tauri (requires `npm i -g @open-pencil/mcp`; follow-up: bundle as Tauri sidecar)
+- MCP server: Vite plugin in dev, `penboard-mcp` via shell plugin in production Tauri (requires `npm i -g @penboard/mcp`; follow-up: bundle as Tauri sidecar)
 - Architecture: browser ↔ WebSocket :7601 ↔ MCP server :7600 ↔ HTTP ↔ agent subprocess
 - Shell permissions scoped per-command in `desktop/capabilities/default.json` (`args: true` — agents need dynamic SDK flags)
 - ACP providers visible only in Tauri desktop when MCP server is reachable

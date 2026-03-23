@@ -1,6 +1,6 @@
 ## Context
 
-OpenPencil is an open-source Figma alternative with 92 commits of development history (2026-02-27 to 2026-02-28). The project has a detailed PLAN.md (1565 lines) covering architecture, tools, phases, and validation criteria — but no structured specs tracking. The openspec/ directory was just initialized and is empty.
+PenBoard is an open-source Figma alternative with 92 commits of development history (2026-02-27 to 2026-02-28). The project has a detailed PLAN.md (1565 lines) covering architecture, tools, phases, and validation criteria — but no structured specs tracking. The openspec/ directory was just initialized and is empty.
 
 The git history shows work spanning PLAN.md Phases 1-3 (core engine, editor UI, file format/import) with partial progress on later phases. We need to retroactively create baseline specs and assess documentation tooling.
 

@@ -2,7 +2,7 @@
 
 ## 1. English — comparison tables
 
-- [x] 1.1 `guide/comparison.md` — update scripting section: "75 tools" → "78 tools", mention analyze_*/diff_* tools; update Summary paragraph tool counts; remove "Server-side export" from "What Penpot Does Better" (OpenPencil now has SVG export); update rendering engine LOC (~3,200 after renderer split)
+- [x] 1.1 `guide/comparison.md` — update scripting section: "75 tools" → "78 tools", mention analyze_*/diff_* tools; update Summary paragraph tool counts; remove "Server-side export" from "What Penpot Does Better" (PenBoard now has SVG export); update rendering engine LOC (~3,200 after renderer split)
 - [x] 1.2 `guide/figma-comparison.md` — fix statuses: Rename layers 🟡→✅, Image/SVG export 🟡→✅; add new rows: Copy/Paste as ✅, Tailwind CSS v4 export ✅, Stroke align ✅, Individual stroke weights per side ✅; update AI/MCP tool counts 75→78; update Coverage line count
 
 ## 2. English — architecture roadmap
@@ -13,14 +13,14 @@
 
 - [x] 3.1 `user-guide/exporting.md` — add SVG to format table (note: no scale selector for SVG); add "Copy/Paste as" subsection with: Copy as text, Copy as SVG, Copy as PNG (⇧⌘C / Shift+Ctrl+C), Copy as JSX
 - [x] 3.2 `user-guide/drawing-shapes.md` — add "Stroke Align" subsection under Shape Properties (Inside/Center/Outside, clip-based rendering); add "Per-Side Stroke Weights" note (Top/Right/Bottom/Left dropdown)
-- [x] 3.3 `user-guide/layers-and-pages.md` — add double-click inline rename in Layers Panel section (blur/Enter/Escape to commit); add mobile bottom drawer note; update Code tab description: mention format toggle (OpenPencil JSX / Tailwind CSS v4)
+- [x] 3.3 `user-guide/layers-and-pages.md` — add double-click inline rename in Layers Panel section (blur/Enter/Escape to commit); add mobile bottom drawer note; update Code tab description: mention format toggle (PenBoard JSX / Tailwind CSS v4)
 - [x] 3.4 `user-guide/context-menu.md` — add "Copy/Paste as" section: Copy as text, Copy as SVG, Copy as PNG (⇧⌘C), Copy as JSX
 
 ## 4. English — reference pages
 
 - [x] 4.1 `reference/keyboard-shortcuts.md` — fix File section: ⌘N ✅, ⌘T ✅, ⌘W ✅; fix View section: ⌘\\ ✅; add Edit section row: ⇧⌘C Copy as PNG ✅
 - [x] 4.2 `reference/mcp-tools.md` — expand all tool tables to full 78 tools; add missing categories/tools: Granular Set (set_rotation, set_opacity, set_radius, set_minmax, set_text, set_font, set_font_range, set_text_resize, set_visible, set_blend, set_locked, set_stroke_align), Node ops (node_bounds, node_move, node_resize, node_ancestors, node_children, node_tree, node_bindings, node_replace_with), Variables (get_variable, find_variables, create_variable, set_variable, delete_variable, bind_variable, get_collection, create_collection, delete_collection), Boolean (boolean_union, boolean_subtract, boolean_intersect, boolean_exclude), Vector (path_get, path_set, path_scale, path_flip, path_move), Create extras (create_page, create_vector, create_slice), Analyze (analyze_colors, analyze_typography, analyze_spacing, analyze_clusters), Diff (diff_create, diff_show), Arrange (arrange), Component (node_to_component, get_components, get_current_page)
-- [x] 4.3 `guide/getting-started.md` — add Homebrew install section before "Building from Source": `brew install open-pencil/tap/open-pencil`; add `bun run test:unit` row to scripts table
+- [x] 4.3 `guide/getting-started.md` — add Homebrew install section before "Building from Source": `brew install penboard/tap/penboard`; add `bun run test:unit` row to scripts table
 
 ## 5. English — features.md
 

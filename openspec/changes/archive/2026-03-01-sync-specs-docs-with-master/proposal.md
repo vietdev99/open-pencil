@@ -21,7 +21,7 @@ After merging changes from master, OpenSpec specs and VitePress documentation ar
 ### New Capabilities
 
 - `figma-plugin-api`: Figma-compatible Plugin API for headless scripting. Provides `figma` global object with node creation, manipulation, querying, and serialization matching Figma's surface. Includes SceneNode proxy wrappers, property getters/setters, type guards, and JSON export.
-- `eval-command`: CLI command `open-pencil eval <file> --code '<js>'` for executing JavaScript against .fig files. Supports stdin input, writing changes back, and returning JSON results. Enables batch operations, AI tool execution, and headless testing.
+- `eval-command`: CLI command `penboard eval <file> --code '<js>'` for executing JavaScript against .fig files. Supports stdin input, writing changes back, and returning JSON results. Enables batch operations, AI tool execution, and headless testing.
 - `app-menu`: Browser mode menu bar with File (New, Open, Save, Export), Edit (Undo, Redo, Cut, Copy, Paste), View (Zoom controls, Rulers), Object (Group, Frame, Component), Text (Font size, Bold, Align), and Arrange (Bring to Front, Send to Back) menus. Only visible in browser (`!IS_TAURI`).
 - `autosave`: Automatic file saving with 3-second debounce after last scene change. Watches `sceneVersion`, uses `useDebounceFn` from VueUse, writes via Tauri or File System Access API. Disabled for new unsaved files (no fileHandle).
 

@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Comparison page
-The docs site SHALL include a comparison page at `/guide/comparison` documenting architecture, rendering, data model, layout, file format, state management, developer experience, and performance differences between OpenPencil and Penpot.
+The docs site SHALL include a comparison page at `/guide/comparison` documenting architecture, rendering, data model, layout, file format, state management, developer experience, and performance differences between PenBoard and Penpot.
 
 #### Scenario: Comparison page renders
 - **WHEN** user navigates to /guide/comparison

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Color } from '@open-pencil/core'
-import { colorToCSS } from '@open-pencil/core'
+import type { Color } from '@penboard/core'
+import { colorToCSS } from '@penboard/core'
 import { computed } from 'vue'
 import { PopoverRoot, PopoverTrigger, PopoverPortal, PopoverContent } from 'reka-ui'
 

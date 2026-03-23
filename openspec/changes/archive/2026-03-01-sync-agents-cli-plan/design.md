@@ -7,7 +7,7 @@ Documentation-only change. Update specs and docs to match master.
 ## Delta-Specs
 
 ### desktop-app
-- Update app identifier to `net.dannote.open-pencil`
+- Update app identifier to `net.dannote.penboard`
 
 ### vitepress-docs
 - Add AGENTS.md mention to contributing docs

@@ -1,12 +1,12 @@
 ## Why
 
-README gained a "Why" section explaining OpenPencil's motivation (Figma closing CDP access, supply chain problem, open-source alternative). The docs landing page, comparison page, and features page don't reflect this narrative. The docs still present OpenPencil generically as "AI-native design editor" without the motivation story.
+README gained a "Why" section explaining PenBoard's motivation (Figma closing CDP access, supply chain problem, open-source alternative). The docs landing page, comparison page, and features page don't reflect this narrative. The docs still present PenBoard generically as "AI-native design editor" without the motivation story.
 
 ## What Changes
 
 - Update `docs/index.md` landing page hero tagline and features to incorporate the motivation narrative (open source, Figma-compatible, AI-native, fully local, programmable)
 - Update `docs/guide/comparison.md` intro to reference the motivation (why an alternative matters)
-- Update `docs/guide/features.md` to add a "Why OpenPencil" section at the top, derived from README
+- Update `docs/guide/features.md` to add a "Why PenBoard" section at the top, derived from README
 - Update `docs/user-guide/index.md` intro to align with the motivation messaging
 
 ## Capabilities

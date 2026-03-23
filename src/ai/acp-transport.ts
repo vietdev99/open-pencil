@@ -11,7 +11,7 @@ import type {
   RequestPermissionRequest,
   RequestPermissionResponse
 } from '@agentclientprotocol/sdk'
-import type { ACPAgentDef } from '@open-pencil/core'
+import type { ACPAgentDef } from '@penboard/core'
 import type { ChatTransport, UIMessage, UIMessageChunk } from 'ai'
 
 type TauriChild = {
@@ -286,7 +286,7 @@ export class ACPChatTransport implements ChatTransport<UIMessage> {
         mcpServers: [
           {
             type: 'http' as const,
-            name: 'open-pencil',
+            name: 'penboard',
             url: 'http://127.0.0.1:7600/mcp',
             headers: []
           }

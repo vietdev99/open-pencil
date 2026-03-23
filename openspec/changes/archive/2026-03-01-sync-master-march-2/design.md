@@ -1,6 +1,6 @@
 ## Context
 
-Retrospective doc sync — code is merged and tested. Key structural change: `docs/` → `packages/docs/` as `@open-pencil/docs` workspace package. Repo org changed: dannote/open-pencil → open-pencil/open-pencil.
+Retrospective doc sync — code is merged and tested. Key structural change: `docs/` → `packages/docs/` as `@penboard/docs` workspace package. Repo org changed: dannote/penboard → penboard/penboard.
 
 ## Goals / Non-Goals
 

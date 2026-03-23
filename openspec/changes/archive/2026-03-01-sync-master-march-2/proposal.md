@@ -1,6 +1,6 @@
 ## Why
 
-Master branch advanced after our previous sync (commits 22f8599..7a2694b). Key changes: docs moved to `packages/docs/` as `@open-pencil/docs`, repo renamed to open-pencil/open-pencil, Safari compatibility fixes, .fig export bugfix, CHANGELOG.md, CI/CD for app.openpencil.dev, npm trusted publishing, download links and messaging updates. Specs and docs reference stale `docs/` paths and miss new capabilities.
+Master branch advanced after our previous sync (commits 22f8599..7a2694b). Key changes: docs moved to `packages/docs/` as `@penboard/docs`, repo renamed to penboard/penboard, Safari compatibility fixes, .fig export bugfix, CHANGELOG.md, CI/CD for app.penboard.dev, npm trusted publishing, download links and messaging updates. Specs and docs reference stale `docs/` paths and miss new capabilities.
 
 ## What Changes
 

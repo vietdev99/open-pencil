@@ -22,7 +22,7 @@
 ## 5. MobileHud.vue
 
 - [x] 5.1 Remove the local `toolIcons` map and all icon component imports used only for it; import `toolIcons` from `@/utils/tools`
-- [x] 5.2 Import `colorToCSS` from `@open-pencil/core`; remove local `colorToCSS` function
+- [x] 5.2 Import `colorToCSS` from `@penboard/core`; remove local `colorToCSS` function
 - [x] 5.3 Import `initials` from `@/utils/text`; remove local `initials` function
 - [x] 5.4 Replace hand-rolled peers `<div v-if="peersOpen">` with reka-ui: wrap Online badge button in `<PopoverTrigger as-child>`, add `<PopoverPortal><PopoverContent :modal="false">` with the peers list inside; remove `peersOpen` ref
 - [x] 5.5 Replace hand-rolled app menu `<div v-if="menuOpen">` with reka-ui: wrap menu button in `<DropdownMenuTrigger as-child>`, add `<DropdownMenuPortal><DropdownMenuContent>` with `<DropdownMenuItem>` per action; remove `menuRef` ref, `menuOpen` ref, and `onClickOutside` import/call
@@ -30,7 +30,7 @@
 
 ## 6. CollabPanel.vue
 
-- [x] 6.1 Import `colorToCSS` from `@open-pencil/core`; remove local definition
+- [x] 6.1 Import `colorToCSS` from `@penboard/core`; remove local definition
 - [x] 6.2 Import `initials` from `@/utils/text`; remove local definition
 
 ## 7. MobileDrawer.vue

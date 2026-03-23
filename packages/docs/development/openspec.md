@@ -1,6 +1,6 @@
 # OpenSpec Workflow
 
-OpenPencil uses [OpenSpec](https://github.com/Fission-AI/OpenSpec) for spec-driven development. Specifications are the source of truth for what the system does.
+PenBoard uses [OpenSpec](https://github.com/Fission-AI/OpenSpec) for spec-driven development. Specifications are the source of truth for what the system does.
 
 ## Structure
 

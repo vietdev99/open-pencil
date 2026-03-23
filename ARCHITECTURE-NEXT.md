@@ -1,4 +1,4 @@
-# OpenPencil Next: Browser-Native Design Tool
+# PenBoard Next: Browser-Native Design Tool
 
 ## Vision
 
@@ -422,7 +422,7 @@ to WPE-on-macOS for unified architecture later.
 Long-term: ship WPE WebKit on all platforms. One codebase, one compositor,
 one architecture. WPE's platform layer is designed to be ported.
 
-## What Changes vs. Current OpenPencil
+## What Changes vs. Current PenBoard
 
 | Current | Next |
 |---------|------|
@@ -619,7 +619,7 @@ transformed by our pan/zoom matrix.
 ### File structure
 
 ```
-open-pencil-next/
+penboard-next/
 ├── Package.swift
 ├── Sources/
 │   ├── App/

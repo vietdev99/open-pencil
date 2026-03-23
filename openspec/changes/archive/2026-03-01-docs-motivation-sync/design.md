@@ -17,7 +17,7 @@ The README now has a "Why" section with 5 bullet points: open source, Figma-comp
 
 **Landing page**: Update hero tagline to "Figma-compatible, AI-first, fully local" (matches README). Update feature cards to emphasize the 5 pillars.
 
-**Features page**: Add a brief "Why OpenPencil" intro section before the feature list, derived from README's Why section. Keep concise — 2-3 sentences max, not a copy of the full README section.
+**Features page**: Add a brief "Why PenBoard" intro section before the feature list, derived from README's Why section. Keep concise — 2-3 sentences max, not a copy of the full README section.
 
 **Comparison page**: Add a motivation paragraph to the intro explaining why architectural comparison matters (open vs closed platform).
 

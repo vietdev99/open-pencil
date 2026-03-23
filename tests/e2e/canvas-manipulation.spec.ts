@@ -87,7 +87,7 @@ test('resize corner handle drag increases node dimensions', async () => {
   expect(before).not.toBeNull()
 
   const viewport = await page.evaluate(() => {
-    const store = window.__OPEN_PENCIL_STORE__!
+    const store = window.__PENBOARD_STORE__!
     const id = [...store.state.selectedIds][0]
     const n = store.graph.getNode(id)
     if (!n) return null
@@ -131,7 +131,7 @@ test('rotation handle drag rotates node', async () => {
   const initialRotation = before!.rotation ?? 0
 
   const viewport = await page.evaluate(() => {
-    const store = window.__OPEN_PENCIL_STORE__!
+    const store = window.__PENBOARD_STORE__!
     const id = [...store.state.selectedIds][0]
     const n = store.graph.getNode(id)
     if (!n) return null

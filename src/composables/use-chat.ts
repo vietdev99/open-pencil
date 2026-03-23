@@ -18,12 +18,12 @@ import {
   IS_TAURI,
   setPexelsApiKey,
   setUnsplashAccessKey
-} from '@open-pencil/core'
+} from '@penboard/core'
 
-import type { ACPAgentID, AIProviderID } from '@open-pencil/core'
+import type { ACPAgentID, AIProviderID } from '@penboard/core'
 import type { LanguageModel, UIMessage } from 'ai'
 
-const STORAGE_PREFIX = 'open-pencil:'
+const STORAGE_PREFIX = 'penboard:'
 const LEGACY_KEY_STORAGE = `${STORAGE_PREFIX}openrouter-api-key`
 
 function keyStorageKey(id: string) {
@@ -127,8 +127,8 @@ function createModel(): LanguageModel {
       const openrouter = createOpenRouter({
         apiKey: key,
         headers: {
-          'X-OpenRouter-Title': 'OpenPencil',
-          'HTTP-Referer': 'https://github.com/open-pencil/open-pencil'
+          'X-OpenRouter-Title': 'PenBoard',
+          'HTTP-Referer': 'https://github.com/penboard/penboard'
         }
       })
       return openrouter(effectiveModelID)
@@ -271,7 +271,7 @@ function resetChat() {
 }
 
 if (typeof window !== 'undefined') {
-  window.__OPEN_PENCIL_SET_TRANSPORT__ = (factory) => {
+  window.__PENBOARD_SET_TRANSPORT__ = (factory) => {
     overrideTransport = factory
   }
 }

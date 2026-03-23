@@ -1,6 +1,6 @@
 ## Why
 
-A detailed architecture and performance comparison document (`COMPARISON.md`, 277 lines) exists in the project root but is not accessible via the VitePress docs site. Users evaluating OpenPencil vs Penpot have no way to find this content through the documentation.
+A detailed architecture and performance comparison document (`COMPARISON.md`, 277 lines) exists in the project root but is not accessible via the VitePress docs site. Users evaluating PenBoard vs Penpot have no way to find this content through the documentation.
 
 ## What Changes
 

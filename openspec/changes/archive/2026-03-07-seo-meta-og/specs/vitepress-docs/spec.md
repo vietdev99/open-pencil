@@ -2,23 +2,23 @@
 
 ## Requirement: Open Graph image metadata
 
-The docs site SHALL include `og:image`, `og:image:width`, `og:image:height`, and `og:image:alt` globally, pointing to `https://openpencil.dev/screenshot.png`.
+The docs site SHALL include `og:image`, `og:image:width`, `og:image:height`, and `og:image:alt` globally, pointing to `https://penboard.dev/screenshot.png`.
 
 ### Scenario: OG image tag present on any page
-- **WHEN** a crawler fetches any page on `openpencil.dev`
-- **THEN** `<meta property="og:image" content="https://openpencil.dev/screenshot.png">` is in `<head>`
+- **WHEN** a crawler fetches any page on `penboard.dev`
+- **THEN** `<meta property="og:image" content="https://penboard.dev/screenshot.png">` is in `<head>`
 
 ## Requirement: Twitter/X Card metadata
 
 The docs site SHALL include `twitter:card` (value: `summary_large_image`), `twitter:site`, and `twitter:image` globally. Per-page `twitter:title` and `twitter:description` SHALL be injected from the page title and description.
 
 ### Scenario: Twitter card renders with large image
-- **WHEN** a `openpencil.dev` URL is shared on X/Twitter
+- **WHEN** a `penboard.dev` URL is shared on X/Twitter
 - **THEN** a large-image card is shown with the screenshot preview
 
 ## Requirement: og:site_name
 
-The docs site SHALL include `<meta property="og:site_name" content="OpenPencil">` globally.
+The docs site SHALL include `<meta property="og:site_name" content="PenBoard">` globally.
 
 ## Requirement: hreflang alternate links on every page
 
@@ -46,11 +46,11 @@ Every page SHALL include `og:locale` matching the page language (e.g. `de_DE` fo
 
 ## Requirement: Per-page canonical URL
 
-Every page SHALL have `<link rel="canonical">` with the full `https://openpencil.dev/<locale-prefix>/<slug>` URL. The canonical SHALL be locale-specific (DE pages have DE canonical).
+Every page SHALL have `<link rel="canonical">` with the full `https://penboard.dev/<locale-prefix>/<slug>` URL. The canonical SHALL be locale-specific (DE pages have DE canonical).
 
 ### Scenario: DE page canonical is locale-specific
 - **WHEN** crawler fetches `/de/guide/features`
-- **THEN** canonical is `https://openpencil.dev/de/guide/features` (not the EN URL)
+- **THEN** canonical is `https://penboard.dev/de/guide/features` (not the EN URL)
 
 ## Requirement: Per-page og:url
 
@@ -58,11 +58,11 @@ Every page SHALL have `<meta property="og:url">` matching the page's canonical U
 
 ## Requirement: Per-page og:title and og:description
 
-Pages with a title SHALL have `og:title` set to `{title} — OpenPencil`. Pages with `description` frontmatter SHALL have `og:description`, `twitter:description`, and `meta name="description"` from it.
+Pages with a title SHALL have `og:title` set to `{title} — PenBoard`. Pages with `description` frontmatter SHALL have `og:description`, `twitter:description`, and `meta name="description"` from it.
 
 ### Scenario: Content page OG title
 - **WHEN** crawler fetches `/user-guide/canvas-navigation`
-- **THEN** `og:title` is `Canvas Navigation — OpenPencil`
+- **THEN** `og:title` is `Canvas Navigation — PenBoard`
 
 ## Requirement: Sitemap with locale alternates
 
@@ -77,11 +77,11 @@ The docs site SHALL generate `sitemap.xml` with `<xhtml:link rel="alternate">` e
 The EN homepage SHALL include a `<script type="application/ld+json">` with `SoftwareApplication` schema: name, applicationCategory, operatingSystem, offers (free), url, description, screenshot, license. It SHALL NOT appear on locale homepages to avoid duplicate schema.
 
 ### Scenario: Structured data on EN homepage
-- **WHEN** crawler fetches `https://openpencil.dev/`
+- **WHEN** crawler fetches `https://penboard.dev/`
 - **THEN** a valid `SoftwareApplication` JSON-LD block is present
 
 ### Scenario: No duplicate schema on locale homepage
-- **WHEN** crawler fetches `https://openpencil.dev/de/`
+- **WHEN** crawler fetches `https://penboard.dev/de/`
 - **THEN** NO `SoftwareApplication` JSON-LD block is present
 
 ## Requirement: Translated title on locale homepages
@@ -89,5 +89,5 @@ The EN homepage SHALL include a `<script type="application/ld+json">` with `Soft
 Each locale homepage `index.md` SHALL have a translated `title` frontmatter field so the `<title>` tag is in the correct language.
 
 ### Scenario: DE homepage title in German
-- **WHEN** browser opens `https://openpencil.dev/de/`
-- **THEN** `<title>OpenPencil — KI-nativer Design-Editor | OpenPencil</title>` (or equivalent) is in `<head>`
+- **WHEN** browser opens `https://penboard.dev/de/`
+- **THEN** `<title>PenBoard — KI-nativer Design-Editor | PenBoard</title>` (or equivalent) is in `<head>`

@@ -3,7 +3,7 @@
 ## New Requirements
 
 ### Requirement: Scene node to JSX export
-@open-pencil/core SHALL export a sceneNodeToJsx() function that converts a SceneNode subtree into JSX string using builder function syntax (Frame, Text, Rectangle, etc.) with Tailwind-like shorthand props. The output is valid JSX that can be consumed by renderJsx().
+@penboard/core SHALL export a sceneNodeToJsx() function that converts a SceneNode subtree into JSX string using builder function syntax (Frame, Text, Rectangle, etc.) with Tailwind-like shorthand props. The output is valid JSX that can be consumed by renderJsx().
 
 #### Scenario: Export frame with children
 - **WHEN** sceneNodeToJsx is called on a frame with a rectangle and text child

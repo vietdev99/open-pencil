@@ -5,10 +5,10 @@ The docs site SHALL have an index.md landing page with project name, tagline "Op
 
 #### Scenario: Landing page loads
 - **WHEN** user opens the docs site root URL
-- **THEN** a landing page with "OpenPencil" title, the updated tagline, and pillar-based feature highlights is displayed
+- **THEN** a landing page with "PenBoard" title, the updated tagline, and pillar-based feature highlights is displayed
 
 ### Requirement: Guide section
-The docs site SHALL include a guide section with pages: Getting Started, Features, Architecture, Tech Stack. The Features page SHALL begin with a brief motivation section explaining why OpenPencil exists (open platform vs closed tooling). The Features page SHALL document components (create, instance, detach, component sets), context menu, z-order, visibility/lock toggle, move-to-page, and rendering optimizations (viewport culling, RAF coalescing).
+The docs site SHALL include a guide section with pages: Getting Started, Features, Architecture, Tech Stack. The Features page SHALL begin with a brief motivation section explaining why PenBoard exists (open platform vs closed tooling). The Features page SHALL document components (create, instance, detach, component sets), context menu, z-order, visibility/lock toggle, move-to-page, and rendering optimizations (viewport culling, RAF coalescing).
 
 #### Scenario: Getting started page
 - **WHEN** user navigates to the Getting Started guide
@@ -20,14 +20,14 @@ The docs site SHALL include a guide section with pages: Getting Started, Feature
 
 #### Scenario: Features page motivation section
 - **WHEN** user reads the features page
-- **THEN** a brief intro explains why OpenPencil exists before the feature list
+- **THEN** a brief intro explains why PenBoard exists before the feature list
 
 #### Scenario: Features page documents components
 - **WHEN** user reads the features page
 - **THEN** component creation, instances, detach, component sets, and context menu are described
 
 ### Requirement: Comparison page
-The docs site SHALL include a comparison page at `/guide/comparison` documenting architecture, rendering, data model, layout, file format, state management, developer experience, and performance differences between OpenPencil and Penpot. The intro SHALL reference the motivation for an open alternative to closed design platforms.
+The docs site SHALL include a comparison page at `/guide/comparison` documenting architecture, rendering, data model, layout, file format, state management, developer experience, and performance differences between PenBoard and Penpot. The intro SHALL reference the motivation for an open alternative to closed design platforms.
 
 #### Scenario: Comparison page renders
 - **WHEN** user navigates to /guide/comparison

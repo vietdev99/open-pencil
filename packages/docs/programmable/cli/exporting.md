@@ -10,10 +10,10 @@ Export designs from the terminal — raster images, vectors, or JSX code.
 ## Image Export
 
 ```sh
-open-pencil export design.fig                          # PNG (default)
-open-pencil export design.fig -f jpg -s 2 -q 90       # JPG at 2×, quality 90
-open-pencil export design.fig -f webp -s 3             # WEBP at 3×
-open-pencil export design.fig -f svg                   # SVG vector
+penboard export design.fig                          # PNG (default)
+penboard export design.fig -f jpg -s 2 -q 90       # JPG at 2×, quality 90
+penboard export design.fig -f webp -s 3             # WEBP at 3×
+penboard export design.fig -f svg                   # SVG vector
 ```
 
 Options:
@@ -30,7 +30,7 @@ Options:
 Export as JSX with Tailwind utility classes:
 
 ```sh
-open-pencil export design.fig -f jsx --style tailwind
+penboard export design.fig -f jsx --style tailwind
 ```
 
 Output:
@@ -42,12 +42,12 @@ Output:
 </div>
 ```
 
-Also supports `--style openpencil` for the native JSX format (see [JSX Renderer](../jsx-renderer)).
+Also supports `--style penboard` for the native JSX format (see [JSX Renderer](../jsx-renderer)).
 
 ## Thumbnails
 
 ```sh
-open-pencil export design.fig --thumbnail --width 1920 --height 1080
+penboard export design.fig --thumbnail --width 1920 --height 1080
 ```
 
 ## Live App Mode
@@ -55,5 +55,5 @@ open-pencil export design.fig --thumbnail --width 1920 --height 1080
 Omit the file to export from the running app:
 
 ```sh
-open-pencil export -f png    # screenshot the current canvas
+penboard export -f png    # screenshot the current canvas
 ```

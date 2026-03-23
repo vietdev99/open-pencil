@@ -25,8 +25,8 @@ All three target files already exist — no sidebar/nav changes needed.
 - [x] 2.1 Update `docs/guide/features.md` — modify existing sections and add new ones:
   - **Modify "Inline Text Editing"**: add double-click (word), triple-click (all) to existing paragraph
   - **Add "Rich Text Formatting" section** (after "Inline Text Editing"): ⌘B/I/U toggle per-selection bold/italic/underline, ⌘U for underline, strikethrough via S button in TypographySection, StyleRun model, .fig roundtrip preserves formatting
-  - **Add "JSX Renderer" section** (after "@open-pencil/core & CLI"): TreeNode builders (Frame, Text, Rectangle, etc.), Tailwind-like shorthand props (w/h/bg/rounded/flex/gap/p), renderTreeNode() for browser, renderJsx() for CLI/headless via esbuild, 27 tests
-  - **Expand CLI commands** in "@open-pencil/core & CLI" section: add analyze (colors/typography/spacing/clusters), node, pages, variables to the list
+  - **Add "JSX Renderer" section** (after "@penboard/core & CLI"): TreeNode builders (Frame, Text, Rectangle, etc.), Tailwind-like shorthand props (w/h/bg/rounded/flex/gap/p), renderTreeNode() for browser, renderJsx() for CLI/headless via esbuild, 27 tests
+  - **Expand CLI commands** in "@penboard/core & CLI" section: add analyze (colors/typography/spacing/clusters), node, pages, variables to the list
   - **Add "Code Quality"** section (after "CI/CD Builds"): jscpd copy-paste detection (15.6%→0.62%), kiwi-serialize.ts consolidation, .fig import O(n²) fix (37s→535ms on 87K nodes)
 - [x] 2.2 Update `docs/guide/figma-comparison.md` — specific row changes:
   - "Text tool & inline editing" ✅: add "rich text style runs (⌘B/I/U), double/triple-click" to notes

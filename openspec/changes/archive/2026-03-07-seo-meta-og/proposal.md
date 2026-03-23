@@ -2,7 +2,7 @@
 
 ## Problem
 
-The VitePress docs site at `openpencil.dev` has minimal SEO and social metadata:
+The VitePress docs site at `penboard.dev` has minimal SEO and social metadata:
 
 - **Open Graph tags** are incomplete — `og:image`, `og:url`, `og:site_name`, `twitter:card`, `twitter:image` are all missing. Social shares on X/Twitter, Slack, Discord show no preview image.
 - **Structured data (JSON-LD)** is absent — no `SoftwareApplication` schema, so Google can't render rich results for the app.
@@ -22,4 +22,4 @@ The VitePress docs site at `openpencil.dev` has minimal SEO and social metadata:
 
 ## Why
 
-Search engines and social platforms rely on these signals. Without OG image, links to `openpencil.dev` shared anywhere show a blank card. Without JSON-LD, Google won't show the app in rich results. Sitemap speeds up discovery of all 50+ doc pages.
+Search engines and social platforms rely on these signals. Without OG image, links to `penboard.dev` shared anywhere show a blank card. Without JSON-LD, Google won't show the app in rich results. Sitemap speeds up discovery of all 50+ doc pages.

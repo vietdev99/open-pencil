@@ -46,7 +46,7 @@ docs/
     node-types.md             — 29 node types with properties
     mcp-tools.md              — 118 MCP tools reference
     scene-graph.md            — scene graph technical details
-    file-format.md            — .fig/.openpencil format details
+    file-format.md            — .fig/.penboard format details
   development/
     contributing.md           — how to contribute
     testing.md                — test setup and running

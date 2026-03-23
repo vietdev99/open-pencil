@@ -4,14 +4,14 @@
 The editor SHALL accept paste events containing Kiwi binary data from Figma's clipboard. Pasted nodes SHALL be decoded and added to the scene graph.
 
 #### Scenario: Paste Figma nodes
-- **WHEN** user copies a frame in Figma and pastes in OpenPencil
+- **WHEN** user copies a frame in Figma and pastes in PenBoard
 - **THEN** the frame and its children appear on the canvas with preserved properties
 
 ### Requirement: Copy for Figma compatibility
-The editor SHALL encode selected nodes as Kiwi binary on copy, allowing paste into Figma or other OpenPencil instances.
+The editor SHALL encode selected nodes as Kiwi binary on copy, allowing paste into Figma or other PenBoard instances.
 
 #### Scenario: Copy to Figma
-- **WHEN** user copies a rectangle in OpenPencil and pastes in Figma
+- **WHEN** user copies a rectangle in PenBoard and pastes in Figma
 - **THEN** the rectangle appears in Figma with preserved fill, stroke, and dimensions
 
 ### Requirement: Native copy/paste events
@@ -29,8 +29,8 @@ Cut SHALL copy nodes to clipboard and delete them from the scene graph.
 - **THEN** the original is removed and a copy appears at the paste position
 
 ### Requirement: Copy between instances
-Copy/paste SHALL work between multiple OpenPencil browser tabs/windows.
+Copy/paste SHALL work between multiple PenBoard browser tabs/windows.
 
 #### Scenario: Cross-instance paste
-- **WHEN** user copies a node in one OpenPencil tab and pastes in another
+- **WHEN** user copies a node in one PenBoard tab and pastes in another
 - **THEN** the node appears in the second tab with all properties preserved

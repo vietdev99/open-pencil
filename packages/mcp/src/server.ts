@@ -14,9 +14,9 @@ import {
   buildComponent,
   createElement,
   resolveToTree
-} from '@open-pencil/core'
+} from '@penboard/core'
 
-import type { ParamDef, ParamType } from '@open-pencil/core'
+import type { ParamDef, ParamType } from '@penboard/core'
 
 const require = createRequire(import.meta.url)
 const MCP_VERSION: string = (require('../package.json') as { version: string }).version
@@ -86,7 +86,7 @@ export function startServer(options: ServerOptions = {}) {
   function sendToBrowser(body: Record<string, unknown>): Promise<unknown> {
     return new Promise((resolve, reject) => {
       if (!browserWs || browserWs.readyState !== browserWs.OPEN) {
-        reject(new Error('OpenPencil app is not connected'))
+        reject(new Error('PenBoard app is not connected'))
         return
       }
       const id = randomUUID()
@@ -207,7 +207,7 @@ export function startServer(options: ServerOptions = {}) {
 
   app.use('/rpc', async (c, next) => {
     if (!browserWs || !browserToken) {
-      return c.json({ error: 'OpenPencil app is not connected. Is a document open?' }, 503)
+      return c.json({ error: 'PenBoard app is not connected. Is a document open?' }, 503)
     }
     const auth = c.req.header('authorization')
     const provided = auth?.startsWith('Bearer ') ? auth.slice(7) : null
@@ -239,7 +239,7 @@ export function startServer(options: ServerOptions = {}) {
   const MAX_MCP_SESSIONS = 10
 
   function createMCPSession(id: string): MCPTransport {
-    const mcpServer = new McpServer({ name: 'open-pencil', version: MCP_VERSION })
+    const mcpServer = new McpServer({ name: 'penboard', version: MCP_VERSION })
     const register = mcpServer.registerTool.bind(mcpServer) as (...a: unknown[]) => void
 
     for (const def of ALL_TOOLS) {

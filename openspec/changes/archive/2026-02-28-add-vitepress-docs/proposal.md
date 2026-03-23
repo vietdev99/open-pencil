@@ -1,6 +1,6 @@
 ## Why
 
-OpenPencil has extensive knowledge spread across PLAN.md (1565 lines), README.md, and 19 openspec specs — but no browsable documentation site. Contributors and users have to read raw Markdown in the repo. PLAN.md Phase 6 lists "documentation" as a deliverable. VitePress is a natural fit: same Vite ecosystem, Vue-native, generates static sites from Markdown, zero config out of the box.
+PenBoard has extensive knowledge spread across PLAN.md (1565 lines), README.md, and 19 openspec specs — but no browsable documentation site. Contributors and users have to read raw Markdown in the repo. PLAN.md Phase 6 lists "documentation" as a deliverable. VitePress is a natural fit: same Vite ecosystem, Vue-native, generates static sites from Markdown, zero config out of the box.
 
 ## What Changes
 

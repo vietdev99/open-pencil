@@ -20,7 +20,7 @@
 - [x] 3.2 Create `docs/reference/node-types.md` — 29 node types table + core properties (from PLAN.md Scene Graph)
 - [x] 3.3 Create `docs/reference/mcp-tools.md` — 118 MCP tools in collapsible category groups (from PLAN.md AI section)
 - [x] 3.4 Create `docs/reference/scene-graph.md` — scene graph internals: storage, undo/redo, layout engine (from PLAN.md)
-- [x] 3.5 Create `docs/reference/file-format.md` — .fig import pipeline, .openpencil format, Kiwi codec (from PLAN.md)
+- [x] 3.5 Create `docs/reference/file-format.md` — .fig import pipeline, .penboard format, Kiwi codec (from PLAN.md)
 
 ## 4. Create documentation pages — Development
 

@@ -1,6 +1,6 @@
 # Workflow OpenSpec
 
-OpenPencil usa OpenSpec per lo sviluppo guidato da specifiche. Le specifiche sono la fonte di verità.
+PenBoard usa OpenSpec per lo sviluppo guidato da specifiche. Le specifiche sono la fonte di verità.
 
 ## Struttura
 

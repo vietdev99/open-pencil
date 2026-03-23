@@ -40,7 +40,7 @@ This change syncs OpenSpec specs and VitePress documentation with master branch 
 
 ## 4. Update Penpot comparison
 
-- [x] 4.1 Add paragraph to Architecture section in `docs/guide/comparison.md` after "Verdict: Architecture" subsection: "OpenPencil's eval command with Figma Plugin API enables headless scripting and automation that Penpot lacks. Penpot has no plugin system; OpenPencil's `figma` global object mirrors Figma's API for script portability." Link to `/eval-command` for details. (Note: eval-command.md already has 437 lines of examples; link instead of duplicating)
+- [x] 4.1 Add paragraph to Architecture section in `docs/guide/comparison.md` after "Verdict: Architecture" subsection: "PenBoard's eval command with Figma Plugin API enables headless scripting and automation that Penpot lacks. Penpot has no plugin system; PenBoard's `figma` global object mirrors Figma's API for script portability." Link to `/eval-command` for details. (Note: eval-command.md already has 437 lines of examples; link instead of duplicating)
 
 ## 5. Update Features documentation
 

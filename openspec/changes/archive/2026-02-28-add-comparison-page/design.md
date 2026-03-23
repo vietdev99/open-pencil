@@ -1,6 +1,6 @@
 ## Context
 
-`COMPARISON.md` in the project root contains an in-depth OpenPencil vs Penpot comparison: architecture, rendering, data model, layout engine, file format, state management, DX, performance. 10 sections, summary table. Not linked from docs.
+`COMPARISON.md` in the project root contains an in-depth PenBoard vs Penpot comparison: architecture, rendering, data model, layout engine, file format, state management, DX, performance. 10 sections, summary table. Not linked from docs.
 
 ## Goals / Non-Goals
 

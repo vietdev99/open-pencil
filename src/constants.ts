@@ -54,11 +54,11 @@ export {
   COMPONENT_LABEL_ICON_GAP,
   RULER_TARGET_PIXEL_SPACING,
   RULER_MAJOR_TOLERANCE
-} from '@open-pencil/core'
+} from '@penboard/core'
 
-import type { Color, Fill, Stroke } from '@open-pencil/core'
+import type { Color, Fill, Stroke } from '@penboard/core'
 
-export const TRYSTERO_APP_ID = 'openpencil'
+export const TRYSTERO_APP_ID = 'penboard'
 export const ROOM_ID_LENGTH = 8
 export const ROOM_ID_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789'
 
@@ -141,8 +141,8 @@ export const SECTION_DEFAULT_STROKE: Stroke = {
 
 export const ACP_PERMISSION_TIMEOUT_MS = 60_000
 
-export const ACP_DESIGN_CONTEXT = `You are inside OpenPencil, an open-source design editor (like Figma). \
-Use the open-pencil MCP tools to create and modify designs on the live canvas. \
+export const ACP_DESIGN_CONTEXT = `You are inside PenBoard, an open-source design editor (like Figma). \
+Use the penboard MCP tools to create and modify designs on the live canvas. \
 Key tools: render (JSX to design), create_shape, set_fill, set_layout, find_nodes, get_page_tree, export_image. \
 The render tool accepts JSX with components: Frame, Text, Rectangle, Ellipse, Icon, Group, Section. \
 Props: w, h, bg, flex, gap, p, rounded, color, size, weight, items, justify, stroke, opacity, shadow. \

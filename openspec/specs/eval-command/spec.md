@@ -1,20 +1,20 @@
 # eval-command Specification
 
 ## Purpose
-CLI command `open-pencil eval <file>` for executing JavaScript against .fig files with a Figma-compatible `figma` global object. Enables headless scripting, batch operations, AI tool execution, and testing without GUI. Supports `--code`, `--stdin`, `--write`, `-o`, and `--json` flags.
+CLI command `penboard eval <file>` for executing JavaScript against .fig files with a Figma-compatible `figma` global object. Enables headless scripting, batch operations, AI tool execution, and testing without GUI. Supports `--code`, `--stdin`, `--write`, `-o`, and `--json` flags.
 
 ## Requirements
 
 ### Requirement: Execute JavaScript against .fig files
 
-The system SHALL provide `bun open-pencil eval <file> --code '<js>'` command for headless JavaScript execution.
+The system SHALL provide `bun penboard eval <file> --code '<js>'` command for headless JavaScript execution.
 
 #### Scenario: Running inline code
-- **WHEN** user runs `bun open-pencil eval design.fig --code 'return figma.currentPage.children.length'`
+- **WHEN** user runs `bun penboard eval design.fig --code 'return figma.currentPage.children.length'`
 - **THEN** system loads design.fig, executes code with `figma` global, prints result to stdout
 
 #### Scenario: Returning JSON
-- **WHEN** user runs `bun open-pencil eval design.fig --code 'return { id: figma.currentPage.id }'`
+- **WHEN** user runs `bun penboard eval design.fig --code 'return { id: figma.currentPage.id }'`
 - **THEN** system serializes result as JSON and prints
 
 #### Scenario: Code with no return
@@ -26,7 +26,7 @@ The system SHALL provide `bun open-pencil eval <file> --code '<js>'` command for
 The system SHALL support `--stdin` flag for reading multiline scripts.
 
 #### Scenario: Piping script file
-- **WHEN** user runs `cat script.js | bun open-pencil eval design.fig --stdin`
+- **WHEN** user runs `cat script.js | bun penboard eval design.fig --stdin`
 - **THEN** system reads script from stdin and executes
 
 #### Scenario: Heredoc input
@@ -38,11 +38,11 @@ The system SHALL support `--stdin` flag for reading multiline scripts.
 The system SHALL support `--write` and `-o` flags for persisting modifications.
 
 #### Scenario: Writing changes in-place
-- **WHEN** user runs `bun open-pencil eval design.fig --code 'frame.name = "Updated"' --write`
+- **WHEN** user runs `bun penboard eval design.fig --code 'frame.name = "Updated"' --write`
 - **THEN** system modifies design.fig in-place after execution
 
 #### Scenario: Writing to output file
-- **WHEN** user runs `bun open-pencil eval design.fig --code '...' -o modified.fig`
+- **WHEN** user runs `bun penboard eval design.fig --code '...' -o modified.fig`
 - **THEN** system writes modified scene graph to modified.fig, leaving original unchanged
 
 #### Scenario: Read-only by default
@@ -94,7 +94,7 @@ The system SHALL report JavaScript execution errors with stack traces.
 The system SHALL support `--json` flag for machine-readable output.
 
 #### Scenario: JSON output
-- **WHEN** user runs `bun open-pencil eval design.fig --code '...' --json`
+- **WHEN** user runs `bun penboard eval design.fig --code '...' --json`
 - **THEN** system formats result as JSON (even if code doesn't return object)
 
 #### Scenario: JSON with errors
@@ -135,12 +135,12 @@ The system SHALL allow code to use Bun runtime APIs. Eval runs in a trusted loca
 
 ### Requirement: CLI integration
 
-The system SHALL integrate eval command into `@open-pencil/cli` package.
+The system SHALL integrate eval command into `@penboard/cli` package.
 
 #### Scenario: Command registration
 - **WHEN** CLI loads commands
-- **THEN** eval command appears in `bun open-pencil --help`
+- **THEN** eval command appears in `bun penboard --help`
 
 #### Scenario: Command structure
-- **WHEN** user runs `bun open-pencil eval --help`
+- **WHEN** user runs `bun penboard eval --help`
 - **THEN** system displays usage, flags (--code, --stdin, --write, -o, --json), and examples

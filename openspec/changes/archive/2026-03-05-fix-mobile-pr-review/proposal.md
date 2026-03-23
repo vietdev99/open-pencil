@@ -23,7 +23,7 @@ PR #27 (mobile layout) received review feedback from @dannote flagging 12 issues
 
 ### New Capabilities
 
-- `shared-color-utils`: `colorToCSS` utility exported from `@open-pencil/core` color module
+- `shared-color-utils`: `colorToCSS` utility exported from `@penboard/core` color module
 - `shared-text-utils`: `initials` string utility in `src/utils/text.ts`
 
 ### Modified Capabilities

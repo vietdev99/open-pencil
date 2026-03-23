@@ -393,6 +393,17 @@ function serializeVariableBindings(
   if (entries.length > 0) nc.variableConsumptionMap = { entries }
 }
 
+function serializePluginData(node: SceneNode, nc: KiwiNodeChange): void {
+  const keys = Object.keys(node.pluginData)
+  if (keys.length === 0) return
+  nc.pluginData = keys.map((compositeKey) => {
+    const colonIndex = compositeKey.indexOf(':')
+    const pluginID = colonIndex >= 0 ? compositeKey.slice(0, colonIndex) : compositeKey
+    const key = colonIndex >= 0 ? compositeKey.slice(colonIndex + 1) : ''
+    return { pluginID, key, value: node.pluginData[compositeKey] }
+  })
+}
+
 export function sceneNodeToKiwi(
   node: SceneNode,
   parentGuid: GUID,
@@ -484,6 +495,7 @@ export function sceneNodeToKiwi(
   serializeLayoutProps(node, nc)
   serializeGeometry(node, nc, blobs)
   serializeVariableBindings(node, nc, graph, varIdToGuid)
+  serializePluginData(node, nc)
 
   const result: KiwiNodeChange[] = [nc]
   const children = graph.getChildren(node.id)

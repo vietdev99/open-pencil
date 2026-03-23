@@ -1,6 +1,6 @@
 ## Context
 
-Sync with master commits 22f8599..7a2694b. Docs moved to `packages/docs/`. Repo renamed to open-pencil/open-pencil. All code already merged.
+Sync with master commits 22f8599..7a2694b. Docs moved to `packages/docs/`. Repo renamed to penboard/penboard. All code already merged.
 
 ## 1. Fix stale docs paths in specs
 

@@ -45,7 +45,7 @@ export function createTab(store?: EditorStore): Tab {
 function activateTab(tab: Tab) {
   activeTabId.value = tab.id
   setActiveEditorStore(tab.store)
-  window.__OPEN_PENCIL_STORE__ = tab.store
+  window.__PENBOARD_STORE__ = tab.store
 }
 
 export function switchTab(tabId: string) {

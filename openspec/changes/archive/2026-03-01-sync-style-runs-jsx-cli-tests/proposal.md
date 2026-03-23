@@ -16,7 +16,7 @@
 - Double-click: select word at position, Triple-click: select all
 - selectLine/selectLineAt added to TextEditor
 
-### JSX renderer in @open-pencil/core (13f562a, a32d80f)
+### JSX renderer in @penboard/core (13f562a, a32d80f)
 - TreeNode builder functions (Frame, Text, Rectangle, Ellipse, etc.)
 - renderTreeNode(): tree → scene graph (browser)
 - renderJsx(): JSX string → esbuild → tree → scene graph (CLI/headless)

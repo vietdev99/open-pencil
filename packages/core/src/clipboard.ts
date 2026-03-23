@@ -314,7 +314,7 @@ export function buildFigmaClipboardHTML(nodes: SceneNode[], graph: SceneGraph): 
     sessionID: 0,
     ackID: 0,
     pasteID: crypto.getRandomValues(new Int32Array(1))[0],
-    pasteFileKey: 'openpencil',
+    pasteFileKey: 'penboard',
     nodeChanges
   }
 
@@ -327,7 +327,7 @@ export function buildFigmaClipboardHTML(nodes: SceneNode[], graph: SceneGraph): 
   const bufferB64 = figKiwiBinary.toBase64()
 
   const meta: FigmaClipboardMeta = {
-    fileKey: 'openpencil',
+    fileKey: 'penboard',
     pasteID: msg.pasteID as number,
     dataType: 'scene'
   }
@@ -340,17 +340,17 @@ export function buildFigmaClipboardHTML(nodes: SceneNode[], graph: SceneGraph): 
   )
 }
 
-// --- Internal copy/paste (OpenPencil ↔ OpenPencil) ---
+// --- Internal copy/paste (PenBoard ↔ PenBoard) ---
 
-export interface OpenPencilClipboardData {
+export interface PenBoardClipboardData {
   nodes: Array<SceneNode & { children?: SceneNode[] }>
   images: Map<string, Uint8Array>
 }
 
-export function parseOpenPencilClipboard(
+export function parsePenBoardClipboard(
   html: string
-): OpenPencilClipboardData | null {
-  const match = html.match(/<!--\(openpencil\)(.*?)\(\/openpencil\)-->/s)
+): PenBoardClipboardData | null {
+  const match = html.match(/<!--\(penboard\)(.*?)\(\/penboard\)-->/s)
   if (!match) return null
 
   try {
@@ -362,7 +362,7 @@ export function parseOpenPencilClipboard(
       bytes = raw
     }
     const decoded = JSON.parse(new TextDecoder().decode(bytes))
-    if (decoded.format === 'openpencil/v1' && Array.isArray(decoded.nodes)) {
+    if (decoded.format === 'penboard/v1' && Array.isArray(decoded.nodes)) {
       restoreTextPictures(decoded.nodes)
       const images = new Map<string, Uint8Array>()
       if (decoded.images && typeof decoded.images === 'object') {
@@ -375,7 +375,7 @@ export function parseOpenPencilClipboard(
       return { nodes: decoded.nodes, images }
     }
   } catch (e) {
-    console.warn('Failed to parse OpenPencil clipboard data:', e)
+    console.warn('Failed to parse PenBoard clipboard data:', e)
   }
   return null
 }
@@ -407,7 +407,7 @@ function collectImageHashes(nodes: SceneNode[], graph: SceneGraph): Set<string> 
   return hashes
 }
 
-export function buildOpenPencilClipboardHTML(
+export function buildPenBoardClipboardHTML(
   nodes: SceneNode[],
   graph: SceneGraph,
   textPictureBuilder?: TextPictureBuilder
@@ -420,12 +420,12 @@ export function buildOpenPencilClipboardHTML(
     if (bytes) images[hash] = bytes.toBase64()
   }
   const data = {
-    format: 'openpencil/v1',
+    format: 'penboard/v1',
     nodes: nodeTree,
     images
   }
   const compressed = deflateSync(new TextEncoder().encode(JSON.stringify(data)))
-  return `<!--(openpencil)${compressed.toBase64()}(/openpencil)-->`
+  return `<!--(penboard)${compressed.toBase64()}(/penboard)-->`
 }
 
 function collectNodeTree(

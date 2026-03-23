@@ -1,6 +1,6 @@
 ---
 title: Selección y manipulación
-description: Seleccionar, mover, redimensionar, rotar y organizar nodos en OpenPencil.
+description: Seleccionar, mover, redimensionar, rotar y organizar nodos en PenBoard.
 ---
 # Selección y manipulación
 

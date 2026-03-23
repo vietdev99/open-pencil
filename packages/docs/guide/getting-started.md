@@ -2,11 +2,11 @@
 
 ## Try Online
 
-OpenPencil runs in the browser — no installation required. Open [app.openpencil.dev](https://app.openpencil.dev) to start designing.
+PenBoard runs in the browser — no installation required. Open [app.penboard.dev](https://app.penboard.dev) to start designing.
 
 ## Download Desktop App
 
-Pre-built binaries for macOS, Windows, and Linux are available on the [releases page](https://github.com/open-pencil/open-pencil/releases/latest).
+Pre-built binaries for macOS, Windows, and Linux are available on the [releases page](https://github.com/penboard/penboard/releases/latest).
 
 | Platform | Download |
 |----------|----------|
@@ -20,7 +20,7 @@ Pre-built binaries for macOS, Windows, and Linux are available on the [releases 
 ## macOS via Homebrew
 
 ```sh
-brew install open-pencil/tap/open-pencil
+brew install penboard/tap/penboard
 ```
 
 This installs the latest signed release for macOS (Apple Silicon and Intel). The tap is auto-updated on each release.
@@ -35,8 +35,8 @@ This installs the latest signed release for macOS (Apple Silicon and Intel). The
 ## Installation
 
 ```sh
-git clone https://github.com/open-pencil/open-pencil.git
-cd open-pencil
+git clone https://github.com/penboard/penboard.git
+cd penboard
 bun install
 ```
 

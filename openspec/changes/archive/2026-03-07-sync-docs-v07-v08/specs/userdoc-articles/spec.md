@@ -38,11 +38,11 @@ The layers-and-pages article SHALL note that on mobile/small screens panels are 
 
 ## Requirement: Code panel format toggle documented
 
-The layers-and-pages article's Code Tab description SHALL mention the format toggle: OpenPencil JSX (custom components) vs Tailwind CSS v4 (HTML with utility classes).
+The layers-and-pages article's Code Tab description SHALL mention the format toggle: PenBoard JSX (custom components) vs Tailwind CSS v4 (HTML with utility classes).
 
 ### Scenario: Format toggle mentioned
 - **WHEN** user reads the Properties Panel → Code Tab description
-- **THEN** both output formats are mentioned (OpenPencil and Tailwind)
+- **THEN** both output formats are mentioned (PenBoard and Tailwind)
 
 ## Requirement: Locale parity for updated articles
 

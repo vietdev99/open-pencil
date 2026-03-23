@@ -6,13 +6,13 @@ import {
   importClipboardNodes,
   figmaNodesBounds,
   buildFigmaClipboardHTML,
-  buildOpenPencilClipboardHTML,
-  parseOpenPencilClipboard,
+  buildPenBoardClipboardHTML,
+  parsePenBoardClipboard,
   readFigFile,
   initCodec,
   SceneGraph,
   type SceneNode,
-} from '@open-pencil/core'
+} from '@penboard/core'
 
 function makeClipboardHtml(nodeChanges: unknown[], meta = { fileKey: 'test', pasteID: 1, dataType: 'scene' }) {
   // Minimal fig-kiwi clipboard: just meta + empty figma buffer
@@ -729,9 +729,9 @@ describe('gold-preview.fig clipboard roundtrip', () => {
     topLevelNodes = graph.getChildren(pageId)
   })
 
-  it('OpenPencil format: zero property differences', () => {
-    const html = buildOpenPencilClipboardHTML(topLevelNodes, graph)
-    const parsed = parseOpenPencilClipboard(html)
+  it('PenBoard format: zero property differences', () => {
+    const html = buildPenBoardClipboardHTML(topLevelNodes, graph)
+    const parsed = parsePenBoardClipboard(html)
     expect(parsed).not.toBeNull()
 
     const origAll = flatten(graph, pageId)
@@ -761,8 +761,8 @@ describe('gold-preview.fig clipboard roundtrip', () => {
     expect(diffs).toBe(0)
   })
 
-  it('OpenPencil format: compressed data is under 1MB', () => {
-    const html = buildOpenPencilClipboardHTML(topLevelNodes, graph)
+  it('PenBoard format: compressed data is under 1MB', () => {
+    const html = buildPenBoardClipboardHTML(topLevelNodes, graph)
     expect(html.length).toBeLessThan(1024 * 1024)
   })
 

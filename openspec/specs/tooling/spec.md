@@ -4,7 +4,7 @@
 Build and development tooling. Vite 7 build system, oxlint linting, oxfmt formatting, typescript-go type checking, and Tailwind CSS 4 integration.
 ## Requirements
 ### Requirement: Vite 7 build system
-The project SHALL use Vite 7 as the build tool with dev server at port 1420 and HMR support. Documentation lives in `packages/docs/` as `@open-pencil/docs` workspace package with its own dev/build/preview scripts.
+The project SHALL use Vite 7 as the build tool with dev server at port 1420 and HMR support. Documentation lives in `packages/docs/` as `@penboard/docs` workspace package with its own dev/build/preview scripts.
 
 #### Scenario: Dev server
 - **WHEN** `bun run dev` is executed
@@ -79,14 +79,14 @@ The codebase SHALL maintain 0 oxlint warnings and 0 tsgo type errors. `bun run c
 - **THEN** both lint and typecheck pass with zero issues
 
 ### Requirement: Bun workspace monorepo
-The project SHALL use Bun workspaces with packages: root (app), packages/core (@open-pencil/core), packages/cli (@open-pencil/cli), packages/docs (@open-pencil/docs). The workspace is configured in the root package.json. CLI is runnable via `bun open-pencil` in the workspace.
+The project SHALL use Bun workspaces with packages: root (app), packages/core (@penboard/core), packages/cli (@penboard/cli), packages/docs (@penboard/docs). The workspace is configured in the root package.json. CLI is runnable via `bun penboard` in the workspace.
 
 #### Scenario: Workspace packages resolve
-- **WHEN** the app imports from @open-pencil/core
+- **WHEN** the app imports from @penboard/core
 - **THEN** Bun resolves it to packages/core/ via workspace linking
 
 ### Requirement: npm publishing preparation
-@open-pencil/core and @open-pencil/cli SHALL have proper package.json fields for npm publishing: name, version, description, exports, main, types, files, license, repository.
+@penboard/core and @penboard/cli SHALL have proper package.json fields for npm publishing: name, version, description, exports, main, types, files, license, repository.
 
 
 ### Requirement: Copy-paste detection
@@ -214,7 +214,7 @@ Package configs SHALL include `repository` field and `provenance: true` for npm 
 - **THEN** packages are published to npm with provenance attestation
 
 ### Requirement: CI app deployment
-The project SHALL have a GitHub Actions workflow (`app.yml`) for deploying the web app to app.openpencil.dev.
+The project SHALL have a GitHub Actions workflow (`app.yml`) for deploying the web app to app.penboard.dev.
 
 #### Scenario: App deploys on push
 - **WHEN** code is pushed to main branch

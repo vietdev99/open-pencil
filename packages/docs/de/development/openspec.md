@@ -1,6 +1,6 @@
 # OpenSpec-Workflow
 
-OpenPencil verwendet OpenSpec für spezifikationsgetriebene Entwicklung. Spezifikationen sind die Wahrheitsquelle.
+PenBoard verwendet OpenSpec für spezifikationsgetriebene Entwicklung. Spezifikationen sind die Wahrheitsquelle.
 
 ## Struktur
 

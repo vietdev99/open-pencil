@@ -165,7 +165,7 @@ const localeThemeConfig = (
     { text: nav.programmable, link: `${prefix}/programmable/` },
     { text: nav.reference, link: `${prefix}/reference/keyboard-shortcuts` },
     { text: nav.development, link: `${prefix}/development/contributing` },
-    { text: nav.openApp, link: 'https://app.openpencil.dev' },
+    { text: nav.openApp, link: 'https://app.penboard.dev' },
   ],
   sidebar: {
     [`${prefix}/user-guide/`]: userGuideSidebar(prefix, sidebar),
@@ -192,7 +192,7 @@ const PL: SidebarLabels = { gettingAround: 'Nawigacja', creatingContent: 'Tworze
 
 const RU: SidebarLabels = { gettingAround: 'Навигация', creatingContent: 'Создание контента', organizing: 'Организация', advanced: 'Продвинутые функции', canvasNav: 'Навигация по холсту', selection: 'Выделение и редактирование', shapes: 'Рисование фигур', text: 'Редактирование текста', pen: 'Инструмент «Перо»', layers: 'Слои и страницы', contextMenu: 'Контекстное меню', exporting: 'Экспорт', autoLayout: 'Авто-раскладка', components: 'Компоненты', variables: 'Переменные', guide: 'Руководство', gettingStarted: 'Начало работы', features: 'Возможности', architecture: 'Архитектура', techStack: 'Технологии', comparison: 'Сравнение', figmaMatrix: 'Матрица функций Figma' }
 
-const BASE = 'https://openpencil.dev'
+const BASE = 'https://penboard.dev'
 
 const LOCALE_PREFIXES = ['de', 'fr', 'es', 'it', 'pl', 'ru'] as const
 
@@ -207,7 +207,7 @@ const LOCALES: Record<string, { hreflang: string; ogLocale: string; prefix: stri
 }
 
 export default defineConfig({
-  title: 'OpenPencil',
+  title: 'PenBoard',
   description: 'Open-source, AI-native design editor. Figma alternative built from scratch with full .fig file compatibility.',
   cleanUrls: true,
   lastUpdated: true,
@@ -236,13 +236,13 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: 'OpenPencil' }],
+    ['meta', { property: 'og:site_name', content: 'PenBoard' }],
     ['meta', { property: 'og:image', content: `${BASE}/screenshot.png` }],
     ['meta', { property: 'og:image:width', content: '2784' }],
     ['meta', { property: 'og:image:height', content: '1824' }],
-    ['meta', { property: 'og:image:alt', content: 'OpenPencil — AI-Native Design Editor' }],
+    ['meta', { property: 'og:image:alt', content: 'PenBoard — AI-Native Design Editor' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:site', content: '@openpencildev' }],
+    ['meta', { name: 'twitter:site', content: '@penboarddev' }],
     ['meta', { name: 'twitter:image', content: `${BASE}/screenshot.png` }],
   ],
 
@@ -281,7 +281,7 @@ export default defineConfig({
     h.push(['link', { rel: 'alternate', hreflang: 'x-default', href: enSlug }])
 
     if (pageData.title) {
-      const ogTitle = `${pageData.title} — OpenPencil`
+      const ogTitle = `${pageData.title} — PenBoard`
       h.push(['meta', { property: 'og:title', content: ogTitle }])
       h.push(['meta', { name: 'twitter:title', content: ogTitle }])
     }
@@ -344,7 +344,7 @@ export default defineConfig({
       { text: 'AI & Automation', link: '/programmable/' },
       { text: 'Reference', link: '/reference/keyboard-shortcuts' },
       { text: 'Development', link: '/development/contributing' },
-      { text: 'Open App', link: 'https://app.openpencil.dev' },
+      { text: 'Open App', link: 'https://app.penboard.dev' },
     ],
 
     sidebar: {
@@ -365,10 +365,10 @@ export default defineConfig({
       ],
     },
 
-    socialLinks: [{ icon: 'github', link: 'https://github.com/open-pencil/open-pencil' }],
+    socialLinks: [{ icon: 'github', link: 'https://github.com/penboard/penboard' }],
 
     editLink: {
-      pattern: 'https://github.com/open-pencil/open-pencil/edit/main/packages/docs/:path',
+      pattern: 'https://github.com/penboard/penboard/edit/main/packages/docs/:path',
     },
 
     footer: {

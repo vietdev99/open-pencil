@@ -1,6 +1,6 @@
 # Workflow OpenSpec
 
-OpenPencil używa OpenSpec do rozwoju opartego na specyfikacjach. Specyfikacje są źródłem prawdy.
+PenBoard używa OpenSpec do rozwoju opartego na specyfikacjach. Specyfikacje są źródłem prawdy.
 
 ## Struktura
 

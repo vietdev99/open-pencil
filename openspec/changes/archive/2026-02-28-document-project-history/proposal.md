@@ -1,6 +1,6 @@
 ## Why
 
-OpenPencil has 92 commits of implementation history and a comprehensive PLAN.md, but no structured specification tracking. The openspec/ directory is empty. To enable spec-driven development going forward, we need to retroactively document all completed work as baseline specs and capture the planned-but-not-yet-implemented capabilities from PLAN.md. This establishes the source of truth for what the system does today and what's next.
+PenBoard has 92 commits of implementation history and a comprehensive PLAN.md, but no structured specification tracking. The openspec/ directory is empty. To enable spec-driven development going forward, we need to retroactively document all completed work as baseline specs and capture the planned-but-not-yet-implemented capabilities from PLAN.md. This establishes the source of truth for what the system does today and what's next.
 
 Additionally, we need to assess the current state of documentation tooling — specifically whether VitePress documentation generation has any existing artifacts or setup in the project.
 
@@ -22,7 +22,7 @@ Additionally, we need to assess the current state of documentation tooling — s
 - `text-editing`: Inline text editing with CanvasKit Paragraph API, textarea overlay, font loading (Inter default + Local Font Access API for system fonts), font weight, auto-width text boxes
 - `pen-tool`: Pen tool with vector network model, bezier curves, open/closed paths, vectorNetworkBlob binary encode/decode
 - `auto-layout`: Yoga WASM integration, horizontal/vertical/wrap, gap, padding, justify, align, child sizing, Shift+A toggle, drag reordering with insertion indicator, wrap selected nodes in auto-layout
-- `figma-clipboard`: Bidirectional Figma clipboard — paste from Figma (Kiwi binary decode), copy for Figma (Kiwi binary encode), cut/copy between OpenPencil instances
+- `figma-clipboard`: Bidirectional Figma clipboard — paste from Figma (Kiwi binary decode), copy for Figma (Kiwi binary encode), cut/copy between PenBoard instances
 - `fig-import`: .fig file import via Kiwi codec — header parsing, Zstd decompression, schema decode, NodeChange[] extraction, scene graph population
 - `kiwi-codec`: Vendored kiwi-schema, Kiwi binary codec for Figma's 194-definition schema, ESM/CLI patching for sparse field IDs
 - `editor-ui`: Vue 3 + Reka UI panels — toolbar (bottom), layers panel (tree with expand/collapse, drag reorder, visibility toggle), properties panel (appearance, fill, stroke, typography, layout, position sections), color picker (HSV, hex, opacity, alpha)

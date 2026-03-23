@@ -28,8 +28,8 @@
 - requestRender/requestRepaint split to avoid export preview updates on pan/zoom
 
 ### Monorepo & CLI (Phase 5 start)
-- @open-pencil/core package extracted to packages/core/ (zero DOM deps)
-- @open-pencil/cli package in packages/cli/ with headless CanvasKit CPU
+- @penboard/core package extracted to packages/core/ (zero DOM deps)
+- @penboard/cli package in packages/cli/ with headless CanvasKit CPU
 - CLI commands: info, tree, find, export (all support --json)
 - Bun workspace structure
 - npm publishing preparation

@@ -7,7 +7,7 @@
 ## What Changes
 
 ### Implemented
-1. **App identifier fix** — changed from `com.dannote.open-pencil-app` to `net.dannote.open-pencil` in tauri.conf.json
+1. **App identifier fix** — changed from `com.dannote.penboard-app` to `net.dannote.penboard` in tauri.conf.json
 2. **AGENTS.md** — coding conventions file for AI agents (commands, code style, rendering, scene graph, components, layout, UI, file format, Tauri conventions, figma-use reference, known issues)
 3. **README updates** — added screenshot, components & instances in feature list, system fonts, gradients, ~5 MB offline messaging
 

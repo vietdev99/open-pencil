@@ -16,7 +16,7 @@ The docs site SHALL have an index.md landing page with project name, tagline, an
 
 #### Scenario: Landing page loads
 - **WHEN** user opens the docs site root URL
-- **THEN** a landing page with "OpenPencil" title and feature highlights is displayed
+- **THEN** a landing page with "PenBoard" title and feature highlights is displayed
 
 ### Requirement: Guide section
 The docs site SHALL include a guide section with pages: Getting Started, Features, Architecture, Tech Stack.

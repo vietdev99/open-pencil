@@ -2,11 +2,11 @@
 
 ## Essayer en ligne
 
-OpenPencil fonctionne dans le navigateur — aucune installation requise. Ouvrez [app.openpencil.dev](https://app.openpencil.dev).
+PenBoard fonctionne dans le navigateur — aucune installation requise. Ouvrez [app.penboard.dev](https://app.penboard.dev).
 
 ## Télécharger l'application de bureau
 
-Binaires pour macOS, Windows et Linux sur la [page des versions](https://github.com/open-pencil/open-pencil/releases/latest).
+Binaires pour macOS, Windows et Linux sur la [page des versions](https://github.com/penboard/penboard/releases/latest).
 
 | Plateforme | Téléchargement |
 |------------|----------------|
@@ -19,8 +19,8 @@ Binaires pour macOS, Windows et Linux sur la [page des versions](https://github.
 ## Compiler depuis les sources
 
 ```sh
-git clone https://github.com/open-pencil/open-pencil.git
-cd open-pencil
+git clone https://github.com/penboard/penboard.git
+cd penboard
 bun install
 bun run dev
 ```

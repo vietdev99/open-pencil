@@ -26,7 +26,7 @@ The Getting Started guide SHALL include a Homebrew installation section for macO
 
 ### Scenario: Homebrew section present
 - **WHEN** user reads the Getting Started page
-- **THEN** `brew install open-pencil/tap/open-pencil` is shown as a macOS install option
+- **THEN** `brew install penboard/tap/penboard` is shown as a macOS install option
 
 ## Requirement: Keyboard shortcuts accuracy
 
@@ -50,11 +50,11 @@ The MCP tools reference SHALL list all 78 tools (75 core + 3 file ops) in their 
 
 ## Requirement: Comparison tables accuracy
 
-The `guide/comparison.md` (vs Penpot) SHALL reflect the current tool count (78), correct renderer LOC after the renderer split (~3,200 LOC across 10 files), and accurate scripting section. The "What Penpot Does Better" section SHALL NOT list server-side SVG export as a Penpot advantage since OpenPencil now exports SVG.
+The `guide/comparison.md` (vs Penpot) SHALL reflect the current tool count (78), correct renderer LOC after the renderer split (~3,200 LOC across 10 files), and accurate scripting section. The "What Penpot Does Better" section SHALL NOT list server-side SVG export as a Penpot advantage since PenBoard now exports SVG.
 
 ### Scenario: comparison.md tool counts current
 - **WHEN** user reads the comparison with Penpot
-- **THEN** OpenPencil tool count is stated as 78 (not 75)
+- **THEN** PenBoard tool count is stated as 78 (not 75)
 
 ### Scenario: SVG export not listed as Penpot advantage
 - **WHEN** user reads the "What Penpot Does Better" section

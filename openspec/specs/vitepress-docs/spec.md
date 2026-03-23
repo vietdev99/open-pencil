@@ -1,10 +1,10 @@
 # vitepress-docs Specification
 
 ## Purpose
-VitePress documentation site at `packages/docs/` as `@open-pencil/docs` workspace package. Content derived from PLAN.md, README, and openspec specs. Includes guide pages (getting started, architecture, tech stack), reference pages (keyboard shortcuts, node types, MCP tools), and development pages (contributing, testing, openspec workflow, roadmap).
+VitePress documentation site at `packages/docs/` as `@penboard/docs` workspace package. Content derived from PLAN.md, README, and openspec specs. Includes guide pages (getting started, architecture, tech stack), reference pages (keyboard shortcuts, node types, MCP tools), and development pages (contributing, testing, openspec workflow, roadmap).
 ## Requirements
 ### Requirement: VitePress documentation site
-The project SHALL have a VitePress documentation site in the `packages/docs/` directory as `@open-pencil/docs` workspace package, with its own `.vitepress/config.ts` configuration and `package.json`.
+The project SHALL have a VitePress documentation site in the `packages/docs/` directory as `@penboard/docs` workspace package, with its own `.vitepress/config.ts` configuration and `package.json`.
 
 #### Scenario: Docs dev server starts
 - **WHEN** `cd packages/docs && bun run dev` is executed
@@ -15,14 +15,14 @@ The project SHALL have a VitePress documentation site in the `packages/docs/` di
 - **THEN** VitePress produces a static site in `packages/docs/.vitepress/dist/`
 
 ### Requirement: Landing page
-The docs site SHALL have an index.md landing page with project name, tagline "Open-source Figma alternative. Fully local, AI-native, programmable.", quick navigation to guide and reference sections, download links (GitHub Releases, app.openpencil.dev), and "no subscription, bring your own API key" messaging. The feature cards SHALL reflect the five pillars: open source, Figma-compatible, AI-native, fully local, programmable.
+The docs site SHALL have an index.md landing page with project name, tagline "Open-source Figma alternative. Fully local, AI-native, programmable.", quick navigation to guide and reference sections, download links (GitHub Releases, app.penboard.dev), and "no subscription, bring your own API key" messaging. The feature cards SHALL reflect the five pillars: open source, Figma-compatible, AI-native, fully local, programmable.
 
 #### Scenario: Landing page loads
 - **WHEN** user opens the docs site root URL
-- **THEN** a landing page with "OpenPencil" title, the updated tagline, and pillar-based feature highlights is displayed
+- **THEN** a landing page with "PenBoard" title, the updated tagline, and pillar-based feature highlights is displayed
 
 ### Requirement: Guide section
-The docs site SHALL include a guide section with pages: Getting Started, Features, Architecture, Tech Stack. The Features page SHALL begin with a brief motivation section explaining why OpenPencil exists (open platform vs closed tooling). The Features page SHALL document components (create, instance, detach, component sets), context menu, z-order, visibility/lock toggle, move-to-page, and rendering optimizations (viewport culling, RAF coalescing).
+The docs site SHALL include a guide section with pages: Getting Started, Features, Architecture, Tech Stack. The Features page SHALL begin with a brief motivation section explaining why PenBoard exists (open platform vs closed tooling). The Features page SHALL document components (create, instance, detach, component sets), context menu, z-order, visibility/lock toggle, move-to-page, and rendering optimizations (viewport culling, RAF coalescing).
 
 #### Scenario: Getting started page
 - **WHEN** user navigates to the Getting Started guide
@@ -34,7 +34,7 @@ The docs site SHALL include a guide section with pages: Getting Started, Feature
 
 #### Scenario: Features page motivation section
 - **WHEN** user reads the features page
-- **THEN** a brief intro explains why OpenPencil exists before the feature list
+- **THEN** a brief intro explains why PenBoard exists before the feature list
 
 #### Scenario: Features page documents components
 - **WHEN** user reads the features page
@@ -137,7 +137,7 @@ The roadmap page SHALL reflect that .fig export, sections, pages, hover highligh
 - **THEN** Phase 3 shows delivered items and Phase 4 shows partial progress with component features
 
 ### Requirement: Comparison page
-The docs site SHALL include a comparison page at `/guide/comparison` documenting architecture, rendering, data model, layout, file format, state management, developer experience, and performance differences between OpenPencil and Penpot. The intro SHALL reference the motivation for an open alternative to closed design platforms.
+The docs site SHALL include a comparison page at `/guide/comparison` documenting architecture, rendering, data model, layout, file format, state management, developer experience, and performance differences between PenBoard and Penpot. The intro SHALL reference the motivation for an open alternative to closed design platforms.
 
 #### Scenario: Comparison page renders
 - **WHEN** user navigates to /guide/comparison
@@ -157,7 +157,7 @@ The docs site SHALL include comprehensive documentation for the eval command in 
 
 #### Scenario: Eval command page exists
 - **WHEN** user navigates to `/eval-command`
-- **THEN** full documentation for `open-pencil eval` command is displayed
+- **THEN** full documentation for `penboard eval` command is displayed
 
 #### Scenario: Overview section
 - **WHEN** user reads eval command docs
@@ -265,7 +265,7 @@ The Getting Started guide SHALL include Homebrew install before "Building from S
 
 #### Scenario: Homebrew section present
 - **WHEN** user reads Getting Started
-- **THEN** `brew install open-pencil/tap/open-pencil` is shown
+- **THEN** `brew install penboard/tap/penboard` is shown
 
 ### Requirement: Keyboard shortcuts accuracy (sync-docs-v07-v08)
 

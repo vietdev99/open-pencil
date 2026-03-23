@@ -19,7 +19,7 @@ README only documents `bun install` + `bun run dev` for the web mode. Desktop bu
 
 ### 1. `#[cfg(target_os = "macos")]` for app_menu
 
-Wrap the entire app_menu (OpenPencil submenu) in a compile-time conditional. On non-macOS platforms, the menu starts directly with File.
+Wrap the entire app_menu (PenBoard submenu) in a compile-time conditional. On non-macOS platforms, the menu starts directly with File.
 
 **Alternative considered:** Runtime detection via `std::env::consts::OS` — rejected because menu construction happens at build time with Tauri's type system, and conditional compilation is the idiomatic Rust/Tauri pattern used by other projects (museeks, gitbutler).
 

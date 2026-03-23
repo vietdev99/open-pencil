@@ -20,9 +20,9 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 
 ### Screen Connections
 
-- [ ] **CONN-01**: User can create/edit/delete connections between frames via property panel
-- [ ] **CONN-02**: Canvas displays connection badges on connected frames
-- [ ] **CONN-03**: Connection highlight mode dims non-connected elements and shows navigation indicators
+- [x] **CONN-01**: User can create/edit/delete connections between frames via property panel
+- [x] **CONN-02**: Canvas displays connection badges on connected frames
+- [x] **CONN-03**: Connection highlight mode dims non-connected elements and shows navigation indicators
 - [ ] **CONN-04**: Navigate modal displays all connections from/to current page
 
 ### Data Entities + ERD
@@ -118,9 +118,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FORK-02 | Phase 10 | Complete |
 | FORK-03 | Phase 10 | Complete |
 | FORK-04 | Phase 10 | Complete |
-| CONN-01 | Phase 12 | Pending |
-| CONN-02 | Phase 12 | Pending |
-| CONN-03 | Phase 12 | Pending |
+| CONN-01 | Phase 12 | Complete |
+| CONN-02 | Phase 12 | Complete |
+| CONN-03 | Phase 12 | Complete |
 | CONN-04 | Phase 12 | Pending |
 | ENT-01 | Phase 13 | Pending |
 | ENT-02 | Phase 13 | Pending |

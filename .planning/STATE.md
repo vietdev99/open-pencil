@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
-status: unknown
-stopped_at: Completed 11-02-PLAN.md
-last_updated: "2026-03-23T16:40:56.645Z"
+status: executing
+stopped_at: Completed 12-01-PLAN.md
+last_updated: "2026-03-23T16:58:16Z"
 progress:
   total_phases: 10
   completed_phases: 2
-  total_plans: 6
-  completed_plans: 6
+  total_plans: 9
+  completed_plans: 7
 ---
 
 # Project State: PenBoard
@@ -20,15 +20,15 @@ progress:
 
 ## Current Position
 
-Phase: 11 (context-annotations) — COMPLETE
-Plan: 2 of 2 (DONE)
+Phase: 12 (screen-connections) — EXECUTING
+Plan: 2 of 3
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-03-23)
 
 **Core value:** Visual design canvas + storyboard intelligence with data-driven design
-**Current focus:** Phase 11 — context-annotations
+**Current focus:** Phase 12 — screen-connections
 
 ## Performance Metrics
 
@@ -58,6 +58,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 *v2.0 metrics tracked from Phase 10 onward*
 | Phase 11-context-annotations P01 | 8min | 2 tasks | 9 files |
 | Phase 11-context-annotations P02 | 4min | 2 tasks | 4 files |
+| Phase 12-screen-connections P01 | 7min | 2 tasks | 7 files |
 
 ## Milestone History
 
@@ -87,6 +88,9 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 11-context-annotations]: Added @penboard/penboard workspace dependency + tsconfig path alias for src/ imports
 - [Phase 11-context-annotations]: Used ToolLoopAgent prepareCall instructions field to dynamically inject context into system prompt per chat call
 - [Phase 11-context-annotations]: Context block appended to end of system prompt to preserve Anthropic cache hit for static prefix
+- [Phase 12-screen-connections]: Aspect-ratio-normalized edge heuristic for findClosestEdge
+- [Phase 12-screen-connections]: WeakMap<EditorStore, PenBoardMetadataStore> singleton for useConnections composable
+- [Phase 12-screen-connections]: 60% edge spread zone + max(40, 40%) control point offset for bezier curvature
 
 ### Pending Todos
 
@@ -100,6 +104,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T16:36:23.330Z
-Stopped at: Completed 11-02-PLAN.md
-Resume: Phase 10 complete. Next: Phase 11+ (to be planned)
+Last session: 2026-03-23T16:58:16Z
+Stopped at: Completed 12-01-PLAN.md
+Resume: Phase 12 Plan 01 complete. Next: 12-02-PLAN.md (property panel UI)

@@ -108,7 +108,7 @@ Plans:
   3. Activating highlight mode dims unconnected elements and shows navigation arrows between connected frames
   4. Navigate modal lists all incoming and outgoing connections for the current page with click-to-jump
 
-**Plans:** 3 plans
+**Plans:** 1/3 plans executed
 
 Plans:
 - [ ] 12-01-PLAN.md — Connection geometry math (TDD) + useConnections composable + CanvasKit drawing functions
@@ -240,7 +240,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 9.1 PenBoard Workspace | v1.1 | 2/2 | Complete | 2026-03-23 |
 | 10. Foundation | 4/4 | Complete    | 2026-03-23 | - |
 | 11. Context Annotations | 2/2 | Complete    | 2026-03-23 | - |
-| 12. Screen Connections | v2.0 | 0/3 | Planned | - |
+| 12. Screen Connections | 1/3 | In Progress|  | - |
 | 13. Data Entities & ERD | v2.0 | 0/0 | Not started | - |
 | 14. Data Binding | v2.0 | 0/0 | Not started | - |
 | 15. Component Arguments | v2.0 | 0/0 | Not started | - |

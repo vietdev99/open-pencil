@@ -219,6 +219,7 @@ export function createEditorStore() {
     highlightedFlow: null as string[] | null,
     showDataPanel: false,
     showWorkflowPanel: false,
+    activeTopTab: 'canvas' as 'canvas' | 'flow',
     dragConnectState: null as DragConnectState | null
   })
 
@@ -2386,6 +2387,9 @@ export function createEditorStore() {
     },
     get textEditor() {
       return _textEditor
+    },
+    get documentFilePath() {
+      return filePath
     },
     undo,
     state,

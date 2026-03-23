@@ -14,8 +14,11 @@ import { createDemoShapes } from '@/demo'
 import { useEditorStore } from '@/stores/editor'
 import { createTab, activeTab, getActiveStore } from '@/stores/tabs'
 
+import { getOrCreateMetadataStore } from '@/composables/use-connections'
+
 import CollabPanel from '@/components/CollabPanel.vue'
 import EditorCanvas from '@/components/EditorCanvas.vue'
+import FlowTab from '@/components/FlowTab.vue'
 import LayersPanel from '@/components/LayersPanel.vue'
 import MobileDrawer from '@/components/MobileDrawer.vue'
 import MobileHud from '@/components/MobileHud.vue'
@@ -64,6 +67,10 @@ if (route.meta.demo && !('test' in params)) {
 }
 
 useHead({ title: route.meta.demo ? 'Demo' : undefined })
+
+const metadataStore = getOrCreateMetadataStore(store)
+const hasWorkspace = computed(() => !!metadataStore.getWorkspace())
+const isFlowTab = computed(() => store.state.activeTopTab === 'flow')
 </script>
 
 <template>
@@ -89,8 +96,34 @@ useHead({ title: route.meta.demo ? 'Demo' : undefined })
         <div class="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2" />
       </SplitterResizeHandle>
       <SplitterPanel :default-size="64" :min-size="30" class="flex flex-col">
+        <!-- Canvas/Flow tab switcher (only when workspace is configured) -->
+        <div
+          v-if="hasWorkspace"
+          class="flex h-6 shrink-0 items-center gap-px border-b border-border bg-[#1e1e1e] px-1"
+        >
+          <button
+            class="rounded px-2 py-0.5 text-[10px] font-medium transition-colors"
+            :class="!isFlowTab ? 'bg-panel text-surface' : 'text-muted hover:text-surface'"
+            @click="store.state.activeTopTab = 'canvas'"
+          >
+            Canvas
+          </button>
+          <button
+            class="rounded px-2 py-0.5 text-[10px] font-medium transition-colors"
+            :class="isFlowTab ? 'bg-panel text-surface' : 'text-muted hover:text-surface'"
+            @click="store.state.activeTopTab = 'flow'"
+          >
+            Flow
+          </button>
+        </div>
+
+        <!-- Flow tab content -->
+        <template v-if="isFlowTab">
+          <FlowTab />
+        </template>
+
         <!-- When workflow panel is visible: vertical split -->
-        <template v-if="store.state.showWorkflowPanel">
+        <template v-else-if="store.state.showWorkflowPanel">
           <SplitterGroup direction="vertical" class="flex-1" auto-save-id="editor-vertical">
             <SplitterPanel :default-size="70" :min-size="30" class="flex">
               <div class="relative flex min-w-0 flex-1">

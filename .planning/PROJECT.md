@@ -117,8 +117,18 @@ Previous OpenBoard (Vite React + Express + Prisma) abandoned in favor of this fo
 **Key risks:**
 - 512 upstream commits to integrate (v0.4.1 → v1.0)
 - Framework rewrite (React → Vue) for all 9 extensions
-- @open-pencil/core API differences from custom SkiaEngine
+- ~~@open-pencil/core API differences from custom SkiaEngine~~ Resolved: Hybrid A+B approach (pluginData + sidecar)
 - Tauri 2 IPC model differs from Electron
+
+**Phase 10 Foundation complete (2026-03-23):**
+
+- PenBoard-v2 repo at `D:\Workspace\Messi\Code\PenBoard-v2` (fork of upstream v0.10.0)
+- Architecture: Hybrid A+B — pluginData (Kiwi field 204) for per-node data, penboard.json sidecar for document-level data
+- @penboard/penboard package with 11 types, 42 unit tests
+- .pb JSON importer with format auto-detection
+- Tauri capabilities configured (fs, dialog, opener, webview, shell)
+- MCP sidecar PoC confirmed (bun build --compile)
+- FORK-01, FORK-02, FORK-03, FORK-04 validated
 
 ## Future Ideas (Deferred)
 
@@ -130,4 +140,4 @@ Previous OpenBoard (Vite React + Express + Prisma) abandoned in favor of this fo
 - Custom PenBoard logo
 
 ---
-*Last updated: 2026-03-23 after starting milestone v2.0 Upstream Alignment*
+*Last updated: 2026-03-23 after Phase 10 Foundation completion*

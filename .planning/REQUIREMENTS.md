@@ -74,8 +74,8 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 
 ### Storyboard UI Polish
 
-- [ ] **UI-01**: Page tabs show type icons (screen/erd/component)
-- [ ] **UI-02**: Canvas context menu includes PenBoard-specific actions (connect, bind data, set context)
+- [x] **UI-01**: Page tabs show type icons (screen/erd/component)
+- [x] **UI-02**: Canvas context menu includes PenBoard-specific actions (connect, bind data, set context)
 - [ ] **UI-03**: Cross-platform E2E tests for all 9 extension categories
 
 ## Future Requirements
@@ -148,8 +148,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ARG-01 | Phase 15 | Complete |
 | ARG-02 | Phase 15 | Complete |
 | ARG-03 | Phase 15 | Complete |
-| UI-01 | Phase 19 | Pending |
-| UI-02 | Phase 19 | Pending |
+| UI-01 | Phase 19 | Complete |
+| UI-02 | Phase 19 | Complete |
 | UI-03 | Phase 19 | Pending |
 
 **Coverage:**

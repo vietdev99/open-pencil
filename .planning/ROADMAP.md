@@ -147,7 +147,12 @@ Plans:
   3. User can map specific entity fields to component slots via a field mapping UI
   4. Deleting an entity cascades cleanup of all data bindings referencing it (no dangling bindings)
 
-**Plans**: TBD
+**Plans:** 3 plans
+
+Plans:
+- [ ] 14-01-PLAN.md — Pure resolve function + binding utilities + useDataBinding composable (TDD)
+- [ ] 14-02-PLAN.md — DataBindingSection.vue + DataSourcePickerModal.vue + DesignPanel wiring
+- [ ] 14-03-PLAN.md — Canvas rendering integration via RenderOverlays text overrides
 
 ### Phase 15: Component Arguments
 
@@ -247,7 +252,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 11. Context Annotations | 2/2 | Complete    | 2026-03-23 | - |
 | 12. Screen Connections | 3/3 | Complete    | 2026-03-23 | - |
 | 13. Data Entities & ERD | 3/3 | Complete    | 2026-03-23 | - |
-| 14. Data Binding | v2.0 | 0/0 | Not started | - |
+| 14. Data Binding | v2.0 | 0/3 | Planned | - |
 | 15. Component Arguments | v2.0 | 0/0 | Not started | - |
 | 16. Interactive Preview | v2.0 | 0/0 | Not started | - |
 | 17. Workflow Visualization | v2.0 | 0/0 | Not started | - |

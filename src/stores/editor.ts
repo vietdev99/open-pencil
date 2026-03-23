@@ -204,7 +204,10 @@ export function createEditorStore() {
     actionToast: null as string | null,
     mobileDrawerSnap: 'closed' as 'closed' | 'half' | 'full',
     clipboardHtml: '',
-    autosaveEnabled: false
+    autosaveEnabled: false,
+    showConnections: false,
+    hoveredConnectionId: null as string | null,
+    highlightedFlow: null as string[] | null
   })
 
   const AUTOSAVE_DELAY = 3000

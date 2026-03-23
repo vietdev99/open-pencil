@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 import { useEditorStore } from '@/stores/editor'
 
 import VariablesDialog from './VariablesDialog.vue'
+import ConnectionSection from './properties/ConnectionSection.vue'
 import AppearanceSection from './properties/AppearanceSection.vue'
 import EffectsSection from './properties/EffectsSection.vue'
 import ExportSection from './properties/ExportSection.vue'
@@ -86,6 +87,7 @@ const isComponentType = computed(() => {
 
     <PositionSection />
     <LayoutSection />
+    <ConnectionSection />
     <AppearanceSection />
     <TypographySection v-if="node.type === 'TEXT'" />
     <FillSection />

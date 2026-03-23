@@ -35,3 +35,7 @@ export type {
 export { generatePreviewHTML, generatePageHTML } from './preview/preview-html-generator'
 export { resolvePageForPreview } from './preview/preview-data-resolver'
 export type { ResolvedNode, ResolvedPage } from './preview/preview-data-resolver'
+export { buildWorkflowGraph, filterGraphByFocus } from './workflow/graph-builder'
+export type { WorkflowGraph, WorkflowNode, WorkflowEdge } from './workflow/graph-builder'
+export { generateMermaid } from './workflow/mermaid-generator'
+export { exportMermaid, exportSVG, exportPNG } from './workflow/workflow-export'

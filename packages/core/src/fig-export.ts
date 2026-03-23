@@ -248,7 +248,7 @@ export async function exportFigFile(
     )
   }
 
-  return compressFigData(schemaDeflated, kiwiData, thumbnailPng, metaJson, imageEntries)
+  return compressFigData(schemaDeflated, kiwiData, thumbnailPng, metaJson, imageEntries, graph.sidecarJson.size > 0 ? graph.sidecarJson : undefined)
 }
 
 export function compressFigDataSync(
@@ -256,7 +256,8 @@ export function compressFigDataSync(
   kiwiData: Uint8Array,
   thumbnailPng: Uint8Array,
   metaJson: string,
-  imageEntries: Array<{ name: string; data: Uint8Array }>
+  imageEntries: Array<{ name: string; data: Uint8Array }>,
+  sidecarJson?: Map<string, unknown>
 ): Uint8Array {
   const canvasData = buildFigKiwi(schemaDeflated, kiwiData)
   const zipEntries: Zippable = {
@@ -266,6 +267,11 @@ export function compressFigDataSync(
   }
   for (const entry of imageEntries) {
     zipEntries[entry.name] = [entry.data, { level: 0 }]
+  }
+  if (sidecarJson) {
+    for (const [name, value] of sidecarJson) {
+      zipEntries[name] = new TextEncoder().encode(JSON.stringify(value))
+    }
   }
   return zipSync(zipEntries)
 }
@@ -317,10 +323,11 @@ export function compressFigData(
   kiwiData: Uint8Array,
   thumbnailPng: Uint8Array,
   metaJson: string,
-  imageEntries: Array<{ name: string; data: Uint8Array }>
+  imageEntries: Array<{ name: string; data: Uint8Array }>,
+  sidecarJson?: Map<string, unknown>
 ): Promise<Uint8Array> {
-  if (canUseWorker()) {
+  if (canUseWorker() && !sidecarJson) {
     return compressViaWorker(schemaDeflated, kiwiData, thumbnailPng, metaJson, imageEntries)
   }
-  return Promise.resolve(compressFigDataSync(schemaDeflated, kiwiData, thumbnailPng, metaJson, imageEntries))
+  return Promise.resolve(compressFigDataSync(schemaDeflated, kiwiData, thumbnailPng, metaJson, imageEntries, sidecarJson))
 }

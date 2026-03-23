@@ -481,6 +481,8 @@ export class SceneGraph {
   variables = new Map<string, Variable>()
   variableCollections = new Map<string, VariableCollection>()
   activeMode = new Map<string, string>()
+  /** Sidecar JSON blobs from the ZIP archive (e.g. "penboard.json" -> parsed object) */
+  sidecarJson = new Map<string, unknown>()
   rootId: string
   readonly emitter: Emitter<SceneGraphEvents> = createNanoEvents()
   private absPosCache = new Map<string, Vector>()

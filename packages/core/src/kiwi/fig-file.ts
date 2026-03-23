@@ -50,7 +50,8 @@ function parseFigFileSync(buffer: ArrayBuffer): SceneGraph {
     filter: (file) =>
       file.name === 'canvas.fig' ||
       file.name === 'canvas' ||
-      (file.name.startsWith('images/') && file.name !== 'images/'),
+      (file.name.startsWith('images/') && file.name !== 'images/') ||
+      (file.name.endsWith('.json') && file.name !== 'meta.json'),
   })
   const entries = Object.keys(zip)
 
@@ -95,13 +96,23 @@ function parseFigFileSync(buffer: ArrayBuffer): SceneGraph {
   )
 
   const images = new Map<string, Uint8Array>()
+  const sidecarJson = new Map<string, unknown>()
   for (const name of entries) {
     if (name.startsWith('images/') && name !== 'images/') {
       images.set(name.replace('images/', ''), zip[name])
+    } else if (name.endsWith('.json') && name !== 'meta.json' && name !== 'canvas.fig') {
+      try {
+        const text = new TextDecoder().decode(zip[name])
+        sidecarJson.set(name, JSON.parse(text))
+      } catch { /* skip malformed sidecar JSON */ }
     }
   }
 
-  return importNodeChanges(nodeChanges, blobs, images)
+  const graph = importNodeChanges(nodeChanges, blobs, images)
+  for (const [key, value] of sidecarJson) {
+    graph.sidecarJson.set(key, value)
+  }
+  return graph
 }
 
 function parseViaWorker(buffer: ArrayBuffer): Promise<SceneGraph> {

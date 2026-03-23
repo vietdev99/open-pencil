@@ -16,6 +16,7 @@ import {
   resolveToTree
 } from '@penboard/core'
 
+import { registerPenBoardTools } from './penboard-tools.js'
 import { registerWorkspaceTools } from './workspace-tools.js'
 
 import type { ParamDef, ParamType } from '@penboard/core'
@@ -280,6 +281,9 @@ export function startServer(options: ServerOptions = {}) {
       },
       async () => ok({ prompt: CODEGEN_PROMPT })
     )
+
+    // PenBoard domain tools: entities, connections, bindings, context, preview, workflow
+    registerPenBoardTools(register, sendToBrowser)
 
     // Workspace tools: flow/doc filesystem operations via .penboard/ directory
     registerWorkspaceTools(register, sendToBrowser)

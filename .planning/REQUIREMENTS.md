@@ -46,9 +46,9 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 
 ### Interactive HTML Preview
 
-- [ ] **PREV-01**: User can preview current frame as interactive HTML in Tauri WebviewWindow
-- [ ] **PREV-02**: Clicking connected elements navigates to target screen in preview
-- [ ] **PREV-03**: Preview renders live sample data from bound entities
+- [x] **PREV-01**: User can preview current frame as interactive HTML in Tauri WebviewWindow
+- [x] **PREV-02**: Clicking connected elements navigates to target screen in preview
+- [x] **PREV-03**: Preview renders live sample data from bound entities
 - [ ] **PREV-04**: Preview runs isolated in Tauri window with no access to main app state
 
 ### Workflow Visualization
@@ -132,9 +132,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CTX-01 | Phase 11 | Complete |
 | CTX-02 | Phase 11 | Complete |
 | CTX-03 | Phase 11 | Complete |
-| PREV-01 | Phase 16 | Pending |
-| PREV-02 | Phase 16 | Pending |
-| PREV-03 | Phase 16 | Pending |
+| PREV-01 | Phase 16 | Complete |
+| PREV-02 | Phase 16 | Complete |
+| PREV-03 | Phase 16 | Complete |
 | PREV-04 | Phase 16 | Pending |
 | WF-01 | Phase 17 | Pending |
 | WF-02 | Phase 17 | Pending |

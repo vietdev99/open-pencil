@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
 status: unknown
-stopped_at: Completed 15-03-PLAN.md
-last_updated: "2026-03-23T19:12:10.398Z"
+stopped_at: Completed 16-01-PLAN.md
+last_updated: "2026-03-23T19:35:19.492Z"
 progress:
   total_phases: 10
   completed_phases: 6
-  total_plans: 18
-  completed_plans: 18
+  total_plans: 20
+  completed_plans: 19
 ---
 
 # Project State: PenBoard
@@ -20,15 +20,15 @@ progress:
 
 ## Current Position
 
-Phase: 15 (component-arguments) — COMPLETE
-Plan: 3 of 3 (all complete)
+Phase: 16 (interactive-preview) — EXECUTING
+Plan: 2 of 2
 
 ## Project Reference
 
 See: .planning/PROJECT.md (updated 2026-03-23)
 
 **Core value:** Visual design canvas + storyboard intelligence with data-driven design
-**Current focus:** Phase 15 — component-arguments
+**Current focus:** Phase 16 — interactive-preview
 
 ## Performance Metrics
 
@@ -70,6 +70,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 | Phase 15-component-arguments P01 | 6min | 2 tasks | 5 files |
 | Phase 15-component-arguments P02 | 4min | 2 tasks | 3 files |
 | Phase 15-component-arguments P03 | 8min | 2 tasks | 4 files |
+| Phase 16-interactive-preview P01 | 10min | 2 tasks | 6 files |
 
 ## Milestone History
 
@@ -118,6 +119,9 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 15-component-arguments]: Argument sections placed after component actions, before PositionSection in DesignPanel
 - [Phase 15-component-arguments]: Fill overrides applied via effectiveFills pattern in renderShapeUncached to avoid per-frame node cloning
 - [Phase 15-component-arguments]: Argument text overrides merged into dataBindingOverrides map (argument wins) reusing existing renderer text path
+- [Phase 16-interactive-preview]: ResolvedNode as v1.1-compatible intermediate shape for near-1:1 HTML generator port from v1.1
+- [Phase 16-interactive-preview]: Skip icon font resolution in v2.0 preview (no lookupIconByName upstream), render as placeholder divs
+- [Phase 16-interactive-preview]: CSP tightened: removed connect-src self since v2.0 uses Tauri IPC not SSE
 
 ### Pending Todos
 
@@ -131,6 +135,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T19:07:09.734Z
-Stopped at: Completed 15-03-PLAN.md
+Last session: 2026-03-23T19:35:19.489Z
+Stopped at: Completed 16-01-PLAN.md
 Resume: Phase 14 complete (all 3 plans). Data binding end-to-end: resolve + UI + canvas rendering. Ready for Phase 15 (component arguments).

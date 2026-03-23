@@ -6,6 +6,7 @@ import { useEditorStore } from '@/stores/editor'
 import DataPanel from './DataPanel.vue'
 import VariablesDialog from './VariablesDialog.vue'
 import ConnectionSection from './properties/ConnectionSection.vue'
+import DataBindingSection from './properties/DataBindingSection.vue'
 import AppearanceSection from './properties/AppearanceSection.vue'
 import EffectsSection from './properties/EffectsSection.vue'
 import ExportSection from './properties/ExportSection.vue'
@@ -89,6 +90,7 @@ const isComponentType = computed(() => {
     <PositionSection />
     <LayoutSection />
     <ConnectionSection />
+    <DataBindingSection />
     <AppearanceSection />
     <TypographySection v-if="node.type === 'TEXT'" />
     <FillSection />

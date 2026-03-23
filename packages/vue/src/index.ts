@@ -1,4 +1,10 @@
-export type { Editor, EditorState, EditorOptions, Tool, EditorToolDef } from '@open-pencil/core/editor'
+export type {
+  Editor,
+  EditorState,
+  EditorOptions,
+  Tool,
+  EditorToolDef
+} from '@open-pencil/core/editor'
 export { createEditor, EDITOR_TOOLS, TOOL_SHORTCUTS } from '@open-pencil/core/editor'
 
 export { provideEditor, useEditor, EDITOR_KEY } from './shared/editorContext'
@@ -39,6 +45,7 @@ export { usePageList } from './shared/usePageList'
 export { useFontPicker } from './shared/useFontPicker'
 
 export * from './Canvas'
+export * from './FontPicker'
 export * from './GradientEditor'
 export * from './LayerTree'
 export * from './PropertyList'

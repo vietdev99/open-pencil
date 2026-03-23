@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 
 import { useEditorStore } from '@/stores/editor'
 
+import DataPanel from './DataPanel.vue'
 import VariablesDialog from './VariablesDialog.vue'
 import ConnectionSection from './properties/ConnectionSection.vue'
 import AppearanceSection from './properties/AppearanceSection.vue'
@@ -104,7 +105,23 @@ const isComponentType = computed(() => {
   >
     <PageSection />
     <VariablesSection @open-dialog="variablesOpen = true" />
+
+    <!-- Data Entities section -->
+    <div data-test-id="data-entities-section" class="border-b border-border px-3 py-2">
+      <div class="flex items-center justify-between">
+        <label class="text-[11px] font-medium text-surface">Data Entities</label>
+        <button
+          data-test-id="data-entities-section-open"
+          class="flex size-5 cursor-pointer items-center justify-center rounded border-none bg-transparent text-muted hover:bg-hover hover:text-surface"
+          title="Open data entities"
+          @click="store.state.showDataPanel = true"
+        >
+          <icon-lucide-database class="size-3.5" />
+        </button>
+      </div>
+    </div>
   </div>
 
   <VariablesDialog v-model:open="variablesOpen" />
+  <DataPanel v-model:open="store.state.showDataPanel" />
 </template>

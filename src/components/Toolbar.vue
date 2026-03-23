@@ -23,6 +23,7 @@ import IconArrowDownToLine from '~icons/lucide/arrow-down-to-line'
 import IconGroup from '~icons/lucide/group'
 import IconUngroup from '~icons/lucide/ungroup'
 import IconLock from '~icons/lucide/lock'
+import IconDatabase from '~icons/lucide/database'
 import IconWaypoints from '~icons/lucide/waypoints'
 
 import { menuContent, menuItem } from '@/components/ui/menu'
@@ -230,6 +231,20 @@ function goNext() {
         @click="store.state.showConnections = !store.state.showConnections; store.state.highlightedFlow = null; store.requestRender()"
       >
         <IconWaypoints class="size-4" />
+      </button>
+
+      <button
+        data-test-id="toolbar-data-panel"
+        class="flex size-8 cursor-pointer items-center justify-center rounded-lg border-none transition-colors"
+        :class="
+          store.state.showDataPanel
+            ? 'bg-blue-500/20 text-blue-400'
+            : 'bg-transparent text-muted hover:bg-hover hover:text-surface'
+        "
+        title="Data Entities (Ctrl+Shift+D)"
+        @click="store.toggleDataPanel()"
+      >
+        <IconDatabase class="size-4" />
       </button>
     </div>
   </div>

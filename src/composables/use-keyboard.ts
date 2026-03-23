@@ -15,7 +15,7 @@ function isEditing(e: Event) {
 }
 
 const PREVENT_MOD_ALT = new Set(['KeyK', 'KeyB'])
-const PREVENT_MOD_SHIFT = new Set(['KeyK', 'KeyH', 'KeyL', 'KeyE', 'KeyS', 'KeyG', 'KeyZ'])
+const PREVENT_MOD_SHIFT = new Set(['KeyD', 'KeyK', 'KeyH', 'KeyL', 'KeyE', 'KeyS', 'KeyG', 'KeyZ'])
 const PREVENT_MOD_ONLY = new Set([
   'Backslash',
   'KeyJ',
@@ -133,6 +133,7 @@ export function useKeyboard() {
   })
   whenever(mod('shift+keys'), () => store.saveFigFileAs())
   whenever(mod('shift+keyg'), () => store.ungroupSelected())
+  whenever(mod('shift+keyd'), () => store.toggleDataPanel())
   whenever(mod('shift+keyz'), () => store.redoAction())
 
   // --- Mod + Key ---

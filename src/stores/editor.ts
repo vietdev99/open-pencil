@@ -207,7 +207,8 @@ export function createEditorStore() {
     autosaveEnabled: false,
     showConnections: false,
     hoveredConnectionId: null as string | null,
-    highlightedFlow: null as string[] | null
+    highlightedFlow: null as string[] | null,
+    showDataPanel: false
   })
 
   const AUTOSAVE_DELAY = 3000
@@ -258,6 +259,10 @@ export function createEditorStore() {
 
   function requestRepaint() {
     state.renderVersion++
+  }
+
+  function toggleDataPanel() {
+    state.showDataPanel = !state.showDataPanel
   }
 
   let flashRafId = 0
@@ -2370,6 +2375,7 @@ export function createEditorStore() {
     layerTree,
     requestRender,
     requestRepaint,
+    toggleDataPanel,
     flashNodes,
     aiMarkActive,
     aiMarkDone,

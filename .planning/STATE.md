@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
 status: unknown
-stopped_at: Completed 18-01-PLAN.md
-last_updated: "2026-03-23T20:47:37.334Z"
+stopped_at: Completed 18-02-PLAN.md
+last_updated: "2026-03-23T20:51:01.908Z"
 progress:
   total_phases: 10
   completed_phases: 8
   total_plans: 25
-  completed_plans: 23
+  completed_plans: 24
 ---
 
 # Project State: PenBoard
@@ -21,7 +21,7 @@ progress:
 ## Current Position
 
 Phase: 18 (mcp-extensions) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 
 ## Project Reference
 
@@ -75,6 +75,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 | Phase 17-workflow-visualization P01 | 5min | 2 tasks | 6 files |
 | Phase 17-workflow-visualization P02 | 6min | 2 tasks | 6 files |
 | Phase 18-mcp-extensions P01 | 7min | 2 tasks | 4 files |
+| Phase 18-mcp-extensions P02 | 10min | 2 tasks | 6 files |
 
 ## Milestone History
 
@@ -135,6 +136,8 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 17-workflow-visualization]: Conditional vertical SplitterGroup wrapping center panel based on showWorkflowPanel state
 - [Phase 18-mcp-extensions]: SVG workflow export returns mermaid text with note instead of server-side DOM rendering
 - [Phase 18-mcp-extensions]: PenBoard tools registered before workspace tools in MCP session creation order
+- [Phase 18-mcp-extensions]: Workspace tools use node:fs/promises for server-side filesystem ops, workspace path resolved via browser RPC
+- [Phase 18-mcp-extensions]: FlowTab uses Tauri fs plugin for reading .penboard/flows/, resolves workspace path via documentFilePath + metadata store
 
 ### Pending Todos
 
@@ -148,6 +151,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T20:47:37.331Z
-Stopped at: Completed 18-01-PLAN.md
+Last session: 2026-03-23T20:51:01.906Z
+Stopped at: Completed 18-02-PLAN.md
 Resume: Phase 17 complete. All workflow visualization plans done. Graph builder, mermaid generator, export utils, reactive composable, and full WorkflowPanel UI integrated into editor layout.

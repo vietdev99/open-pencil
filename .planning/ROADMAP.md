@@ -186,7 +186,11 @@ Plans:
   3. Preview renders live sample data from bound entities (tables show entity rows, dropdowns show options)
   4. Preview window runs isolated -- no access to main app state or file system (Tauri security model)
 
-**Plans**: TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 16-01-PLAN.md — Pure preview HTML generator + data resolver + navigation + toolbar (packages/penboard)
+- [ ] 16-02-PLAN.md — usePreview composable + Tauri WebviewWindow + TabBar button + hot reload
 
 ### Phase 17: Workflow Visualization
 
@@ -259,7 +263,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 13. Data Entities & ERD | 3/3 | Complete    | 2026-03-23 | - |
 | 14. Data Binding | 3/3 | Complete    | 2026-03-23 | - |
 | 15. Component Arguments | 3/3 | Complete    | 2026-03-23 | - |
-| 16. Interactive Preview | v2.0 | 0/0 | Not started | - |
+| 16. Interactive Preview | v2.0 | 0/2 | Not started | - |
 | 17. Workflow Visualization | v2.0 | 0/0 | Not started | - |
 | 18. MCP Extensions | v2.0 | 0/0 | Not started | - |
 | 19. Storyboard UI Polish | v2.0 | 0/0 | Not started | - |

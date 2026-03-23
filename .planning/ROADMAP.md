@@ -49,7 +49,7 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
 - [x] **Phase 13: Data Entities & ERD** - Entity management, ERD page rendering, entity events (completed 2026-03-23)
 - [x] **Phase 14: Data Binding** - Entity-to-component binding, sample data rendering, field mapping, cascade cleanup (completed 2026-03-23)
 - [x] **Phase 15: Component Arguments** - 5 argument types, drag-connect binding, resolution pipeline (completed 2026-03-23)
-- [ ] **Phase 16: Interactive Preview** - Tauri WebviewWindow preview with navigation and live data
+- [x] **Phase 16: Interactive Preview** - Tauri WebviewWindow preview with navigation and live data (completed 2026-03-23)
 - [ ] **Phase 17: Workflow Visualization** - Auto-generated Mermaid diagrams from connections and entities
 - [ ] **Phase 18: MCP Extensions** - All MCP tools + standalone sidecar binary for external agents
 - [ ] **Phase 19: Storyboard UI Polish** - Page tab icons, context menu extensions, cross-platform E2E tests
@@ -186,11 +186,11 @@ Plans:
   3. Preview renders live sample data from bound entities (tables show entity rows, dropdowns show options)
   4. Preview window runs isolated -- no access to main app state or file system (Tauri security model)
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
-- [ ] 16-01-PLAN.md — Pure preview HTML generator + data resolver + navigation + toolbar (packages/penboard)
-- [ ] 16-02-PLAN.md — usePreview composable + Tauri WebviewWindow + TabBar button + hot reload
+- [x] 16-01-PLAN.md — Pure preview HTML generator + data resolver + navigation + toolbar (packages/penboard)
+- [x] 16-02-PLAN.md — usePreview composable + Tauri WebviewWindow + TabBar button + hot reload
 
 ### Phase 17: Workflow Visualization
 
@@ -263,7 +263,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 13. Data Entities & ERD | 3/3 | Complete    | 2026-03-23 | - |
 | 14. Data Binding | 3/3 | Complete    | 2026-03-23 | - |
 | 15. Component Arguments | 3/3 | Complete    | 2026-03-23 | - |
-| 16. Interactive Preview | 1/2 | In Progress|  | - |
+| 16. Interactive Preview | 2/2 | Complete   | 2026-03-23 | - |
 | 17. Workflow Visualization | v2.0 | 0/0 | Not started | - |
 | 18. MCP Extensions | v2.0 | 0/0 | Not started | - |
 | 19. Storyboard UI Polish | v2.0 | 0/0 | Not started | - |

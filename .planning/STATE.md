@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
-status: unknown
-stopped_at: Completed 16-01-PLAN.md
-last_updated: "2026-03-23T19:35:19.492Z"
+status: phase-complete
+stopped_at: Completed 16-02-PLAN.md
+last_updated: "2026-03-23T19:45:30.000Z"
 progress:
   total_phases: 10
-  completed_phases: 6
+  completed_phases: 7
   total_plans: 20
-  completed_plans: 19
+  completed_plans: 20
 ---
 
 # Project State: PenBoard
@@ -20,8 +20,8 @@ progress:
 
 ## Current Position
 
-Phase: 16 (interactive-preview) — EXECUTING
-Plan: 2 of 2
+Phase: 16 (interactive-preview) — COMPLETE
+Plan: 2 of 2 (all complete)
 
 ## Project Reference
 
@@ -71,6 +71,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 | Phase 15-component-arguments P02 | 4min | 2 tasks | 3 files |
 | Phase 15-component-arguments P03 | 8min | 2 tasks | 4 files |
 | Phase 16-interactive-preview P01 | 10min | 2 tasks | 6 files |
+| Phase 16-interactive-preview P02 | 9min | 2 tasks | 2 files |
 
 ## Milestone History
 
@@ -122,6 +123,9 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 16-interactive-preview]: ResolvedNode as v1.1-compatible intermediate shape for near-1:1 HTML generator port from v1.1
 - [Phase 16-interactive-preview]: Skip icon font resolution in v2.0 preview (no lookupIconByName upstream), render as placeholder divs
 - [Phase 16-interactive-preview]: CSP tightened: removed connect-src self since v2.0 uses Tauri IPC not SSE
+- [Phase 16-interactive-preview]: Temp file + convertFileSrc for WebviewWindow (no data URI cargo feature, no navigate/eval API)
+- [Phase 16-interactive-preview]: Fixed 'preview' label for WebviewWindow matching Tauri capabilities exact-match
+- [Phase 16-interactive-preview]: Close-reopen hot reload pattern (Tauri 2 WebviewWindow lacks navigate method)
 
 ### Pending Todos
 
@@ -135,6 +139,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T19:35:19.489Z
-Stopped at: Completed 16-01-PLAN.md
-Resume: Phase 14 complete (all 3 plans). Data binding end-to-end: resolve + UI + canvas rendering. Ready for Phase 15 (component arguments).
+Last session: 2026-03-23T19:45:30Z
+Stopped at: Completed 16-02-PLAN.md
+Resume: Phase 16 complete (all 2 plans). Interactive preview: HTML engine + Tauri WebviewWindow integration. Preview button in TabBar always visible.

@@ -41,7 +41,7 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 ### Context Annotations
 
 - [x] **CTX-01**: User can view/edit AI context textarea for any selected element in property panel
-- [ ] **CTX-02**: Context annotations injected into AI generation/chat prompts
+- [x] **CTX-02**: Context annotations injected into AI generation/chat prompts
 - [x] **CTX-03**: Context persists through undo/redo, copy/paste, save/reload
 
 ### Interactive HTML Preview
@@ -130,7 +130,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BIND-03 | Phase 14 | Pending |
 | BIND-04 | Phase 14 | Pending |
 | CTX-01 | Phase 11 | Complete |
-| CTX-02 | Phase 11 | Pending |
+| CTX-02 | Phase 11 | Complete |
 | CTX-03 | Phase 11 | Complete |
 | PREV-01 | Phase 16 | Pending |
 | PREV-02 | Phase 16 | Pending |

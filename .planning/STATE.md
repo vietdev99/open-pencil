@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
 status: unknown
-stopped_at: Completed 11-01-PLAN.md
-last_updated: "2026-03-23T16:29:33.772Z"
+stopped_at: Completed 11-02-PLAN.md
+last_updated: "2026-03-23T16:36:23.334Z"
 progress:
   total_phases: 10
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 6
-  completed_plans: 5
+  completed_plans: 6
 ---
 
 # Project State: PenBoard
@@ -20,8 +20,8 @@ progress:
 
 ## Current Position
 
-Phase: 11 (context-annotations) — EXECUTING
-Plan: 2 of 2
+Phase: 11 (context-annotations) — COMPLETE
+Plan: 2 of 2 (DONE)
 
 ## Project Reference
 
@@ -57,6 +57,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 
 *v2.0 metrics tracked from Phase 10 onward*
 | Phase 11-context-annotations P01 | 8min | 2 tasks | 9 files |
+| Phase 11-context-annotations P02 | 4min | 2 tasks | 4 files |
 
 ## Milestone History
 
@@ -84,6 +85,8 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 11-context-annotations]: Used generateText from ai SDK v6 for one-shot AI suggest instead of routing through chat flow
 - [Phase 11-context-annotations]: Exported createModel from useAIChat for standalone AI model creation
 - [Phase 11-context-annotations]: Added @penboard/penboard workspace dependency + tsconfig path alias for src/ imports
+- [Phase 11-context-annotations]: Used ToolLoopAgent prepareCall instructions field to dynamically inject context into system prompt per chat call
+- [Phase 11-context-annotations]: Context block appended to end of system prompt to preserve Anthropic cache hit for static prefix
 
 ### Pending Todos
 
@@ -97,6 +100,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T16:29:33.769Z
-Stopped at: Completed 11-01-PLAN.md
+Last session: 2026-03-23T16:36:23.330Z
+Stopped at: Completed 11-02-PLAN.md
 Resume: Phase 10 complete. Next: Phase 11+ (to be planned)

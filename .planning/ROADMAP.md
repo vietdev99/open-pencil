@@ -44,7 +44,7 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
 **Milestone Goal:** Re-align with upstream OpenPencil v1.0 by forking fresh (Vue 3 + Tauri 2 + @open-pencil/core) and porting all 9 PenBoard extension categories.
 
 - [x] **Phase 10: Foundation** - Fork upstream, re-brand, extend SceneGraph schema, .pb migration tool, Tauri capabilities (completed 2026-03-23)
-- [ ] **Phase 11: Context Annotations** - Per-element AI context as cheapest SceneGraph extension pattern validator
+- [x] **Phase 11: Context Annotations** - Per-element AI context as cheapest SceneGraph extension pattern validator (completed 2026-03-23)
 - [ ] **Phase 12: Screen Connections** - Connection CRUD, canvas badges, highlight mode, navigate modal
 - [ ] **Phase 13: Data Entities & ERD** - Entity management, ERD page rendering, entity events
 - [ ] **Phase 14: Data Binding** - Entity-to-component binding, sample data rendering, field mapping, cascade cleanup
@@ -89,7 +89,7 @@ Plans:
   2. Context notes are included in AI generation and chat prompts (observable in AI behavior)
   3. Context notes survive undo/redo, copy/paste, and file save/reload without loss
 
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 11-01-PLAN.md — Context composables + ContextTab.vue property panel UI + collect-context utility
@@ -239,7 +239,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 9. MCP Integration | v1.1 | 2/2 | Complete | 2026-03-20 |
 | 9.1 PenBoard Workspace | v1.1 | 2/2 | Complete | 2026-03-23 |
 | 10. Foundation | 4/4 | Complete    | 2026-03-23 | - |
-| 11. Context Annotations | 1/2 | In Progress|  | - |
+| 11. Context Annotations | 2/2 | Complete   | 2026-03-23 | - |
 | 12. Screen Connections | v2.0 | 0/3 | Planned | - |
 | 13. Data Entities & ERD | v2.0 | 0/0 | Not started | - |
 | 14. Data Binding | v2.0 | 0/0 | Not started | - |

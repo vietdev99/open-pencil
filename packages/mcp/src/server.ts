@@ -16,6 +16,8 @@ import {
   resolveToTree
 } from '@penboard/core'
 
+import { registerWorkspaceTools } from './workspace-tools.js'
+
 import type { ParamDef, ParamType } from '@penboard/core'
 
 const require = createRequire(import.meta.url)
@@ -278,6 +280,9 @@ export function startServer(options: ServerOptions = {}) {
       },
       async () => ok({ prompt: CODEGEN_PROMPT })
     )
+
+    // Workspace tools: flow/doc filesystem operations via .penboard/ directory
+    registerWorkspaceTools(register, sendToBrowser)
 
     const transport = new WebStandardStreamableHTTPServerTransport({
       sessionIdGenerator: () => id

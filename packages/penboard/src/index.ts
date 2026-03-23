@@ -12,6 +12,8 @@ export type { MetadataEventType, MetadataListener } from './metadata-store'
 export * from './connection-math'
 export { collectContext } from './context/collect-context'
 export type { ContextEntry } from './context/collect-context'
+export { resolveDataBinding } from './binding/resolve-data-binding'
+export { buildAutoFieldMappings, clearBindingsForEntity, countTextSlots } from './binding/binding-utils'
 export {
   detectFileFormat,
   importPbJson,

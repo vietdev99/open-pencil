@@ -8,8 +8,14 @@ requirements: [CTX-01, CTX-02, CTX-03]
 
 # Phase 11 — Context Annotations: Implementation Decisions
 
-> Port v1.1 Context & AI (Phase 6) behavior, adapted for Vue 3 + @penboard/core architecture.
+> Port v1.1 Context & AI (Phase 6) behavior exactly, adapted for Vue 3 + @penboard/core architecture.
 > v1.1 source: `.planning/phases/06-context-ai/06-CONTEXT.md`
+
+---
+
+## Overarching Decision: Port v1.1
+
+**All UX, behavior, and interaction patterns follow v1.1 PenBoard (Phase 6) exactly.** V1.1 context annotations are already working and tested. The task is a framework translation (React → Vue, Zustand → EditorStore, right-panel.tsx → Vue right panel), NOT a redesign.
 
 ---
 
@@ -18,140 +24,134 @@ requirements: [CTX-01, CTX-02, CTX-03]
 These are locked — do NOT re-ask:
 
 - **Storage mechanism**: pluginData (Kiwi field 204) via `getNodeData`/`setNodeData` helpers in `packages/penboard/src/plugin-data.ts`
-- **Type system**: `PenBoardNodeExtensions` in `packages/penboard/src/types/index.ts` — extend with `context?: string`
-- **Document-level metadata**: `PenBoardMetadataStore` in `packages/penboard/src/metadata-store.ts` — page context stored via sidecarJson
-- **Framework**: Vue 3 property panel (upstream OpenPencil)
-- **v1.1 reference**: `context?: string` on PenNode (line 96) and PenPage (line 45) in `src/types/pen.ts`
+- **Type system**: `PenBoardNodeExtensions` — extend with `context?: string`
+- **Page context**: pluginData on CANVAS SceneNode (simpler, gets undo/redo free)
+- **Framework**: Vue 3 + Reka UI + Tailwind design tokens
 
 ---
 
-## A. Context Textarea UX
+## A. Context UX (CTX-01)
 
-### Placement
+**Port from v1.1 Phase 6 Area A.** Key behaviors:
 
-- **Dedicated "AI Context" section at bottom of property panel**, collapsible
-- When nothing selected (click empty canvas), property panel shows **page properties** including page-level context textarea
-- Hidden when multiple nodes selected (multi-select)
-
-### Behavior
-
-| Property | Choice |
-|----------|--------|
-| Section name | "AI Context" |
-| Position | Bottom of property panel, after all other sections |
-| Collapsible | Yes, default collapsed |
-| Multi-select | Hidden — context is per-element, no batch editing |
-| Page-level context | Shown when no nodes selected (deselect all / click empty area) |
-| Format | Plain text, no character limit |
-| Auto-resize | Yes, textarea grows with content |
-| Placeholder | "Describe this element's purpose for AI..." (node) / "Describe this page's purpose for AI..." (page) |
+- **Dedicated "Context" tab** in right panel: Design | Navigate | **Context** | Code
+- **Always-visible textarea** (NOT collapsible) with markdown support
+- **Sub-tabs**: Edit | Preview — Edit shows textarea, Preview shows rendered markdown
+- **No character limit** — user has full freedom
+- **AI Suggest button** — sparkle/wand icon, calls AI with node properties (type, name, role, children, fill, size) to auto-suggest context. Uses lightweight model (haiku) for speed
+- **Multi-select behavior** — shows collapsed list, each element has its own expandable section with name + context textarea
+- **Empty state (no selection)** — shows **page context** (page-level context textarea)
+- **Plain text fallback** — markdown optional; plain text works fine for simple annotations
 
 ### Node scope
 
 - **All node types** support context: frame, rectangle, text, image, group, ref, path, ellipse, line, polygon
 - pluginData supports any node — no type filtering needed
 
+### v1.1 Reference Files
+
+- `src/components/panels/right-panel.tsx` — Tab system (Design | Navigate | Context | Code)
+- `src/stores/canvas-store.ts` — `RightPanelTab` type with 'context'
+- `src/components/panels/property-panel.tsx` — Section pattern
+
 ---
 
-## B. AI Prompt Injection
+## B. AI Injection Strategy (CTX-02)
 
-### Context collection strategy: Walk up hierarchy
+**Port from v1.1 Phase 6 Area B.** Key behaviors:
 
-When AI needs context (chat or design generation):
-1. Collect context from **selected node** (if any)
-2. Walk up to **parent frame**, collect its context (if any)
-3. Continue walking up through nested frames
-4. Collect **page context** from sidecarJson
+- **Inject scope**: selected elements + parent frames (walk up tree to collect ancestor context)
+- **Format in prompt**: inline with node info:
+  ```
+  Parent: Card "Product" — Context: Product display card
+  Selected: Button "Buy" — Context: Purchase action
+  ```
+- **Generation mode**: do NOT inject existing element contexts when generating new designs from scratch
+- **Modification mode**: inject selected element context + parent context when modifying existing designs
+- **AI Suggest**: call AI with node properties as prompt, return suggested context text. Use lightweight model (haiku)
 
-Skip nodes without context. Concatenate all found contexts.
-
-### Format in prompt
-
-Labeled block format with clear source attribution:
-
-```
-[Page: Login Screen] This is the login page for the admin dashboard
-[Frame: Form Area] Contains the main login form with email and password fields
-[Selected: Submit Button] Primary action button, should be prominent with brand color
-```
-
-### Injection scope
-
-- Inject into **both** AI chat panel and design generation (batch_design, layered design, MCP tools)
-- When no element selected: inject **page context only**
-- When element selected: inject **full hierarchy** (node → parents → page)
-
-### Integration points (v2.0)
+### Injection points (v2.0)
 
 - Chat: inject context block into system/user prompt before user message
 - Design generation: include in design prompt context section
 - MCP tools: include in tool context when relevant (design_content, design_refine)
 
+### v1.1 Reference Files
+
+- `src/components/panels/ai-chat-handlers.ts` — `buildContextString()` function
+- `src/services/ai/ai-prompts.ts` — System prompts with context awareness
+- `src/services/ai/ai-service.ts` — AI chat API wrapper
+
 ---
 
-## C. Component & Instance Context
+## C. Context Scope & Persistence (CTX-03)
 
-### Copy/paste
+**Port from v1.1 Phase 6 Area C.** Key behaviors:
 
-- Context **copies with the node** — pluginData is part of the node, naturally comes along
-- Core's copy mechanism should already handle this (pluginData is on the node)
+- **Pages have context** — stored via pluginData on CANVAS SceneNode. Shown in Context tab when no element selected
+- **Components (reusable) have context** — stored on the reusable node
+- **Instance context resolution**: if instance has own context → use it. If not → use component's context. Display both in Context tab (component context as read-only dimmed reference above)
+- **Frame inheritance**: implicit via AI prompt hierarchy. No code-level inheritance — AI receives parent contexts and infers naturally
+- **Copy/paste**: context copies with the node (pluginData is part of the node)
+- **Undo/redo**: pluginData writes go through `graph.updateNode` → automatic undo/redo
+- **Save/reload**: pluginData stored in Kiwi field 204 → automatic persistence
+- **Duplicate page**: deep clone everything (page context + all node contexts)
 
-### Component instances (RefNode)
+### v1.1 Reference Files
 
-- Each instance has its **own independent context** (or empty)
-- Does NOT inherit from component definition
-- Rationale: each instance is used in a different screen/context, so its AI context is different
-
-### Duplicate page
-
-- **Deep clone everything**: page context + all node contexts
-- pluginData on nodes should be automatically copied by core's clone mechanism
-- Page context in sidecarJson needs explicit copy logic in duplicate handler
+- `src/types/pen.ts:96` — `context?: string` on PenNode
+- `src/types/pen.ts:45` — `context?: string` on PenPage
 
 ---
 
 ## Code Context
 
-### Files to modify (v2.0 repo: PenBoard-v2)
+### Infrastructure Already Built (Phase 10)
 
-| Purpose | File path |
+| Component | File | Status |
+|-----------|------|--------|
+| PenBoardNodeExtensions type | `packages/penboard/src/types/metadata.ts` | Complete |
+| pluginData helpers | `packages/penboard/src/plugin-data.ts` | Complete |
+| getNodeData/setNodeData | `packages/penboard/src/plugin-data.ts` | Complete |
+
+### Files to Create (Phase 11)
+
+| Purpose | Expected path |
+|---------|---------------|
+| Context tab component | `src/components/ContextTab.vue` |
+| Context collection utility | `packages/penboard/src/context/collect-context.ts` |
+| Context composable | `src/composables/use-node-context.ts` |
+| AI Suggest handler | `src/composables/use-context-suggest.ts` |
+| Markdown preview | Use existing markdown renderer or add one |
+
+### v1.1 Reference Code (in PenBoard-v1-backup)
+
+**CRITICAL: Researcher MUST read these files:**
+
+| Feature | v1.1 File |
 |---------|-----------|
-| Node extension types | `packages/penboard/src/types/index.ts` — add `context?: string` to PenBoardNodeExtensions |
-| Plugin data helpers | `packages/penboard/src/plugin-data.ts` — already has get/set/clear, context is just a field |
-| Metadata store | `packages/penboard/src/metadata-store.ts` — page context via sidecarJson |
-| Property panel | `src/components/` (Vue) — new AI Context section component |
-| AI prompt builder | TBD — context collection utility that walks hierarchy |
-| Chat integration | TBD — inject context into chat prompt |
-| Design generation | TBD — inject context into design prompts |
+| Context field on node | `src/types/pen.ts:96` |
+| Context field on page | `src/types/pen.ts:45` |
+| Right panel tabs | `src/components/panels/right-panel.tsx` |
+| AI prompt building | `src/components/panels/ai-chat-handlers.ts` |
+| Chat handlers | `src/services/ai/ai-prompts.ts` |
+| AI service | `src/services/ai/ai-service.ts` |
 
-### v1.1 Reference Code (PenBoard v1.1)
+### Upstream Patterns (current PenBoard v2)
 
-| Feature | v1.1 File | Key Pattern |
-|---------|-----------|-------------|
-| Context field on node | `src/types/pen.ts:96` | `context?: string` on PenNode |
-| Context field on page | `src/types/pen.ts:45` | `context?: string` on PenPage |
-| Property panel sections | `src/components/panels/property-panel.tsx` | Section pattern with SectionHeader |
-| AI prompt building | `src/services/ai/ai-prompts.ts` | `buildContextString` helper |
-| Chat handlers | `src/components/panels/ai-chat-handlers.ts` | `useChatHandlers` hook |
-
-### Upstream Reference (OpenPencil v2.0)
-
-| Feature | Expected location | Notes |
-|---------|-------------------|-------|
-| Property panel | `src/components/` | Vue 3 composition API |
-| Node selection state | Vue reactive store | Watch for selection changes |
-| pluginData access | `packages/core/src/scene-graph.ts:331` | `pluginData: Record<string, string>` |
+| Pattern | File |
+|---------|------|
+| Right panel / tab system | Check `src/components/` for panel structure |
+| Property section convention | `src/components/properties/AppearanceSection.vue` |
+| EditorStore | `src/stores/editor.ts` |
+| AI chat integration | Check `src/components/` for AI chat panel |
 
 ---
 
 ## Deferred Ideas
 
-1. **Rich text / markdown context** — Could support formatting in context textarea. Deferred: plain text is sufficient for v2.0.
-2. **Context templates** — Pre-built context snippets for common patterns (button, form, nav). Deferred: not in scope.
-3. **Context inheritance from component definition** — Instance could optionally inherit. Deferred: keep independent for simplicity.
-4. **Context search/filter** — Find all elements with context annotations. Deferred: nice-to-have for later.
+None — port v1.1 Phase 6 exactly.
 
 ---
 
-*Created: 2026-03-23 — Port v1.1 Phase 6 decisions, adapted for Vue 3 property panel*
-*v1.1 UX change: dedicated Context tab → collapsible section (v2.0 panel architecture differs)*
+*Created: 2026-03-23 — Port v1.1 Phase 6 decisions exactly*

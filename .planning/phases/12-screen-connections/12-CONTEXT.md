@@ -9,6 +9,7 @@ requirements: [CONN-01, CONN-02, CONN-03, CONN-04]
 # Phase 12 — Screen Connections: Implementation Decisions
 
 > Port v1.1 Screen Connections behavior exactly, adapted for Vue 3 + @open-pencil/core architecture.
+> v1.1 source: `.planning/milestones/v1.0-phases/02-storyboard-data/02-CONTEXT.md` Section B + `.planning/milestones/v1.0-phases/03-shared-components-design-tokens/03-CONTEXT.md` Section C
 
 ---
 
@@ -35,71 +36,86 @@ These are locked — do NOT re-ask:
 
 ## A. Connection CRUD UX (CONN-01)
 
-**Port from v1.1.** Key behaviors:
+**Port from v1.1 Phase 2 Section B.** Key behaviors:
 
-- **Property panel section**: "Connections" section, placed after Layout section, before Fill section
-- **Target picker**: Dropdown list of all pages in document (excluding current page)
-- **Source scope**: Any element can be connection source (sourceElementId = any node in frame). Connection section shows on ALL node types when selected
+- **Property panel section**: "Connections" section in property panel, placed after Layout section
+- **Target picker**: Dropdown list of all pages in document (excluding current page). v1.1 Phase 3 redesigned this to **tab-based picker** instead of dropdown for better scalability with many pages
+- **Source scope**: Any element can be connection source (sourceElementId = any node). Connection section shows on ALL node types when selected
 - **Connection list**: Each row shows target page name + trigger event + context menu (edit/delete)
 - **Add button**: "+ Add Connection" button at bottom of section
 - **Edit flow**: Inline editing of trigger (click/hover/submit) and transition (push/modal/replace) via dropdowns
 - **Delete**: Context menu or delete button per connection row, with cascade cleanup
+- **Quick navigate**: Click connection row → navigate to target page (clear selection, switch page, select target frame if specified)
+- **Navigate button on instances**: Each bound component/element has a button to quickly open navigate modal
 
 ### v1.1 Reference Files (in PenBoard-v1-backup)
 
-- `src/components/panels/property-panel.tsx` — connection section integration
+- `src/components/panels/property-panel.tsx` — Connection section integration
+- `src/components/panels/connection-section.tsx` — Connection section UI (196 lines)
+- `src/components/panels/navigate-panel.tsx` — Navigate tab (226 lines)
 - `src/types/pen.ts` — PenConnection type (lines ~110-130)
 
 ---
 
 ## B. Canvas Badge Overlay (CONN-02)
 
-**Port from v1.1.** Key behaviors:
+**Port from v1.1 Phase 2.** Key behaviors:
 
 - **Position**: Top-right corner of connected frames
-- **Content**: Arrow icon + connection count (e.g. "→ 3")
+- **Content**: Small blue dot indicator (connection badge color: #3b82f6)
 - **Click action**: Opens navigate modal (CONN-04)
-- **Zoom behavior**: Fixed screen-space size, always readable regardless of zoom level
+- **Zoom behavior**: Fixed screen-space size, always readable regardless of zoom level (inverse zoom scaling)
 - **Rendering**: Canvas overlay layer (not DOM elements), drawn after main render pass
+- **Skip during pan/zoom**: Don't render badges during active pan/zoom for performance
 
 ### v1.1 Reference Files
 
-- `src/canvas/skia/skia-renderer.ts` — badge overlay rendering
-- `src/canvas/skia/skia-overlays.ts` — overlay drawing utilities
+- `src/canvas/skia/skia-overlays.ts` — `drawConnectionBadge()` function
+- `src/canvas/skia/skia-engine.ts` — Badge rendering in overlay phase
 
 ---
 
 ## C. Highlight Mode (CONN-03)
 
-**Port from v1.1.** Key behaviors:
+**Port from v1.1 Phase 3 Section C.** Key behaviors:
 
-- **Activation**: Toolbar toggle button or keyboard shortcut
-- **Dim effect**: Non-connected elements rendered at reduced opacity
-- **Navigation arrows**: Directional arrows drawn between connected frames on canvas
-- **Focus**: Only connections from/to currently selected frame are highlighted
+- **Activation**: Toolbar toggle button + keyboard shortcut
+- **Focus + dim**: Select element → show flow arrows (incoming and outgoing connections). Unrelated frames/views **dim/fade out**
+- **Navigation arrows**: Directional bezier arrows drawn between connected frames on canvas
+- **Arrow edge selection**: Closest-edge heuristic using aspect-ratio-normalized distance
+- **Anchor offset spreading**: Multiple connections from same edge get offset to avoid overlap
+- **Cross-page arrows**: Off-screen indicator pills with page names for connections going to other pages
+- **BFS flow tracing**: Click connection line → BFS traces full flow path with animated dashed lines
+- **Hit area**: Sampled bezier points (25 per curve) for click/hover detection
 - **Exit**: Toggle button again, or press Escape, or click empty canvas
+- **ERD page exclusion**: Connection overlays not shown on ERD pages
 
 ### v1.1 Reference Files
 
-- `src/canvas/skia/skia-renderer.ts` — highlight mode rendering
-- `src/canvas/skia/skia-canvas.tsx` — highlight mode toggle handling
+- `src/canvas/skia/skia-engine.ts` — Connection render loop (lines 1286-1523), highlight mode
+- `src/canvas/skia/skia-overlays.ts` — `drawStoryboardArrow()`, `drawConnectionArrow()`, `drawOffScreenIndicator()`, `computeConnectionWaypoints()`
+- `src/canvas/skia/skia-canvas.tsx` — Highlight mode toggle, BFS flow traversal, hover handling
+- `src/stores/canvas-store.ts` — `showConnections`, `hoveredConnectionId`, `highlightedFlow` state
+- `src/canvas/canvas-constants.ts` — CONNECTION_BADGE_COLOR (#3b82f6)
 
 ---
 
 ## D. Navigate Modal (CONN-04)
 
-**Port from v1.1.** Key behaviors:
+**Port from v1.1 Phase 3 Section C.** Key behaviors:
 
-- **Trigger**: Click connection badge on canvas, or button in connection section
+- **Trigger**: Click connection badge on canvas, or button in connection section, or navigate button on instances
+- **Redesigned as tab-based**: v1.1 Phase 3 redesigned from dropdown to **tab/list picker** for better scalability with many pages/frames
 - **Content**: Lists all connections from/to current page, grouped by direction (outgoing/incoming)
 - **Each row**: Source element name → Target page name, with trigger type
-- **Click-to-jump**: Clicking a connection navigates to the target page
+- **Click-to-jump**: Clicking a connection navigates to the target page (clear selection, exit frames, switch page, select target frame)
 - **Modal style**: Reka UI DialogRoot/DialogPortal pattern (upstream convention)
 
 ### v1.1 Reference Files
 
-- `src/components/shared/` — navigate modal component (if exists)
-- `src/components/panels/` — connection-related panel components
+- `src/components/panels/navigate-panel.tsx` — Navigate tab with connection listing (226 lines)
+- `src/components/panels/navigate-modal.tsx` — Page/frame picker dialog (134 lines)
+- `src/components/panels/connection-section.tsx` — Quick navigate logic
 
 ---
 
@@ -119,25 +135,28 @@ These are locked — do NOT re-ask:
 | Purpose | Expected path |
 |---------|---------------|
 | Connection property section | `src/components/properties/ConnectionSection.vue` |
-| Navigate modal | `src/components/ConnectionNavigateModal.vue` |
-| Canvas badge overlay | `packages/core/src/renderer/connection-overlays.ts` |
-| Highlight mode logic | `packages/core/src/renderer/connection-overlays.ts` or extend `renderer.ts` |
+| Navigate modal (connection list) | `src/components/ConnectionNavigateModal.vue` |
+| Target picker modal | `src/components/ConnectionTargetPicker.vue` |
+| Canvas badge + arrow overlay | `packages/core/src/renderer/connection-overlays.ts` |
+| Connection math utilities | `packages/core/src/renderer/connection-math.ts` |
 | Connection composable | `src/composables/use-connections.ts` |
 
 ### v1.1 Reference Code (in PenBoard-v1-backup)
 
 **CRITICAL: Researcher MUST read these files to understand exact v1.1 behavior before planning:**
 
-| Feature | v1.1 File (PenBoard-v1-backup/) |
-|---------|-------------------------------|
+| Feature | v1.1 File |
+|---------|-----------|
 | Connection types | `src/types/pen.ts` (PenConnection) |
-| Property panel connection section | `src/components/panels/property-panel.tsx` |
-| Canvas badge overlay | `src/canvas/skia/skia-renderer.ts` |
-| Canvas overlays | `src/canvas/skia/skia-overlays.ts` |
-| Highlight mode rendering | `src/canvas/skia/skia-renderer.ts` |
+| Connection section UI | `src/components/panels/connection-section.tsx` (196 lines) |
+| Navigate panel | `src/components/panels/navigate-panel.tsx` (226 lines) |
+| Navigate modal | `src/components/panels/navigate-modal.tsx` (134 lines) |
+| Canvas badge overlay | `src/canvas/skia/skia-overlays.ts` |
+| Connection render loop | `src/canvas/skia/skia-engine.ts` (lines 1286-1523) |
 | Canvas event handling | `src/canvas/skia/skia-canvas.tsx` |
 | Document store connections | `src/stores/document-store.ts` |
 | Canvas store (highlight state) | `src/stores/canvas-store.ts` |
+| Canvas constants | `src/canvas/canvas-constants.ts` |
 
 ### Upstream Patterns (current PenBoard v2)
 
@@ -158,5 +177,4 @@ None — Phase 12 is a direct port from v1.1. All features are well-defined.
 
 ---
 
-*Created: 2026-03-23 — Port v1.1 Phase 2 Section B + Phase 3 Section C decisions*
-*v1.1 source: `.planning/milestones/v1.0-phases/02-storyboard-data/02-CONTEXT.md` Section B*
+*Created: 2026-03-23 — Port v1.1 Phase 2 Section B + Phase 3 Section C decisions exactly*

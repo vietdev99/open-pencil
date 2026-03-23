@@ -127,7 +127,7 @@ Plans:
   2. ERD page renders entity tables with relation edges and cardinality markers
   3. Entity CRUD operations emit events that dependent features (data binding) can subscribe to for cascade updates
 
-**Plans:** 3 plans
+**Plans:** 2/3 plans executed
 
 Plans:
 - [ ] 13-01-PLAN.md — Extend types + metadata store field/row CRUD + events + useDataEntities composable
@@ -246,7 +246,7 @@ Note: Phase 11 validates the SceneGraph extension pattern before heavier feature
 | 10. Foundation | 4/4 | Complete    | 2026-03-23 | - |
 | 11. Context Annotations | 2/2 | Complete    | 2026-03-23 | - |
 | 12. Screen Connections | 3/3 | Complete    | 2026-03-23 | - |
-| 13. Data Entities & ERD | v2.0 | 1/3 | In Progress | - |
+| 13. Data Entities & ERD | 2/3 | In Progress|  | - |
 | 14. Data Binding | v2.0 | 0/0 | Not started | - |
 | 15. Component Arguments | v2.0 | 0/0 | Not started | - |
 | 16. Interactive Preview | v2.0 | 0/0 | Not started | - |

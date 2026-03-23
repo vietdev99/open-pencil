@@ -27,7 +27,7 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 
 ### Data Entities + ERD
 
-- [ ] **ENT-01**: User can create/edit/delete data entities with typed fields (9 types) via Notion-like table UI
+- [x] **ENT-01**: User can create/edit/delete data entities with typed fields (9 types) via Notion-like table UI
 - [ ] **ENT-02**: ERD page type renders entity tables and relation edges with cardinality markers
 - [x] **ENT-03**: Entity CRUD triggers events for dependent features (data binding cascade)
 
@@ -122,7 +122,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONN-02 | Phase 12 | Complete |
 | CONN-03 | Phase 12 | Complete |
 | CONN-04 | Phase 12 | Complete |
-| ENT-01 | Phase 13 | Pending |
+| ENT-01 | Phase 13 | Complete |
 | ENT-02 | Phase 13 | Pending |
 | ENT-03 | Phase 13 | Complete |
 | BIND-01 | Phase 14 | Pending |

@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { useEditorStore } from '@/stores/editor'
 import { useConnections } from '@/composables/use-connections'
 import ConnectionTargetPicker from '@/components/ConnectionTargetPicker.vue'
+import ConnectionNavigateModal from '@/components/ConnectionNavigateModal.vue'
 import type { ScreenConnection } from '@penboard/penboard'
 
 const store = useEditorStore()
@@ -10,6 +11,7 @@ const { selectedElementConnections, addConnection, updateConnection, removeConne
   useConnections()
 
 const showTargetPicker = ref(false)
+const showNavigateModal = ref(false)
 
 const selectedNode = computed(() => store.selectedNode.value)
 const hasSelection = computed(() => !!selectedNode.value)
@@ -73,6 +75,14 @@ const transitionOptions = ['push', 'modal', 'replace'] as const
           {{ selectedElementConnections.length }}
         </span>
       </div>
+      <button
+        data-test-id="connection-navigate-btn"
+        class="flex size-5 cursor-pointer items-center justify-center rounded border-none bg-transparent text-muted hover:bg-hover hover:text-surface"
+        title="Browse all connections"
+        @click="showNavigateModal = true"
+      >
+        <icon-lucide-compass class="size-3" />
+      </button>
     </div>
 
     <!-- Connection list -->
@@ -137,5 +147,8 @@ const transitionOptions = ['push', 'modal', 'replace'] as const
       v-model:open="showTargetPicker"
       @select="handleAddConnection"
     />
+
+    <!-- Navigate modal -->
+    <ConnectionNavigateModal v-model:open="showNavigateModal" />
   </div>
 </template>

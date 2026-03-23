@@ -1,10 +1,18 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import {
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuRoot,
+  DropdownMenuTrigger,
+} from 'reka-ui'
 
 import { useInlineRename } from '@/composables/use-inline-rename'
 import { useEditorStore } from '@/stores/editor'
+import { getOrCreateMetadataStore } from '@/composables/use-connections'
 
 const store = useEditorStore()
+const metadataStore = getOrCreateMetadataStore(store)
 
 const DIVIDER_RE = /^[-–—*\s]+$/
 const pageInputRefs = new Map<string, HTMLInputElement>()
@@ -17,6 +25,10 @@ const pages = computed(() => {
   void store.state.sceneVersion
   return store.graph.getPages()
 })
+
+function getPageType(pageId: string): string {
+  return metadataStore.getPageType(pageId)
+}
 
 const rename = useInlineRename((id, name) => store.renamePage(id, name))
 const activeRenameId = ref<string | null>(null)
@@ -35,6 +47,16 @@ function startRename(pg: { id: string; name: string }) {
   rename.start(pg.id, pg.name)
   activeRenameId.value = pg.id
 }
+
+function addScreenPage() {
+  store.addPage()
+}
+
+function addErdPage() {
+  const pageId = store.addPage('ERD')
+  metadataStore.setPageType(pageId, 'erd')
+  store.requestRender()
+}
 </script>
 
 <template>
@@ -43,14 +65,38 @@ function startRename(pg: { id: string; name: string }) {
       <span data-test-id="pages-header" class="text-[11px] tracking-wider text-muted uppercase"
         >Pages</span
       >
-      <button
-        data-test-id="pages-add"
-        class="cursor-pointer rounded border-none bg-transparent px-1 text-base leading-none text-muted hover:bg-hover hover:text-surface"
-        title="Add page"
-        @click="store.addPage()"
-      >
-        +
-      </button>
+      <DropdownMenuRoot>
+        <DropdownMenuTrigger as-child>
+          <button
+            data-test-id="pages-add"
+            class="cursor-pointer rounded border-none bg-transparent px-1 text-base leading-none text-muted hover:bg-hover hover:text-surface"
+            title="Add page"
+          >
+            +
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          class="z-50 min-w-[120px] rounded-lg border border-border bg-surface p-1 shadow-lg"
+          side="bottom"
+          align="end"
+          :side-offset="4"
+        >
+          <DropdownMenuItem
+            class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-xs text-muted hover:bg-hover hover:text-surface"
+            @select="addScreenPage"
+          >
+            <icon-lucide-file class="size-3 shrink-0" />
+            Screen
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-xs text-muted hover:bg-hover hover:text-surface"
+            @select="addErdPage"
+          >
+            <icon-lucide-database class="size-3 shrink-0" />
+            ERD
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenuRoot>
     </div>
     <div class="scrollbar-thin overflow-x-hidden overflow-y-auto px-1 pb-1">
       <div v-for="pg in pages" :key="pg.id">
@@ -58,7 +104,8 @@ function startRename(pg: { id: string; name: string }) {
           v-if="rename.editingId.value === pg.id"
           class="flex w-full items-center gap-1.5 rounded px-2 py-1"
         >
-          <icon-lucide-file class="size-3 shrink-0 opacity-70" />
+          <icon-lucide-database v-if="getPageType(pg.id) === 'erd'" class="size-3 shrink-0 opacity-70" />
+          <icon-lucide-file v-else class="size-3 shrink-0 opacity-70" />
           <input
             :ref="(el) => setPageInputRef(pg.id, el as HTMLInputElement | null)"
             data-test-id="pages-item-input"
@@ -87,7 +134,8 @@ function startRename(pg: { id: string; name: string }) {
           @click="store.switchPage(pg.id)"
           @dblclick="startRename(pg)"
         >
-          <icon-lucide-file class="size-3 shrink-0" />
+          <icon-lucide-database v-if="getPageType(pg.id) === 'erd'" class="size-3 shrink-0" />
+          <icon-lucide-file v-else class="size-3 shrink-0" />
           <span class="truncate">{{ pg.name }}</span>
         </button>
       </div>

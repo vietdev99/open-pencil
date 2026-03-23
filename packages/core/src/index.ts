@@ -66,7 +66,7 @@ export type {
   AnalyzeSpacingResult, SpacingValue,
   AnalyzeClustersArgs, AnalyzeClustersResult, TypographyStyle
 } from './rpc'
-export { SkiaRenderer, type RenderOverlays } from './renderer/index'
+export { SkiaRenderer, type RenderOverlays, SkiaErdRenderer, computeAllNodeBounds, computeNodeBounds, erdHitTest, type ErdNodeBounds } from './renderer/index'
 export { LabelCache, type CachedSection, type CachedComponent } from './renderer/label-cache'
 export {
   RenderProfiler,

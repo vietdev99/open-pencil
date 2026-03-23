@@ -1,7 +1,7 @@
 import { useBreakpoints, useRafFn, useResizeObserver } from '@vueuse/core'
-import { onMounted, onUnmounted, type Ref } from 'vue'
+import { onMounted, onUnmounted, ref, type Ref } from 'vue'
 
-import { getCanvasKit, getGpuBackend, SkiaRenderer } from '@penboard/core'
+import { getCanvasKit, getGpuBackend, SkiaRenderer, erdHitTest } from '@penboard/core'
 import type { RenderOverlays } from '@penboard/core'
 import { getOrCreateMetadataStore } from '@/composables/use-connections'
 import type { ScreenConnection } from '@penboard/penboard'
@@ -52,6 +52,17 @@ export function useCanvas(canvasRef: Ref<HTMLCanvasElement | null>, store: Edito
   let lastPanX = 0
   let lastPanY = 0
   let lastZoom = 1
+
+  // --- ERD page interaction state ---
+  const erdSelectedEntityId = ref<string | null>(null)
+  const erdHoveredEntityId = ref<string | null>(null)
+  const erdDragState = ref<{
+    entityId: string
+    startX: number
+    startY: number
+    currentX: number
+    currentY: number
+  } | null>(null)
 
   async function init() {
     const canvas = canvasRef.value
@@ -250,6 +261,23 @@ export function useCanvas(canvasRef: Ref<HTMLCanvasElement | null>, store: Edito
       }
     }
 
+    // --- ERD page overlay ---
+    const isErdPage = ms.getPageType(store.state.currentPageId) === 'erd'
+    if (isErdPage) {
+      const entities = ms.getEntities()
+      overlays.isErdPage = true
+      overlays.erdEntities = entities as import('@penboard/penboard').DataEntity[]
+      overlays.erdSelectedEntityId = erdSelectedEntityId.value
+      overlays.erdHoveredEntityId = erdHoveredEntityId.value
+      overlays.erdDragOffset = erdDragState.value
+        ? {
+            entityId: erdDragState.value.entityId,
+            dx: (erdDragState.value.currentX - erdDragState.value.startX) / store.state.zoom,
+            dy: (erdDragState.value.currentY - erdDragState.value.startY) / store.state.zoom,
+          }
+        : null
+    }
+
     renderer.render(
       store.graph,
       store.state.selectedIds,
@@ -326,12 +354,98 @@ export function useCanvas(canvasRef: Ref<HTMLCanvasElement | null>, store: Edito
     )
   }
 
+  // --- ERD mouse event handlers ---
+
+  function isCurrentPageErd(): boolean {
+    const ms = getOrCreateMetadataStore(store)
+    return ms.getPageType(store.state.currentPageId) === 'erd'
+  }
+
+  function erdMouseDown(screenX: number, screenY: number): boolean {
+    if (!isCurrentPageErd()) return false
+    const ms = getOrCreateMetadataStore(store)
+    const entities = ms.getEntities() as import('@penboard/penboard').DataEntity[]
+    const sceneX = (screenX - store.state.panX) / store.state.zoom
+    const sceneY = (screenY - store.state.panY) / store.state.zoom
+    const hit = erdHitTest(entities, sceneX, sceneY)
+    if (hit) {
+      erdSelectedEntityId.value = hit.entityId
+      erdDragState.value = {
+        entityId: hit.entityId,
+        startX: screenX,
+        startY: screenY,
+        currentX: screenX,
+        currentY: screenY,
+      }
+    } else {
+      erdSelectedEntityId.value = null
+    }
+    dirty = true
+    return !!hit
+  }
+
+  function erdMouseMove(screenX: number, screenY: number): boolean {
+    if (!isCurrentPageErd()) return false
+    if (erdDragState.value) {
+      erdDragState.value = { ...erdDragState.value, currentX: screenX, currentY: screenY }
+      dirty = true
+      return true
+    }
+    // Hover hit test
+    const ms = getOrCreateMetadataStore(store)
+    const entities = ms.getEntities() as import('@penboard/penboard').DataEntity[]
+    const sceneX = (screenX - store.state.panX) / store.state.zoom
+    const sceneY = (screenY - store.state.panY) / store.state.zoom
+    const hit = erdHitTest(entities, sceneX, sceneY)
+    erdHoveredEntityId.value = hit?.entityId ?? null
+    dirty = true
+    return false
+  }
+
+  function erdMouseUp(): boolean {
+    if (!erdDragState.value) return false
+    const drag = erdDragState.value
+    const dx = (drag.currentX - drag.startX) / store.state.zoom
+    const dy = (drag.currentY - drag.startY) / store.state.zoom
+    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) {
+      // Compute new position and persist
+      const ms = getOrCreateMetadataStore(store)
+      const entity = ms.getEntity(drag.entityId)
+      if (entity) {
+        const oldX = entity.erdPosition?.x ?? 0
+        const oldY = entity.erdPosition?.y ?? 0
+        ms.updateEntityErdPosition(drag.entityId, { x: oldX + dx, y: oldY + dy })
+      }
+    }
+    erdDragState.value = null
+    dirty = true
+    return true
+  }
+
+  function erdDblClick(screenX: number, screenY: number): string | null {
+    if (!isCurrentPageErd()) return null
+    const ms = getOrCreateMetadataStore(store)
+    const entities = ms.getEntities() as import('@penboard/penboard').DataEntity[]
+    const sceneX = (screenX - store.state.panX) / store.state.zoom
+    const sceneY = (screenY - store.state.panY) / store.state.zoom
+    const hit = erdHitTest(entities, sceneX, sceneY)
+    return hit?.entityId ?? null
+  }
+
   return {
     render: () => {
       dirty = true
     },
     hitTestSectionTitle,
     hitTestComponentLabel,
-    hitTestFrameTitle
+    hitTestFrameTitle,
+    // ERD interaction
+    erdSelectedEntityId,
+    erdHoveredEntityId,
+    isCurrentPageErd,
+    erdMouseDown,
+    erdMouseMove,
+    erdMouseUp,
+    erdDblClick,
   }
 }

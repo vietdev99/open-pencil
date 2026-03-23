@@ -11,6 +11,8 @@ export interface PenBoardDocumentMetadata {
   connections: ScreenConnection[]
   dataEntities: DataEntity[]
   workspace?: string
+  /** Page type mapping: pageId -> 'screen' | 'erd' */
+  pageTypes?: Record<string, string>
 }
 
 /**

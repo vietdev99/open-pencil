@@ -37,6 +37,7 @@ export type MetadataListener = (type: MetadataEventType, id: string) => void
 export class PenBoardMetadataStore {
   private connections: ScreenConnection[] = []
   private dataEntities: DataEntity[] = []
+  private pageTypes: Record<string, string> = {}
   private workspace: string | undefined = undefined
   private listeners: MetadataListener[] = []
 
@@ -50,11 +51,13 @@ export class PenBoardMetadataStore {
     if (!raw) {
       this.connections = []
       this.dataEntities = []
+      this.pageTypes = {}
       this.workspace = undefined
       return
     }
     this.connections = raw.connections ?? []
     this.dataEntities = raw.dataEntities ?? []
+    this.pageTypes = raw.pageTypes ?? {}
     this.workspace = raw.workspace
   }
 
@@ -65,6 +68,7 @@ export class PenBoardMetadataStore {
     const meta: PenBoardDocumentMetadata = {
       connections: this.connections,
       dataEntities: this.dataEntities,
+      pageTypes: Object.keys(this.pageTypes).length > 0 ? this.pageTypes : undefined,
       workspace: this.workspace,
     }
     graph.sidecarJson.set(PENBOARD_SIDECAR_KEY, meta)
@@ -77,6 +81,7 @@ export class PenBoardMetadataStore {
     return {
       connections: [...this.connections],
       dataEntities: [...this.dataEntities],
+      pageTypes: Object.keys(this.pageTypes).length > 0 ? { ...this.pageTypes } : undefined,
       workspace: this.workspace,
     }
   }
@@ -223,6 +228,20 @@ export class PenBoardMetadataStore {
     if (!entity) return
     entity.erdPosition = pos
     this.emit('entity:updated', entityId)
+  }
+
+  // --- Page Types ---
+
+  getPageType(pageId: string): string {
+    return this.pageTypes[pageId] ?? 'screen'
+  }
+
+  setPageType(pageId: string, type: string): void {
+    if (type === 'screen') {
+      delete this.pageTypes[pageId]
+    } else {
+      this.pageTypes[pageId] = type
+    }
   }
 
   // --- Workspace ---

@@ -555,9 +555,32 @@ export function renderEffects(
 }
 
 export function renderText(r: SkiaRenderer, canvas: Canvas, node: SceneNode): void {
-  const text = node.text
+  // Check for data binding text override
+  const overrideText = r._dataBindingOverrides?.get(node.id)
+  const text = overrideText ?? node.text
   if (!text) return
 
+  // When there's an override, skip textPicture cache (it contains pre-rendered original text)
+  // and render the paragraph directly with the overridden text
+  if (overrideText) {
+    if (r.fontsLoaded && r.fontProvider) {
+      const overriddenNode = { ...node, text: overrideText } as SceneNode
+      const paragraph = r.buildParagraph(overriddenNode, r.fillPaint.getColor(), { halfLeading: true })
+      canvas.drawParagraph(paragraph, 0, 0)
+      paragraph.delete()
+      return
+    }
+    if (r.textFont) {
+      canvas.save()
+      canvas.clipRect(r.ck.LTRBRect(0, 0, node.width, node.height), r.ck.ClipOp.Intersect, false)
+      canvas.drawText(text, 0, node.fontSize || r.DEFAULT_FONT_SIZE, r.fillPaint, r.textFont)
+      canvas.restore()
+      return
+    }
+    return
+  }
+
+  // Original rendering path (unchanged)
   if (node.textPicture) {
     const pic = r.ck.MakePicture(node.textPicture)
     if (pic) {

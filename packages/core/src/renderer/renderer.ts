@@ -198,6 +198,10 @@ export interface RenderOverlays {
   erdHoveredEntityId?: string | null
   /** Drag offset for entity being dragged on ERD page */
   erdDragOffset?: { entityId: string; dx: number; dy: number } | null
+
+  // --- Data binding overlays ---
+  /** Data binding text overrides: nodeId -> replacement text string */
+  dataBindingOverrides?: Map<string, string>
 }
 
 export class SkiaRenderer {
@@ -267,6 +271,9 @@ export class SkiaRenderer {
   _connectionArrowPaint: Paint | null = null
   _connectionDimPaint: Paint | null = null
   private erdRenderer: SkiaErdRenderer | null = null
+
+  /** Active data binding text overrides for current frame */
+  _dataBindingOverrides: Map<string, string> | null = null
 
   readonly DEFAULT_FONT_SIZE = DEFAULT_FONT_SIZE
   readonly COMPONENT_SET_BORDER_WIDTH = COMPONENT_SET_BORDER_WIDTH
@@ -766,6 +773,10 @@ export class SkiaRenderer {
     }
 
     // --- Normal scene rendering pipeline ---
+
+    // Set data binding overrides for this frame
+    this._dataBindingOverrides = overlays.dataBindingOverrides ?? null
+
     canvas.clear(this.ck.Color4f(this.pageColor.r, this.pageColor.g, this.pageColor.b, 1))
 
     this.worldViewport = {
@@ -778,7 +789,8 @@ export class SkiaRenderer {
     const hasVolatileOverlays =
       overlays.dropTargetId != null ||
       overlays.rotationPreview != null ||
-      overlays.editingTextId != null
+      overlays.editingTextId != null ||
+      (overlays.dataBindingOverrides != null && overlays.dataBindingOverrides.size > 0)
 
     const canUsePicture =
       !hasVolatileOverlays &&

@@ -1,4 +1,5 @@
 import { makeFigmaFromStore } from '@/automation/figma-factory'
+import { handlePenBoardCommand } from '@/automation/penboard-handlers'
 /**
  * Browser-side automation handler.
  *
@@ -128,7 +129,8 @@ export function connectAutomation(getStore: () => EditorStore) {
     eval: handleEval,
     tool: handleTool,
     export: handleExport,
-    export_jsx: handleExportJsx
+    export_jsx: handleExportJsx,
+    penboard: (_store: EditorStore, args: unknown) => handlePenBoardCommand(_store, args)
   }
 
   async function handleRequest(_id: string, command: string, args: unknown): Promise<unknown> {

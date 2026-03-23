@@ -1,0 +1,47 @@
+{
+  "_comment": "Example MCP configurations for different AI tools. Copy the relevant section to your tool's config file.",
+
+  "claude_code": {
+    "_file": "~/.claude/mcp.json",
+    "mcpServers": {
+      "penboard": {
+        "command": "penboard-mcp",
+        "args": [],
+        "env": {}
+      }
+    }
+  },
+
+  "codex": {
+    "_file": "~/.codex/mcp.json",
+    "mcpServers": {
+      "penboard": {
+        "command": "penboard-mcp",
+        "args": [],
+        "env": {}
+      }
+    }
+  },
+
+  "gemini_cli": {
+    "_file": "~/.gemini/settings.json",
+    "mcpServers": {
+      "penboard": {
+        "command": "penboard-mcp",
+        "args": [],
+        "env": {}
+      }
+    }
+  },
+
+  "_notes": {
+    "install_global": "bun install -g @penboard/mcp",
+    "install_local": "bun run build:sidecar (produces dist/penboard-mcp binary)",
+    "env_vars": {
+      "PORT": "HTTP port (default: 7600)",
+      "WS_PORT": "WebSocket port (default: 7601)",
+      "OPENPENCIL_MCP_EVAL": "Set to '1' to enable eval tool",
+      "OPENPENCIL_MCP_AUTH_TOKEN": "Auth token for HTTP MCP endpoint"
+    }
+  }
+}

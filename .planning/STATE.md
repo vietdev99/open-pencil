@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v2.0
 milestone_name: Upstream Alignment
 status: unknown
-stopped_at: Completed 17-01-PLAN.md
+stopped_at: Completed 17-02-PLAN.md
 last_updated: "2026-03-23T20:05:38.098Z"
 progress:
   total_phases: 10
   completed_phases: 7
   total_plans: 22
-  completed_plans: 21
+  completed_plans: 22
 ---
 
 # Project State: PenBoard
@@ -20,8 +20,8 @@ progress:
 
 ## Current Position
 
-Phase: 17 (workflow-visualization) — EXECUTING
-Plan: 2 of 2
+Phase: 17 (workflow-visualization) — COMPLETE
+Plan: 2 of 2 (all complete)
 
 ## Project Reference
 
@@ -73,6 +73,7 @@ See: .planning/PROJECT.md (updated 2026-03-23)
 | Phase 16-interactive-preview P01 | 10min | 2 tasks | 6 files |
 | Phase 16-interactive-preview P02 | 9min | 2 tasks | 2 files |
 | Phase 17-workflow-visualization P01 | 5min | 2 tasks | 6 files |
+| Phase 17-workflow-visualization P02 | 6min | 2 tasks | 6 files |
 
 ## Milestone History
 
@@ -128,6 +129,9 @@ Decisions logged in PROJECT.md Key Decisions table.
 - [Phase 16-interactive-preview]: Fixed 'preview' label for WebviewWindow matching Tauri capabilities exact-match
 - [Phase 16-interactive-preview]: Close-reopen hot reload pattern (Tauri 2 WebviewWindow lacks navigate method)
 - [Phase 17-workflow-visualization]: Separate escapeLabel/escapeEdgeLabel for Mermaid — angle brackets safe inside |"..."| edge delimiters
+- [Phase 17-workflow-visualization]: Mermaid dark theme + securityLevel loose for click-to-navigate on SVG nodes
+- [Phase 17-workflow-visualization]: WorkflowPanel uses SplitterGroup resize (not internal drag handle) for consistent splitter UX
+- [Phase 17-workflow-visualization]: Conditional vertical SplitterGroup wrapping center panel based on showWorkflowPanel state
 
 ### Pending Todos
 
@@ -141,6 +145,6 @@ Decisions logged in PROJECT.md Key Decisions table.
 
 ## Session Continuity
 
-Last session: 2026-03-23T20:12:54Z
-Stopped at: Completed 17-01-PLAN.md
-Resume: Phase 17 Plan 01 complete. Workflow graph-builder, mermaid-generator, and export utilities in @penboard/penboard. Next: Plan 02 (use-workflow composable + WorkflowPanel UI).
+Last session: 2026-03-23T20:22:12Z
+Stopped at: Completed 17-02-PLAN.md
+Resume: Phase 17 complete. All workflow visualization plans done. Graph builder, mermaid generator, export utils, reactive composable, and full WorkflowPanel UI integrated into editor layout.

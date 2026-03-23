@@ -55,7 +55,7 @@ Requirements for v2.0 Upstream Alignment milestone. Port all PenBoard extensions
 
 - [x] **WF-01**: Workflow panel displays auto-generated Mermaid diagram from connections and entity relationships
 - [x] **WF-02**: Focus mode filters diagram to current page context
-- [ ] **WF-03**: Diagram auto-updates when connections/bindings change
+- [x] **WF-03**: Diagram auto-updates when connections/bindings change
 
 ### MCP Extensions
 
@@ -138,7 +138,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PREV-04 | Phase 16 | Complete |
 | WF-01 | Phase 17 | Complete |
 | WF-02 | Phase 17 | Complete |
-| WF-03 | Phase 17 | Pending |
+| WF-03 | Phase 17 | Complete |
 | MCP-01 | Phase 18 | Pending |
 | MCP-02 | Phase 18 | Pending |
 | MCP-03 | Phase 18 | Pending |

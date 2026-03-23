@@ -68,6 +68,11 @@ import {
 } from './overlays'
 import { drawAiOverlays as drawAiOverlaysFn } from './ai-overlays'
 import {
+  drawConnectionBadge as drawConnectionBadgeFn,
+  drawConnectionArrow as drawConnectionArrowFn,
+  drawOffScreenIndicator as drawOffScreenIndicatorFn
+} from './connection-overlays'
+import {
   drawPenOverlay as drawPenOverlayFn,
   drawRemoteCursors as drawRemoteCursorsFn
 } from './pen-overlay'
@@ -159,6 +164,26 @@ export interface RenderOverlays {
     y: number
     selection?: string[]
   }>
+  /** Connection badge data: Map of nodeId -> connection count */
+  connectionBadges?: Map<string, number>
+  /** Connection highlight mode active */
+  showConnections?: boolean
+  /** Connections to render as arrows (source/target world rects + metadata) */
+  connectionArrows?: Array<{
+    id: string
+    sourceRect: { x: number; y: number; w: number; h: number }
+    targetRect: { x: number; y: number; w: number; h: number }
+    isHighlighted: boolean
+    isFlowPath: boolean
+  }>
+  /** Hovered connection ID for visual feedback */
+  hoveredConnectionId?: string | null
+  /** Set of node IDs that should NOT be dimmed in highlight mode */
+  connectedNodeIds?: Set<string>
+  /** Off-screen page indicators */
+  offScreenIndicators?: Array<{ pageName: string; direction: 'left' | 'right' | 'top' | 'bottom'; position: number }>
+  /** Whether currently panning/zooming (skip badges for performance) */
+  isPanningOrZooming?: boolean
 }
 
 export class SkiaRenderer {
@@ -226,6 +251,7 @@ export class SkiaRenderer {
   _aiDoneFlashes: Array<{ nodeId: string; startTime: number }> = []
   _connectionBadgePaint: Paint | null = null
   _connectionArrowPaint: Paint | null = null
+  _connectionDimPaint: Paint | null = null
 
   readonly DEFAULT_FONT_SIZE = DEFAULT_FONT_SIZE
   readonly COMPONENT_SET_BORDER_WIDTH = COMPONENT_SET_BORDER_WIDTH
@@ -756,6 +782,7 @@ export class SkiaRenderer {
     this.drawSelection(canvas, graph, selectedIds, overlays)
     p.endPhase('render:selection')
     this.drawFlashes(canvas, graph)
+    this.drawConnectionOverlays(canvas, graph, overlays)
     this.drawSnapGuides(canvas, overlays.snapGuides)
     this.drawMarquee(canvas, overlays.marquee)
     this.drawLayoutInsertIndicator(canvas, overlays.layoutInsertIndicator)
@@ -963,6 +990,63 @@ export class SkiaRenderer {
   private drawFlashes(canvas: Canvas, graph: SceneGraph): void {
     drawFlashesFn(this, canvas, graph)
     drawAiOverlaysFn(this, canvas, graph)
+  }
+
+  private drawConnectionOverlays(
+    canvas: Canvas,
+    graph: SceneGraph,
+    overlays: RenderOverlays
+  ): void {
+    // 1. Connection badges (always shown, unless panning/zooming)
+    if (!overlays.isPanningOrZooming && overlays.connectionBadges) {
+      for (const [nodeId, count] of overlays.connectionBadges) {
+        drawConnectionBadgeFn(this, canvas, graph, nodeId, count)
+      }
+    }
+
+    // 2. Highlight mode: dim + arrows
+    if (overlays.showConnections) {
+      // Dim layer: semi-transparent overlay on non-connected nodes
+      if (overlays.connectedNodeIds && overlays.connectedNodeIds.size > 0) {
+        this.drawConnectionDimLayer(canvas)
+      }
+
+      // Connection arrows
+      if (overlays.connectionArrows) {
+        for (const arrow of overlays.connectionArrows) {
+          const color = arrow.isFlowPath
+            ? { r: 0.231, g: 0.510, b: 0.965 }  // blue for flow path
+            : arrow.isHighlighted
+              ? { r: 0.231, g: 0.510, b: 0.965 }  // blue for hovered
+              : { r: 0.6, g: 0.6, b: 0.6 }         // gray for normal
+          const width = arrow.isHighlighted || arrow.isFlowPath ? 2.5 : 1.5
+          const dash = arrow.isFlowPath ? [6, 4] : undefined
+          drawConnectionArrowFn(this, canvas, arrow.sourceRect, arrow.targetRect, color, width, dash)
+        }
+      }
+
+      // Off-screen indicators
+      if (overlays.offScreenIndicators) {
+        for (const ind of overlays.offScreenIndicators) {
+          drawOffScreenIndicatorFn(this, canvas, ind.pageName, ind.direction, ind.position)
+        }
+      }
+    }
+  }
+
+  private drawConnectionDimLayer(canvas: Canvas): void {
+    const ck = this.ck
+    if (!this._connectionDimPaint) {
+      this._connectionDimPaint = new ck.Paint()
+      this._connectionDimPaint.setAntiAlias(true)
+    }
+    this._connectionDimPaint.setColor(ck.Color4f(0, 0, 0, 0.6))
+    this._connectionDimPaint.setStyle(ck.PaintStyle.Fill)
+
+    canvas.save()
+    const rect = ck.LTRBRect(0, 0, this.viewportWidth, this.viewportHeight)
+    canvas.drawRect(rect, this._connectionDimPaint)
+    canvas.restore()
   }
 
   private drawLayoutInsertIndicator(canvas: Canvas, indicator?: RenderOverlays['layoutInsertIndicator']): void {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, provide, ref } from 'vue'
+import { computed, onMounted, onUnmounted, provide, ref } from 'vue'
 import { useBreakpoints, useEventListener, useUrlSearchParams } from '@vueuse/core'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
@@ -23,6 +23,7 @@ import PropertiesPanel from '@/components/PropertiesPanel.vue'
 import SafariBanner from '@/components/SafariBanner.vue'
 import TabBar from '@/components/TabBar.vue'
 import Toolbar from '@/components/Toolbar.vue'
+import WorkflowPanel from '@/components/WorkflowPanel.vue'
 
 const route = useRoute()
 const firstTab = createTab()
@@ -87,11 +88,32 @@ useHead({ title: route.meta.demo ? 'Demo' : undefined })
       >
         <div class="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2" />
       </SplitterResizeHandle>
-      <SplitterPanel :default-size="64" :min-size="30" class="flex">
-        <div class="relative flex min-w-0 flex-1">
-          <EditorCanvas />
-          <Toolbar />
-        </div>
+      <SplitterPanel :default-size="64" :min-size="30" class="flex flex-col">
+        <!-- When workflow panel is visible: vertical split -->
+        <template v-if="store.state.showWorkflowPanel">
+          <SplitterGroup direction="vertical" class="flex-1" auto-save-id="editor-vertical">
+            <SplitterPanel :default-size="70" :min-size="30" class="flex">
+              <div class="relative flex min-w-0 flex-1">
+                <EditorCanvas />
+                <Toolbar />
+              </div>
+            </SplitterPanel>
+            <SplitterResizeHandle class="group relative z-10 -my-1 h-2 cursor-row-resize">
+              <div class="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-1/2" />
+            </SplitterResizeHandle>
+            <SplitterPanel :default-size="30" :min-size="15" :max-size="50" class="flex flex-col">
+              <WorkflowPanel />
+            </SplitterPanel>
+          </SplitterGroup>
+        </template>
+
+        <!-- When workflow panel hidden: just canvas -->
+        <template v-else>
+          <div class="relative flex min-w-0 flex-1">
+            <EditorCanvas />
+            <Toolbar />
+          </div>
+        </template>
       </SplitterPanel>
       <SplitterResizeHandle class="group relative z-10 -mx-1 w-2 cursor-col-resize">
         <div class="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2" />

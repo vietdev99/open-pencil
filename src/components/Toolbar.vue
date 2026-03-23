@@ -24,6 +24,7 @@ import IconGroup from '~icons/lucide/group'
 import IconUngroup from '~icons/lucide/ungroup'
 import IconLock from '~icons/lucide/lock'
 import IconDatabase from '~icons/lucide/database'
+import IconGitBranch from '~icons/lucide/git-branch'
 import IconWaypoints from '~icons/lucide/waypoints'
 
 import { menuContent, menuItem } from '@/components/ui/menu'
@@ -245,6 +246,22 @@ function goNext() {
         @click="store.toggleDataPanel()"
       >
         <IconDatabase class="size-4" />
+      </button>
+
+      <div class="mx-0.5 h-5 w-px bg-border" />
+
+      <button
+        data-test-id="toolbar-workflow"
+        class="flex size-8 cursor-pointer items-center justify-center rounded-lg border-none transition-colors"
+        :class="
+          store.state.showWorkflowPanel
+            ? 'bg-blue-500/20 text-blue-400'
+            : 'bg-transparent text-muted hover:bg-hover hover:text-surface'
+        "
+        title="Toggle workflow panel"
+        @click="store.toggleWorkflowPanel()"
+      >
+        <IconGitBranch class="size-4" />
       </button>
     </div>
   </div>

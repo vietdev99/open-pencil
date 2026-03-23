@@ -218,6 +218,7 @@ export function createEditorStore() {
     hoveredConnectionId: null as string | null,
     highlightedFlow: null as string[] | null,
     showDataPanel: false,
+    showWorkflowPanel: false,
     dragConnectState: null as DragConnectState | null
   })
 
@@ -273,6 +274,10 @@ export function createEditorStore() {
 
   function toggleDataPanel() {
     state.showDataPanel = !state.showDataPanel
+  }
+
+  function toggleWorkflowPanel() {
+    state.showWorkflowPanel = !state.showWorkflowPanel
   }
 
   function setDragConnectState(newState: DragConnectState | null) {
@@ -2390,6 +2395,7 @@ export function createEditorStore() {
     requestRender,
     requestRepaint,
     toggleDataPanel,
+    toggleWorkflowPanel,
     setDragConnectState,
     flashNodes,
     aiMarkActive,
